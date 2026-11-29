@@ -3,6 +3,7 @@ extends GutTest
 # Tests if seed count is > 0
 # Ignore this if your scene genuinely has no seeds
 func test_seed_nonzero(level = use_parameters(Global.levels)):
+	Global.current_stage = Global.levels.find(level)
 	var game = load(level.path).instantiate()
 	add_child(game)
 	

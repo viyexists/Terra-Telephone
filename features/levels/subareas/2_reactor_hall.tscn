@@ -14,16 +14,16 @@ size = Vector2(1064, 715.25)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1lg8"]
 size = Vector2(5774, 846)
 
-[sub_resource type="Gradient" id="Gradient_lh4k5"]
+[sub_resource type="Gradient" id="Gradient_bkmfk"]
 colors = PackedColorArray(0.3647059, 0.3647059, 0.3647059, 0.6117647, 0.6784314, 0.6784314, 0.6784314, 0.49019608)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_m2a4b"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1dk2y"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_oelft"]
 width = 10
 height = 10
-noise = SubResource("FastNoiseLite_m2a4b")
-color_ramp = SubResource("Gradient_lh4k5")
+noise = SubResource("FastNoiseLite_1dk2y")
+color_ramp = SubResource("Gradient_bkmfk")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_c1lg8"]
 particle_flag_disable_z = true
@@ -51,24 +51,25 @@ size = Vector2(673.5, 371.5)
 shader = ExtResource("7_1dk2y")
 shader_parameter/scroll_speed = 0.2
 
-[sub_resource type="Gradient" id="Gradient_bxmbg"]
+[sub_resource type="Gradient" id="Gradient_8f7up"]
 colors = PackedColorArray(0.24313726, 0.24313726, 0.24313726, 0.7647059, 0.41960785, 0.41960785, 0.41960785, 0.78431374)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_jsjby"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_w76db"]
 frequency = 0.003
 offset = Vector3(1000, 0, 0)
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_c1lg8"]
 width = 1024
 height = 1024
-noise = SubResource("FastNoiseLite_jsjby")
-color_ramp = SubResource("Gradient_bxmbg")
+noise = SubResource("FastNoiseLite_w76db")
+color_ramp = SubResource("Gradient_8f7up")
 seamless = true
 
 [node name="2ReactorHall" type="Node2D" unique_id=66817321 node_paths=PackedStringArray("player")]
 script = ExtResource("1_h7cpj")
 supports_radiation = true
 player = NodePath("Player")
+stage_index = 2
 metadata/_custom_type_script = "uid://cp0bugx5amlf0"
 
 [node name="Player" parent="." unique_id=1646932784 instance=ExtResource("1_vuto6")]

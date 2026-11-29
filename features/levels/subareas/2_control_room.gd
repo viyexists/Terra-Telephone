@@ -17,10 +17,6 @@ static var AZ5Initiated: bool = false
 var timeSinceAZ5Initiated: float = 0.0
 const graphiteDisplacementTime: float = 3.0 # seconds
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
 # preload annunciators
 var az5_unlit = preload("res://assets/custom/annunciators/az5_unlit.png")
 var az5_lit = preload("res://assets/custom/annunciators/az5_lit.png")

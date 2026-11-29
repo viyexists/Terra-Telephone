@@ -34,6 +34,7 @@ font_color = Color(0.88656557, 0.3124394, 0.06726853, 1)
 script = ExtResource("1_adhn7")
 supports_radiation = true
 player = NodePath("Player")
+stage_index = 2
 metadata/_custom_type_script = "uid://cp0bugx5amlf0"
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=416068906]
@@ -81,7 +82,7 @@ position = Vector2(486, -8)
 camera_y_offset = -521.914
 
 [node name="Camera2D" parent="Player" index="1" unique_id=702460402]
-offset = Vector2(0, -378.672)
+offset = Vector2(0, -521.914)
 zoom = Vector2(0.46, 0.46)
 decay = 0.35
 max_offset = Vector2i(440, 280)
