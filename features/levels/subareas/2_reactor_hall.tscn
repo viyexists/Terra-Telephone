@@ -74,6 +74,7 @@ metadata/_custom_type_script = "uid://cp0bugx5amlf0"
 
 [node name="Player" parent="." unique_id=1646932784 instance=ExtResource("1_vuto6")]
 position = Vector2(408, 144)
+vignette_enabled = true
 camera_y_offset = -300.0
 
 [node name="EntryArea2" type="Area2D" parent="." unique_id=1493692659]

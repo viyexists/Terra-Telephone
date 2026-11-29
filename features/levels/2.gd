@@ -7,6 +7,8 @@ var exploded: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
+	level_2_chernobyl_control_room.exploded = false
+	level_2_chernobyl_control_room.AZ5Initiated = false
 
 func _process(dt) -> void:
 	Global.player_radiation += (0.00003 * dt) if not exploded else (0.08 * dt) 

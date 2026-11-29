@@ -1,6 +1,10 @@
 # Unit Tests
 For tests, I decided to use Godot Unit Tests (GUT) just because it had more stars on the asset store and john recommended it.
 
+## TODO
+- Add teleporting to seeds within subareas (or a subarea override)
+    - `res://tests/test_levels_finishable.gd`
+
 ## Running tests
 &nbsp;1. click the `GUT` button at the bottom<br>
 &nbsp;2. click the `Run All` button at the top left of the menu<br>

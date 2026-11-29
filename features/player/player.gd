@@ -12,9 +12,9 @@ var target: Vector2
 var levelBalloon
 
 # Debug
-@export var DEBUG_vignette_enabled: bool = true:
+@export var vignette_enabled: bool = true:
 	set(v):
-		DEBUG_vignette_enabled = v
+		vignette_enabled = v
 		set_vignette()
 
 ## How fast the player walks. This is occasionally modified by external sources.
@@ -61,7 +61,7 @@ func _ready() -> void:
 # Annoying when you're trying to see stuff in the map, debug only
 # or to be used on really bright maps where the vignette doesn't fit
 func set_vignette():
-	$UI/TextureRect.visible = DEBUG_vignette_enabled
+	$UI/TextureRect.visible = vignette_enabled
 
 func _process(_delta: float) -> void:
 	if Engine.is_editor_hint(): return
@@ -96,6 +96,9 @@ func _physics_process(delta: float) -> void:
 		play_idle_animation()
 
 	move_and_slide()
+	
+	if Global.player_radiation > 100.0:
+		take_damage(0.003 * Global.player_radiation * delta) # Radiation damage
 
 
 func play_idle_animation() -> void:

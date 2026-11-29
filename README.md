@@ -106,3 +106,4 @@ Here's some ideas that could be added next (these do not have to be added if you
 - Fix Z levels for mountains and enemies (see: [FORGETDONTREADME](FORGETDONTREADME.md))
 - Collected seed sprite so the player knows which seeds are collected
 - ADDING JOHN INTO THE GAME >:(
+- More sound effects

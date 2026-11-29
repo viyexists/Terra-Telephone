@@ -6,6 +6,7 @@ func _ready() -> void:
 
 func _input(event):
 	if event.is_action_pressed("interact"):
+		if level_2_chernobyl_control_room.AZ5Initiated: return
 		for body in get_overlapping_bodies():
 			if not body is Player: continue
 			level_2_chernobyl_control_room.AZ5Initiated = true

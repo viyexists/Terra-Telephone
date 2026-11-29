@@ -1,4 +1,5 @@
 extends GutTest
+# TODO: Add teleporting to seeds within subareas (or a subarea override)
 
 # Test if levels can be finished
 func test_pausing_all_scenes(level = use_parameters(Global.levels)):

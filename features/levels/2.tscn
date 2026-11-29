@@ -349,7 +349,7 @@ position = Vector2(5116, -2837)
 [node name="Player" parent="." unique_id=1646932784 instance=ExtResource("4_usuwq")]
 y_sort_enabled = true
 position = Vector2(891, 5)
-DEBUG_vignette_enabled = false
+vignette_enabled = true
 
 [node name="Grimoire" parent="." unique_id=1292788300 instance=ExtResource("8_fiivu")]
 position = Vector2(372, 637)
