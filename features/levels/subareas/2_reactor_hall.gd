@@ -4,6 +4,7 @@ var controlRoom
 var exploded: bool = false
 
 func _process(dt) -> void:
+	Global.player_radiation += (0.003 * dt) if not exploded else (20.0 * dt) 
 	if level_2_chernobyl_control_room.exploded == true and not exploded:
 		explode()
 		exploded = true

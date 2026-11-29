@@ -11,7 +11,6 @@ var current_enemies:Dictionary[String, Enemy] = {}
 func _enter_tree() -> void:
 	Global.current_stage_node = self
 	Global.seeds_this_stage = Global.levels[Global.current_stage].seeds
-	Global.seeds_collected = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,6 +19,8 @@ func _ready() -> void:
 	# to the signals
 	player.connect('end_stage', _on_player_end_stage)
 	base.connect('end_stage', _on_base_end_stage)
+	Global.player_radiation = 0.0
+	Global.seeds_collected = 0
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

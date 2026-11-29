@@ -194,6 +194,7 @@ layout_mode = 2
 tooltip_text = "Mana"
 theme_override_styles/background = SubResource("StyleBoxFlat_y6vuv")
 theme_override_styles/fill = SubResource("StyleBoxFlat_bi6es")
+max_value = 250.0
 fill_mode = 3
 show_percentage = false
 

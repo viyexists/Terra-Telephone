@@ -88,4 +88,4 @@ func _physics_process(delta: float) -> void:
 		$az5Ann.texture = az5_unlit
 		$larAnn.texture = lar_unlit
 	
-	print("%.2f %%" % (neutronPopulation * 100.0/ratedNeutronPopulation))
+	Global.player_radiation += 0.00003 * delta # microsieverts

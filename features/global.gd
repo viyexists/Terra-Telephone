@@ -6,6 +6,7 @@ var player: CharacterBody2D
 var player_immune: bool = false
 
 var player_inventory: Array[int]
+var player_radiation: float = 0.0
 
 var current_stage: int = 0
 var current_stage_node: Node
