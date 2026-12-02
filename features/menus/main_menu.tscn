@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://boyk1ggruugu2" path="res://features/menus/main_menu.gd" id="1_ilxdq"]
 [ext_resource type="Texture2D" uid="uid://gwvtmumck33u" path="res://assets/terrafried_logo/Terrrafried_Logo.png" id="2_ilxdq"]
 [ext_resource type="PackedScene" uid="uid://3rckugmiqiq6" path="res://features/levels/tutorial_stage.tscn" id="3_82xxc"]
+[ext_resource type="AudioStream" uid="uid://s7cgkxns2sl7" path="res://assets/terra_assets/sounds/music/town.mp3" id="5_is0er"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tg1c1"]
 
@@ -76,6 +77,11 @@ offset_bottom = 591.0
 pivot_offset = Vector2(115, 30)
 theme_override_font_sizes/font_size = 48
 text = "Quit"
+
+[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=111294788]
+stream = ExtResource("5_is0er")
+autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]

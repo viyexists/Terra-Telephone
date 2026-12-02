@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/town.mp3-ef37c92c10403dc8eaa7556f5ca3badf.mp3
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0
