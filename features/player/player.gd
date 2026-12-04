@@ -26,6 +26,10 @@ var levelBalloon
 @onready var player_body: AnimatedSprite2D = $Sprite/PlayerBody
 @onready var player_clothes: AnimatedSprite2D = $Sprite/PlayerClothes
 
+#player sound effects 
+@onready var hit: AudioStreamPlayer = $hit
+
+
 ## If the controls are inverted, up is down, right is left, etc.
 ## This is caused when you obtain a certain item.
 var is_controls_inverted: bool = false
@@ -138,9 +142,9 @@ func take_damage(damage_taken: float) -> void:
 	tween.tween_property(self, "modulate", Color.WHITE, 0.1)
 	tween.tween_property(self, "modulate", Color(1.0, 0.534, 0.469, 1.0), 0.1)
 	tween.tween_property(self, "modulate", Color.WHITE, 0.1)
+	hit.play()
 	
-	
-	#$Camera2D.add_trauma(5)
+	$Camera2D.add_trauma(10)
 	
 	health -= damage_taken
 	if health <= 0:

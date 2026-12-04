@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cgf2jhoru700j" path="res://assets/terra_assets/sprites/player/walk-clothes-sheet.webp" id="5_ray8b"]
 [ext_resource type="Script" uid="uid://cytnb3ejsh4ci" path="res://features/player/attacks.gd" id="7_q1etv"]
 [ext_resource type="PackedScene" uid="uid://dam1aix5m0j01" path="res://features/entities/rotten_tomato.tscn" id="8_gj24u"]
+[ext_resource type="AudioStream" uid="uid://cf2ar8kygh7hg" path="res://assets/music-sfx/sfx/hit.wav" id="10_47rrt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_giy8y"]
 radius = 16.0
@@ -285,7 +286,6 @@ animations = [{
 [node name="Player" type="CharacterBody2D" unique_id=1646932784 groups=["enemies", "player"]]
 z_index = 1
 script = ExtResource("1_yse43")
-vignette_enabled = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1545758620]
 position = Vector2(34, -17)
@@ -370,3 +370,6 @@ tomato = ExtResource("8_gj24u")
 [node name="UI" parent="." unique_id=1434014047 instance=ExtResource("2_ray8b")]
 visible = false
 metadata/_edit_use_anchors_ = true
+
+[node name="hit" type="AudioStreamPlayer" parent="." unique_id=706482215]
+stream = ExtResource("10_47rrt")

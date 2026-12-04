@@ -1,6 +1,8 @@
 class_name level_2_chernobyl_control_room
 extends Subarea
 
+@onready var knock: AudioStreamPlayer = $Seed/AudioStreamPlayer
+
 static var exploded: bool = false
 var set_exploded: bool = false
 
@@ -34,9 +36,22 @@ var panel_l4 = preload("res://assets/custom/mosaic/mosaic_panel_l4.png")
 var panelTextures = [panel_unlit, panel_normal, panel_l1, panel_l2, panel_l3, panel_l4]
 var panelSetpoint = [0.0, 0.2, 1.08, 1.25, 2.0, 3.0]
 
+
+##sound/jumpscare(?)
+##i made it wait for like some time before i do it so it is a bit scary and surprising 
+func jumpscare(seconds):
+	print("timer start")
+	await get_tree().create_timer(seconds).timeout
+	print("audio played :3 yay")
+	knock.play()
+	
+func _ready():
+	jumpscare(7)
+
 # Cheap reactor physics
 # Yes, I condensed the entirety of R304B 1.7 and R304P 2.1 into 12 lines of gdscript
 func _physics_process(delta: float) -> void:
+
 	var keff = 1
 	if AZ5Initiated:
 		timeSinceAZ5Initiated += delta

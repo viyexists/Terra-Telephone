@@ -13,6 +13,7 @@
 [ext_resource type="FontFile" uid="uid://bd3pnhvp8f5yx" path="res://assets/terra_assets/fonts/ATP-Pleasurize.woff2" id="11_oxtoy"]
 [ext_resource type="Texture2D" uid="uid://b5odyum02qtcf" path="res://assets/custom/mosaic/mosaic_panel_unlit.png" id="12_ijbrq"]
 [ext_resource type="Texture2D" uid="uid://otlgywtel408" path="res://assets/custom/mosaic/mosaic_panel_normal.png" id="12_kxdlm"]
+[ext_resource type="AudioStream" uid="uid://b87l3cns3ikbx" path="res://assets/music-sfx/sfx/door_knock_3x.wav" id="14_db3l6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1lg8"]
 size = Vector2(931, 1607)
@@ -94,6 +95,11 @@ position = Vector2(173, -1543)
 
 [node name="Seed" parent="." unique_id=1413849496 instance=ExtResource("5_uom5x")]
 position = Vector2(2921, -268)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Seed" unique_id=1605338310]
+stream = ExtResource("14_db3l6")
+pitch_scale = 0.71
+bus = &"Sound FX"
 
 [node name="Coin" parent="." unique_id=2052972169 instance=ExtResource("6_adhn7")]
 position = Vector2(5499, -130)
