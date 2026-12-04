@@ -24,6 +24,7 @@ buses/default_bus_layout="uid://c2kdr8y4vtefb"
 Global="*uid://cjml3xae06gtc"
 Items="*uid://dmth655r264rg"
 Magic="*uid://bwu5bnqv565mo"
+DialogueManager="*uid://c3rodes2l3gxb"
 
 [display]
 
@@ -32,7 +33,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/gut/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg", "res://addons/godot_super-wakatime/plugin.cfg", "res://addons/gut/plugin.cfg")
 
 [global_group]
 
