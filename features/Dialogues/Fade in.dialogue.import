@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ckd3xj555hmss"
+path="res://.godot/imported/Fade in.dialogue-01b133bce554b75a21887ed8c9090b77.tres"
+
+[deps]
+
+source_file="res://features/Dialogues/Fade in.dialogue"
+dest_files=["res://.godot/imported/Fade in.dialogue-01b133bce554b75a21887ed8c9090b77.tres"]
+
+[params]
+
+defaults=true

@@ -10,7 +10,44 @@
 [ext_resource type="PackedScene" uid="uid://8h0gl6br5do4" path="res://features/environment/rock_3.tscn" id="8_0a70k"]
 [ext_resource type="PackedScene" uid="uid://dadnvegoeuodn" path="res://features/environment/tree_apple.tscn" id="9_j15d0"]
 [ext_resource type="PackedScene" uid="uid://bc21ffv7ellnt" path="res://features/environment/tree_willow.tscn" id="10_b8gkn"]
-[ext_resource type="Script" uid="uid://w80fcqeblnlk" path="res://features/environment/obstacle.gd" id="10_kil4w"]
+[ext_resource type="Script" uid="uid://2o2dqq660818" path="res://features/Dialogues/dialogue scripts/introdialogue.gd" id="11_b8gkn"]
+[ext_resource type="AudioStream" uid="uid://dpcw0bi4lyq0f" path="res://assets/music-sfx/sfx/chain_rattle.wav" id="11_rahwi"]
+
+[sub_resource type="Animation" id="Animation_rahwi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0, 0, 0, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_0a70k"]
+resource_name = "fadeout"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(0, 0, 0, 1), Color(0.62352943, 0.62352943, 0.62352943, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j15d0"]
+_data = {
+&"RESET": SubResource("Animation_rahwi"),
+&"fadeout": SubResource("Animation_0a70k")
+}
 
 [node name="Level" type="Node2D" unique_id=1317548375 node_paths=PackedStringArray("player", "base")]
 script = ExtResource("1_vfbsf")
@@ -39,560 +76,470 @@ z_index = 1
 position = Vector2(2763, -1012)
 scale = Vector2(4.7425966, 4.7425966)
 
-[node name="@Node2D@116497" type="Node2D" parent="WallCreator" unique_id=333078300 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116497" parent="WallCreator" unique_id=333078300 instance=ExtResource("7_rahwi")]
 position = Vector2(-2639, -2886)
 scale = Vector2(1.1272002, 1.1272002)
-script = ExtResource("10_kil4w")
 
-[node name="TreeWillow" type="Node2D" parent="WallCreator" unique_id=1955851984 instance=ExtResource("10_b8gkn")]
+[node name="TreeWillow" parent="WallCreator" unique_id=1955851984 instance=ExtResource("10_b8gkn")]
 position = Vector2(-2917.162, -2690.601)
 scale = Vector2(1.2619164, 1.2619164)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116498" type="Node2D" parent="WallCreator" unique_id=1602872176 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116498" parent="WallCreator" unique_id=1602872176 instance=ExtResource("7_rahwi")]
 position = Vector2(-3293.6113, -2426.1587)
 scale = Vector2(2.0864103, 2.0864103)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116499" type="Node2D" parent="WallCreator" unique_id=1994649479 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116499" parent="WallCreator" unique_id=1994649479 instance=ExtResource("6_b8gkn")]
 position = Vector2(-3400.3354, -2351.1887)
 scale = Vector2(0.9868653, 0.9868653)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116500" type="Node2D" parent="WallCreator" unique_id=702329380 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116500" parent="WallCreator" unique_id=702329380 instance=ExtResource("8_0a70k")]
 position = Vector2(-3450.5247, -2315.9326)
 scale = Vector2(1.755429, 1.755429)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116501" type="Node2D" parent="WallCreator" unique_id=1627266997 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116501" parent="WallCreator" unique_id=1627266997 instance=ExtResource("7_rahwi")]
 position = Vector2(-3576.608, -2227.3638)
 scale = Vector2(0.78340185, 0.78340185)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116502" type="Node2D" parent="WallCreator" unique_id=926622112 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116502" parent="WallCreator" unique_id=926622112 instance=ExtResource("6_b8gkn")]
 position = Vector2(-3775, -2088)
 scale = Vector2(2.2578664, 2.2578664)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116503" type="Node2D" parent="WallCreator" unique_id=2045622144 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116503" parent="WallCreator" unique_id=2045622144 instance=ExtResource("10_b8gkn")]
 position = Vector2(-3821, -1811)
 scale = Vector2(1.9619353, 1.9619353)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116504" type="Node2D" parent="WallCreator" unique_id=2047632497 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116504" parent="WallCreator" unique_id=2047632497 instance=ExtResource("10_b8gkn")]
 position = Vector2(-3821, -1566)
 scale = Vector2(1.9203274, 1.9203274)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116505" type="Node2D" parent="WallCreator" unique_id=2023734470 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116505" parent="WallCreator" unique_id=2023734470 instance=ExtResource("8_0a70k")]
 position = Vector2(-3821, -1305)
 scale = Vector2(1.6351376, 1.6351376)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116506" type="Node2D" parent="WallCreator" unique_id=1558428740 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116506" parent="WallCreator" unique_id=1558428740 instance=ExtResource("8_0a70k")]
 position = Vector2(-3851.6055, -1193.7664)
 scale = Vector2(1.7185639, 1.7185639)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116507" type="Node2D" parent="WallCreator" unique_id=1138240635 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116507" parent="WallCreator" unique_id=1138240635 instance=ExtResource("10_b8gkn")]
 position = Vector2(-3914, -967)
 scale = Vector2(1.5186582, 1.5186582)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116508" type="Node2D" parent="WallCreator" unique_id=1532846777 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116508" parent="WallCreator" unique_id=1532846777 instance=ExtResource("10_b8gkn")]
 position = Vector2(-3971.2295, -868.29987)
 scale = Vector2(0.8086005, 0.8086005)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116509" type="Node2D" parent="WallCreator" unique_id=203682572 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116509" parent="WallCreator" unique_id=203682572 instance=ExtResource("8_0a70k")]
 position = Vector2(-4036.066, -756.4807)
 scale = Vector2(1.1701165, 1.1701165)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116510" type="Node2D" parent="WallCreator" unique_id=2144580023 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116510" parent="WallCreator" unique_id=2144580023 instance=ExtResource("9_j15d0")]
 position = Vector2(-4190, -491)
 scale = Vector2(2, 2)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116511" type="Node2D" parent="WallCreator" unique_id=1392030438 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116511" parent="WallCreator" unique_id=1392030438 instance=ExtResource("8_0a70k")]
 position = Vector2(-4205, -153)
 scale = Vector2(1.9298056, 1.9298056)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116512" type="Node2D" parent="WallCreator" unique_id=547565088 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116512" parent="WallCreator" unique_id=547565088 instance=ExtResource("6_b8gkn")]
 position = Vector2(-4098, 154)
 scale = Vector2(1.0507607, 1.0507607)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116513" type="Node2D" parent="WallCreator" unique_id=2755681 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116513" parent="WallCreator" unique_id=2755681 instance=ExtResource("7_rahwi")]
 position = Vector2(-3960, 446)
 scale = Vector2(1.8517935, 1.8517935)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116514" type="Node2D" parent="WallCreator" unique_id=2010545578 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116514" parent="WallCreator" unique_id=2010545578 instance=ExtResource("9_j15d0")]
 position = Vector2(-4083, 738)
 scale = Vector2(1.317694, 1.317694)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116515" type="Node2D" parent="WallCreator" unique_id=1560131801 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116515" parent="WallCreator" unique_id=1560131801 instance=ExtResource("8_0a70k")]
 position = Vector2(-4052, 983)
 scale = Vector2(0.9133938, 0.9133938)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116516" type="Node2D" parent="WallCreator" unique_id=1478831713 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116516" parent="WallCreator" unique_id=1478831713 instance=ExtResource("7_rahwi")]
 position = Vector2(-3866.0002, 1258)
 scale = Vector2(1.6000556, 1.6000556)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116517" type="Node2D" parent="WallCreator" unique_id=484194289 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116517" parent="WallCreator" unique_id=484194289 instance=ExtResource("8_0a70k")]
 position = Vector2(-3832.0005, 1510.0001)
 scale = Vector2(1.6999217, 1.6999217)
-script = ExtResource("10_kil4w")
 
 [node name="_Node2D_116517" parent="WallCreator" unique_id=36140283 instance=ExtResource("8_0a70k")]
 position = Vector2(-2748, -2763)
 scale = Vector2(2.8897338, 2.8897338)
 
-[node name="@Node2D@116518" type="Node2D" parent="WallCreator" unique_id=1187990930 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116518" parent="WallCreator" unique_id=1187990930 instance=ExtResource("6_b8gkn")]
 position = Vector2(-3534.0002, 1718)
 scale = Vector2(1.725125, 1.725125)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116519" type="Node2D" parent="WallCreator" unique_id=448328853 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116519" parent="WallCreator" unique_id=448328853 instance=ExtResource("6_b8gkn")]
 position = Vector2(-4181, 1131)
 scale = Vector2(2.1777503, 2.1777503)
-script = ExtResource("10_kil4w")
 
 [node name="_Node2D_116520" parent="WallCreator" unique_id=1616001567 instance=ExtResource("6_b8gkn")]
 z_index = 1
 position = Vector2(2804.0002, 948)
 scale = Vector2(4.7425966, 4.7425966)
 
-[node name="@Node2D@116520" type="Node2D" parent="WallCreator" unique_id=1986952945 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116520" parent="WallCreator" unique_id=1986952945 instance=ExtResource("6_b8gkn")]
 position = Vector2(-3211, 1997.0001)
 scale = Vector2(2.2777543, 2.2777543)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116521" type="Node2D" parent="WallCreator" unique_id=2038658967 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116521" parent="WallCreator" unique_id=2038658967 instance=ExtResource("10_b8gkn")]
 position = Vector2(-2677, 1997)
 scale = Vector2(1.4388697, 1.4388697)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116522" type="Node2D" parent="WallCreator" unique_id=111295376 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116522" parent="WallCreator" unique_id=111295376 instance=ExtResource("7_rahwi")]
 position = Vector2(-2268, 2133)
 scale = Vector2(2.2443638, 2.2443638)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116523" type="Node2D" parent="WallCreator" unique_id=1334143237 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116523" parent="WallCreator" unique_id=1334143237 instance=ExtResource("8_0a70k")]
 position = Vector2(-1785, 2196)
 scale = Vector2(1.5044514, 1.5044514)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116524" type="Node2D" parent="WallCreator" unique_id=1433173821 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116524" parent="WallCreator" unique_id=1433173821 instance=ExtResource("6_b8gkn")]
 position = Vector2(-1453, 2220)
 scale = Vector2(0.9052443, 0.9052443)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116525" type="Node2D" parent="WallCreator" unique_id=1097108501 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116525" parent="WallCreator" unique_id=1097108501 instance=ExtResource("6_b8gkn")]
 position = Vector2(-1135, 2259)
 scale = Vector2(1.6787401, 1.6787401)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116526" type="Node2D" parent="WallCreator" unique_id=1401607893 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116526" parent="WallCreator" unique_id=1401607893 instance=ExtResource("9_j15d0")]
 position = Vector2(-841, 2196)
 scale = Vector2(1.3785924, 1.3785924)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116527" type="Node2D" parent="WallCreator" unique_id=1523629799 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116527" parent="WallCreator" unique_id=1523629799 instance=ExtResource("7_rahwi")]
 position = Vector2(-474, 2091)
 scale = Vector2(1.812136, 1.812136)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116528" type="Node2D" parent="WallCreator" unique_id=1378322701 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116528" parent="WallCreator" unique_id=1378322701 instance=ExtResource("7_rahwi")]
 position = Vector2(-180.70093, 2060.1006)
 scale = Vector2(1.9714763, 1.9714763)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116529" type="Node2D" parent="WallCreator" unique_id=1821173705 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116529" parent="WallCreator" unique_id=1821173705 instance=ExtResource("9_j15d0")]
 position = Vector2(124, 2028)
 scale = Vector2(1.2416136, 1.2416136)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116530" type="Node2D" parent="WallCreator" unique_id=1185874256 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116530" parent="WallCreator" unique_id=1185874256 instance=ExtResource("7_rahwi")]
 position = Vector2(493.27783, 1954.0035)
 scale = Vector2(2.1579106, 2.1579106)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116531" type="Node2D" parent="WallCreator" unique_id=262606098 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116531" parent="WallCreator" unique_id=262606098 instance=ExtResource("8_0a70k")]
 position = Vector2(648, 1923)
 scale = Vector2(1.2023585, 1.2023585)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116532" type="Node2D" parent="WallCreator" unique_id=213974889 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116532" parent="WallCreator" unique_id=213974889 instance=ExtResource("6_b8gkn")]
 position = Vector2(1045.457, 1826.9043)
 scale = Vector2(1.3174235, 1.3174235)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116533" type="Node2D" parent="WallCreator" unique_id=1365300433 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116533" parent="WallCreator" unique_id=1365300433 instance=ExtResource("6_b8gkn")]
 position = Vector2(1256, 1776)
 scale = Vector2(1.8291541, 1.8291541)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116534" type="Node2D" parent="WallCreator" unique_id=1803269671 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116534" parent="WallCreator" unique_id=1803269671 instance=ExtResource("8_0a70k")]
 position = Vector2(1429.49, 1650.7211)
 scale = Vector2(1.0945537, 1.0945537)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116535" type="Node2D" parent="WallCreator" unique_id=100995214 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116535" parent="WallCreator" unique_id=100995214 instance=ExtResource("7_rahwi")]
 position = Vector2(1536.3472, 1573.5586)
 scale = Vector2(2.1634371, 2.1634371)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116536" type="Node2D" parent="WallCreator" unique_id=1081975395 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116536" parent="WallCreator" unique_id=1081975395 instance=ExtResource("9_j15d0")]
 position = Vector2(1749, 1420)
 scale = Vector2(1.2042692, 1.2042692)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116537" type="Node2D" parent="WallCreator" unique_id=368352949 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116537" parent="WallCreator" unique_id=368352949 instance=ExtResource("8_0a70k")]
 position = Vector2(2047.6978, 1130.9382)
 scale = Vector2(1.8722199, 1.8722199)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116538" type="Node2D" parent="WallCreator" unique_id=1006187515 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116538" parent="WallCreator" unique_id=1006187515 instance=ExtResource("8_0a70k")]
 position = Vector2(2315.891, 871.39575)
 scale = Vector2(0.7468996, 0.7468996)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116539" type="Node2D" parent="WallCreator" unique_id=353878157 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116539" parent="WallCreator" unique_id=353878157 instance=ExtResource("7_rahwi")]
 position = Vector2(2400, 790)
 scale = Vector2(0.78228045, 0.78228045)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116540" type="Node2D" parent="WallCreator" unique_id=774772029 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116540" parent="WallCreator" unique_id=774772029 instance=ExtResource("7_rahwi")]
 position = Vector2(2634.5427, 672.8759)
 scale = Vector2(0.8728983, 0.8728983)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116541" type="Node2D" parent="WallCreator" unique_id=68555297 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116541" parent="WallCreator" unique_id=68555297 instance=ExtResource("8_0a70k")]
 position = Vector2(2696.5354, 641.9185)
 scale = Vector2(2.028514, 2.028514)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116542" type="Node2D" parent="WallCreator" unique_id=918041214 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116542" parent="WallCreator" unique_id=918041214 instance=ExtResource("8_0a70k")]
 position = Vector2(2827.5132, 576.51196)
 scale = Vector2(0.95988494, 0.95988494)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116543" type="Node2D" parent="WallCreator" unique_id=423122477 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116543" parent="WallCreator" unique_id=423122477 instance=ExtResource("7_rahwi")]
 position = Vector2(3129.8882, 458.48114)
 scale = Vector2(0.90509766, 0.90509766)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116544" type="Node2D" parent="WallCreator" unique_id=1006452549 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116544" parent="WallCreator" unique_id=1006452549 instance=ExtResource("8_0a70k")]
 position = Vector2(3354, 371)
 scale = Vector2(0.89721435, 0.89721435)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116545" type="Node2D" parent="WallCreator" unique_id=916209165 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116545" parent="WallCreator" unique_id=916209165 instance=ExtResource("7_rahwi")]
 position = Vector2(-1764, -2975)
 scale = Vector2(1.5398145, 1.5398145)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116546" type="Node2D" parent="WallCreator" unique_id=1280135087 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116546" parent="WallCreator" unique_id=1280135087 instance=ExtResource("10_b8gkn")]
 position = Vector2(-2173, -2975)
 scale = Vector2(1.7856282, 1.7856282)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116547" type="Node2D" parent="WallCreator" unique_id=802646719 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116547" parent="WallCreator" unique_id=802646719 instance=ExtResource("6_b8gkn")]
 position = Vector2(-2435, -2964)
 scale = Vector2(1.1212679, 1.1212679)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116548" type="Node2D" parent="WallCreator" unique_id=163295039 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116548" parent="WallCreator" unique_id=163295039 instance=ExtResource("10_b8gkn")]
 position = Vector2(-1475.7994, -2926.8328)
 scale = Vector2(1.3631916, 1.3631916)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116549" type="Node2D" parent="WallCreator" unique_id=80221598 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116549" parent="WallCreator" unique_id=80221598 instance=ExtResource("9_j15d0")]
 position = Vector2(-1093, -2912)
 scale = Vector2(1.4942625, 1.4942625)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116550" type="Node2D" parent="WallCreator" unique_id=1752904977 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116550" parent="WallCreator" unique_id=1752904977 instance=ExtResource("6_b8gkn")]
 position = Vector2(-516, -2912)
 scale = Vector2(1.7017965, 1.7017965)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116551" type="Node2D" parent="WallCreator" unique_id=919640038 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116551" parent="WallCreator" unique_id=919640038 instance=ExtResource("7_rahwi")]
 position = Vector2(-212, -2922)
 scale = Vector2(1.3657291, 1.3657291)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116552" type="Node2D" parent="WallCreator" unique_id=1804929962 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116552" parent="WallCreator" unique_id=1804929962 instance=ExtResource("9_j15d0")]
 position = Vector2(123.76318, -2929.0488)
 scale = Vector2(1.133937, 1.133937)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116553" type="Node2D" parent="WallCreator" unique_id=628945636 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116553" parent="WallCreator" unique_id=628945636 instance=ExtResource("6_b8gkn")]
 position = Vector2(312, -2933)
 scale = Vector2(1.5072769, 1.5072769)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116554" type="Node2D" parent="WallCreator" unique_id=116739280 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116554" parent="WallCreator" unique_id=116739280 instance=ExtResource("9_j15d0")]
 position = Vector2(627, -2880)
 scale = Vector2(1.6270286, 1.6270286)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116555" type="Node2D" parent="WallCreator" unique_id=441965415 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116555" parent="WallCreator" unique_id=441965415 instance=ExtResource("6_b8gkn")]
 position = Vector2(805, -2922)
 scale = Vector2(2.432246, 2.432246)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116556" type="Node2D" parent="WallCreator" unique_id=1245522588 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116556" parent="WallCreator" unique_id=1245522588 instance=ExtResource("6_b8gkn")]
 position = Vector2(996.1394, -2889.4321)
 scale = Vector2(1.3959765, 1.3959765)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116557" type="Node2D" parent="WallCreator" unique_id=2106499650 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116557" parent="WallCreator" unique_id=2106499650 instance=ExtResource("10_b8gkn")]
 position = Vector2(1298, -2838)
 scale = Vector2(1.903373, 1.903373)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116558" type="Node2D" parent="WallCreator" unique_id=1845077017 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116558" parent="WallCreator" unique_id=1845077017 instance=ExtResource("9_j15d0")]
 position = Vector2(1578, -2816)
 scale = Vector2(1.1296523, 1.1296523)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116559" type="Node2D" parent="WallCreator" unique_id=557104712 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116559" parent="WallCreator" unique_id=557104712 instance=ExtResource("8_0a70k")]
 position = Vector2(1739, -2828)
 scale = Vector2(2.378324, 2.378324)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116560" type="Node2D" parent="WallCreator" unique_id=2015237443 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116560" parent="WallCreator" unique_id=2015237443 instance=ExtResource("6_b8gkn")]
 position = Vector2(1991, -2681)
 scale = Vector2(1.8016672, 1.8016672)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116561" type="Node2D" parent="WallCreator" unique_id=1657809714 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116561" parent="WallCreator" unique_id=1657809714 instance=ExtResource("8_0a70k")]
 position = Vector2(2326, -2555)
 scale = Vector2(0.73242366, 0.73242366)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116562" type="Node2D" parent="WallCreator" unique_id=103356460 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116562" parent="WallCreator" unique_id=103356460 instance=ExtResource("7_rahwi")]
 position = Vector2(2609, -2356)
 scale = Vector2(0.9038493, 0.9038493)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116563" type="Node2D" parent="WallCreator" unique_id=2005951784 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116563" parent="WallCreator" unique_id=2005951784 instance=ExtResource("9_j15d0")]
 position = Vector2(2872, -2094)
 scale = Vector2(1.3238664, 1.3238664)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116564" type="Node2D" parent="WallCreator" unique_id=1086042592 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116564" parent="WallCreator" unique_id=1086042592 instance=ExtResource("10_b8gkn")]
 position = Vector2(2945.7808, -1957.0286)
 scale = Vector2(2.312021, 2.312021)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116565" type="Node2D" parent="WallCreator" unique_id=1248948596 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116565" parent="WallCreator" unique_id=1248948596 instance=ExtResource("6_b8gkn")]
 position = Vector2(3081, -1706)
 scale = Vector2(1.3701727, 1.3701727)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116566" type="Node2D" parent="WallCreator" unique_id=836682626 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116566" parent="WallCreator" unique_id=836682626 instance=ExtResource("6_b8gkn")]
 position = Vector2(3189.9424, -1609.5245)
 scale = Vector2(1.8960268, 1.8960268)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116567" type="Node2D" parent="WallCreator" unique_id=1681350698 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116567" parent="WallCreator" unique_id=1681350698 instance=ExtResource("7_rahwi")]
 position = Vector2(3448, -1381)
 scale = Vector2(1.7069652, 1.7069652)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116568" type="Node2D" parent="WallCreator" unique_id=1584477460 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116568" parent="WallCreator" unique_id=1584477460 instance=ExtResource("6_b8gkn")]
 position = Vector2(3648, -1360)
 scale = Vector2(1.2980002, 1.2980002)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116569" type="Node2D" parent="WallCreator" unique_id=400162916 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116569" parent="WallCreator" unique_id=400162916 instance=ExtResource("9_j15d0")]
 position = Vector2(4109, -1307)
 scale = Vector2(2.1073804, 2.1073804)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116570" type="Node2D" parent="WallCreator" unique_id=11659742 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116570" parent="WallCreator" unique_id=11659742 instance=ExtResource("8_0a70k")]
 position = Vector2(4696, -1391)
 scale = Vector2(2.2961507, 2.2961507)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116571" type="Node2D" parent="WallCreator" unique_id=322227496 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116571" parent="WallCreator" unique_id=322227496 instance=ExtResource("10_b8gkn")]
 position = Vector2(5064, -1349)
 scale = Vector2(1.4139435, 1.4139435)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116572" type="Node2D" parent="WallCreator" unique_id=533117583 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116572" parent="WallCreator" unique_id=533117583 instance=ExtResource("9_j15d0")]
 position = Vector2(5462, -1391)
 scale = Vector2(1.8147992, 1.8147992)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116573" type="Node2D" parent="WallCreator" unique_id=1063301928 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116573" parent="WallCreator" unique_id=1063301928 instance=ExtResource("9_j15d0")]
 position = Vector2(3522, 350)
 scale = Vector2(1.0683094, 1.0683094)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116574" type="Node2D" parent="WallCreator" unique_id=1015677074 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116574" parent="WallCreator" unique_id=1015677074 instance=ExtResource("10_b8gkn")]
 position = Vector2(4036, 329)
 scale = Vector2(1.1444277, 1.1444277)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116575" type="Node2D" parent="WallCreator" unique_id=2086580963 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116575" parent="WallCreator" unique_id=2086580963 instance=ExtResource("6_b8gkn")]
 position = Vector2(4497, 287)
 scale = Vector2(0.92870307, 0.92870307)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116576" type="Node2D" parent="WallCreator" unique_id=1944240360 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116576" parent="WallCreator" unique_id=1944240360 instance=ExtResource("8_0a70k")]
 position = Vector2(3333.0002, 98)
 scale = Vector2(1.9927175, 1.9927175)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116577" type="Node2D" parent="WallCreator" unique_id=326420012 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116577" parent="WallCreator" unique_id=326420012 instance=ExtResource("7_rahwi")]
 position = Vector2(3270, 339)
 scale = Vector2(2.385532, 2.385532)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116578" type="Node2D" parent="WallCreator" unique_id=449152355 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116578" parent="WallCreator" unique_id=449152355 instance=ExtResource("6_b8gkn")]
 position = Vector2(3778.972, 315.865)
 scale = Vector2(1.249872, 1.249872)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116579" type="Node2D" parent="WallCreator" unique_id=42704818 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116579" parent="WallCreator" unique_id=42704818 instance=ExtResource("8_0a70k")]
 position = Vector2(4258.325, 294.07642)
 scale = Vector2(1.0246513, 1.0246513)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116580" type="Node2D" parent="WallCreator" unique_id=292007564 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116580" parent="WallCreator" unique_id=292007564 instance=ExtResource("6_b8gkn")]
 position = Vector2(4634, 277)
 scale = Vector2(1.0334622, 1.0334622)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116581" type="Node2D" parent="WallCreator" unique_id=811233035 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116581" parent="WallCreator" unique_id=811233035 instance=ExtResource("6_b8gkn")]
 position = Vector2(5022, 277)
 scale = Vector2(1.1834887, 1.1834887)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116582" type="Node2D" parent="WallCreator" unique_id=996899066 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116582" parent="WallCreator" unique_id=996899066 instance=ExtResource("8_0a70k")]
 position = Vector2(5567, 277)
 scale = Vector2(1.2835305, 1.2835305)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116583" type="Node2D" parent="WallCreator" unique_id=418633764 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116583" parent="WallCreator" unique_id=418633764 instance=ExtResource("10_b8gkn")]
 position = Vector2(5798, 266)
 scale = Vector2(1.1637359, 1.1637359)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116584" type="Node2D" parent="WallCreator" unique_id=517247167 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116584" parent="WallCreator" unique_id=517247167 instance=ExtResource("7_rahwi")]
 position = Vector2(6238, 277)
 scale = Vector2(2.2473433, 2.2473433)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116585" type="Node2D" parent="WallCreator" unique_id=1875521744 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116585" parent="WallCreator" unique_id=1875521744 instance=ExtResource("9_j15d0")]
 position = Vector2(6637, 298)
 scale = Vector2(2.3005738, 2.3005738)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116586" type="Node2D" parent="WallCreator" unique_id=535266520 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116586" parent="WallCreator" unique_id=535266520 instance=ExtResource("6_b8gkn")]
 position = Vector2(5640, -1412)
 scale = Vector2(2.2728505, 2.2728505)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116587" type="Node2D" parent="WallCreator" unique_id=213283292 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116587" parent="WallCreator" unique_id=213283292 instance=ExtResource("10_b8gkn")]
 position = Vector2(5913, -1391)
 scale = Vector2(1.8249533, 1.8249533)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116588" type="Node2D" parent="WallCreator" unique_id=1688273932 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116588" parent="WallCreator" unique_id=1688273932 instance=ExtResource("7_rahwi")]
 position = Vector2(6049, -1391)
 scale = Vector2(2.1174252, 2.1174252)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116589" type="Node2D" parent="WallCreator" unique_id=1704628348 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116589" parent="WallCreator" unique_id=1704628348 instance=ExtResource("10_b8gkn")]
 position = Vector2(6259, -1402)
 scale = Vector2(1.7944034, 1.7944034)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116590" type="Node2D" parent="WallCreator" unique_id=1150362793 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116590" parent="WallCreator" unique_id=1150362793 instance=ExtResource("9_j15d0")]
 position = Vector2(6532, -1443)
 scale = Vector2(2.15907, 2.15907)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116591" type="Node2D" parent="WallCreator" unique_id=596928614 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116591" parent="WallCreator" unique_id=596928614 instance=ExtResource("8_0a70k")]
 position = Vector2(6700, -1475)
 scale = Vector2(1.4070687, 1.4070687)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116592" type="Node2D" parent="WallCreator" unique_id=660498524 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116592" parent="WallCreator" unique_id=660498524 instance=ExtResource("9_j15d0")]
 position = Vector2(7014, -1485)
 scale = Vector2(2.1125293, 2.1125293)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116593" type="Node2D" parent="WallCreator" unique_id=1667169215 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116593" parent="WallCreator" unique_id=1667169215 instance=ExtResource("10_b8gkn")]
 position = Vector2(7235, -1496)
 scale = Vector2(0.90188354, 0.90188354)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116594" type="Node2D" parent="WallCreator" unique_id=1301564629 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116594" parent="WallCreator" unique_id=1301564629 instance=ExtResource("8_0a70k")]
 position = Vector2(7476, -1496)
 scale = Vector2(0.7544076, 0.7544076)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116595" type="Node2D" parent="WallCreator" unique_id=691756777 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116595" parent="WallCreator" unique_id=691756777 instance=ExtResource("9_j15d0")]
 position = Vector2(7801, -1527)
 scale = Vector2(1.1454809, 1.1454809)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116596" type="Node2D" parent="WallCreator" unique_id=1928227080 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116596" parent="WallCreator" unique_id=1928227080 instance=ExtResource("7_rahwi")]
 position = Vector2(8147, -1580)
 scale = Vector2(1.2840905, 1.2840905)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116597" type="Node2D" parent="WallCreator" unique_id=1898273154 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116597" parent="WallCreator" unique_id=1898273154 instance=ExtResource("9_j15d0")]
 position = Vector2(8430, -1590)
 scale = Vector2(2.1745613, 2.1745613)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116598" type="Node2D" parent="WallCreator" unique_id=2032597882 instance=ExtResource("8_0a70k")]
+[node name="@Node2D@116598" parent="WallCreator" unique_id=2032597882 instance=ExtResource("8_0a70k")]
 position = Vector2(6836, 308)
 scale = Vector2(1.7554171, 1.7554171)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116599" type="Node2D" parent="WallCreator" unique_id=1003770076 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116599" parent="WallCreator" unique_id=1003770076 instance=ExtResource("6_b8gkn")]
 position = Vector2(7046, 308)
 scale = Vector2(0.9494648, 0.9494648)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116600" type="Node2D" parent="WallCreator" unique_id=481470541 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116600" parent="WallCreator" unique_id=481470541 instance=ExtResource("10_b8gkn")]
 position = Vector2(7235, 308)
 scale = Vector2(1.7340524, 1.7340524)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116601" type="Node2D" parent="WallCreator" unique_id=1678286490 instance=ExtResource("6_b8gkn")]
+[node name="@Node2D@116601" parent="WallCreator" unique_id=1678286490 instance=ExtResource("6_b8gkn")]
 position = Vector2(7654, 318)
 scale = Vector2(1.6051129, 1.6051129)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116602" type="Node2D" parent="WallCreator" unique_id=1777701425 groups=["apple_tree"] instance=ExtResource("9_j15d0")]
+[node name="@Node2D@116602" parent="WallCreator" unique_id=1777701425 instance=ExtResource("9_j15d0")]
 position = Vector2(7738, 339)
 scale = Vector2(2.2195942, 2.2195942)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116603" type="Node2D" parent="WallCreator" unique_id=1156608364 instance=ExtResource("10_b8gkn")]
+[node name="@Node2D@116603" parent="WallCreator" unique_id=1156608364 instance=ExtResource("10_b8gkn")]
 position = Vector2(8095, 339)
 scale = Vector2(1.6091601, 1.6091601)
-script = ExtResource("10_kil4w")
 
-[node name="@Node2D@116604" type="Node2D" parent="WallCreator" unique_id=1415820398 instance=ExtResource("7_rahwi")]
+[node name="@Node2D@116604" parent="WallCreator" unique_id=1415820398 instance=ExtResource("7_rahwi")]
 position = Vector2(8388, 339)
 scale = Vector2(2.0726194, 2.0726194)
-script = ExtResource("10_kil4w")
 
 [node name="_Node2D_116518" parent="WallCreator" unique_id=234026509 instance=ExtResource("8_0a70k")]
 position = Vector2(-4206, 160)
 scale = Vector2(2.8897338, 2.8897338)
+
+[node name="Backgrouond" type="CanvasLayer" parent="." unique_id=778351033]
+
+[node name="ColorRect" type="ColorRect" parent="Backgrouond" unique_id=1212018365]
+offset_left = -8833.0
+offset_top = -5787.0
+offset_right = 9290.0
+offset_bottom = 3481.0
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Backgrouond/ColorRect" unique_id=2119934979]
+libraries/ = SubResource("AnimationLibrary_j15d0")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Backgrouond/ColorRect" unique_id=94072927]
+stream = ExtResource("11_rahwi")
+pitch_scale = 0.86
+
+[node name="IntroDialogue" type="Node2D" parent="." unique_id=705607624]
+script = ExtResource("11_b8gkn")
