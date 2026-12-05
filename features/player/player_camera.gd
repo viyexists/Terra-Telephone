@@ -47,3 +47,7 @@ func _shake()->void:
 	rotation = max_roll * amount * noise.get_noise_2d(0.0, noise_y)
 	offset.x = base_offset.x + max_offset.x * amount * noise.get_noise_2d(100.0, noise_y)
 	offset.y = base_offset.y + max_offset.y * amount * noise.get_noise_2d(200.0, noise_y)
+
+func _zoom(zoom)-> void:
+	set_zoom(zoom)
+	
