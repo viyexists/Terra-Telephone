@@ -28,6 +28,7 @@ var levelBalloon
 
 #player sound effects 
 @onready var hit: AudioStreamPlayer = $hit
+@onready var cam: Camera2D = $Camera2D
 
 
 ## If the controls are inverted, up is down, right is left, etc.
@@ -219,6 +220,12 @@ func walk_path(points: Array[Vector2], z_during: int = -1, z_after: int = -1, z_
 	get_node("CollisionShape2D").set_deferred("disabled", false)
 	if z_after != -1: z_index = z_after
 
+#camera zoom funciton with tween
+func cam_zoom(zoom,time):
+	var tween = get_tree().create_tween()
+	tween.tween_property(cam,"zoom",Vector2(zoom),time)
+
+	
 
 # DEPRECATED
 # Was a TODO but retrying a level just uses die() which brings you back to the main menu

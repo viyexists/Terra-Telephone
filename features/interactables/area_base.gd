@@ -13,10 +13,12 @@ func _on_area_entered(area: Area2D) -> void:
 		if i == 0:
 			enterbase = true
 			print("entered working")
-			cam.set_zoom(0.1,0.1)
+			player.cam_zoom(Vector2(0.2,0.2),0.5)
+			await get_tree().create_timer(1).timeout
+			base_fade.play("base_fade")			
 			air.play(2)
-			base_fade.play("base_fade")
 			i += 1
-			await base_fade.animation_finished
+			await get_tree().create_timer(2).timeout
+			player.cam_zoom(Vector2(0.4,0.4),0.5)			
 			base.queue_free()
 			

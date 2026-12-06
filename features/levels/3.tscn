@@ -16,6 +16,14 @@
 [ext_resource type="AudioStream" uid="uid://d2kpwdnllvako" path="res://assets/music-sfx/sfx/ui_notification_eerie.wav" id="13_kil4w"]
 [ext_resource type="AudioStream" uid="uid://bi6thno5s6h24" path="res://assets/music-sfx/sfx/airwhoosh.mp3" id="14_j15d0"]
 
+[sub_resource type="Animation" id="Animation_tnwdq"]
+resource_name = "new_animation"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_f73eh"]
+_data = {
+&"new_animation": SubResource("Animation_tnwdq")
+}
+
 [sub_resource type="Animation" id="Animation_j15d0"]
 length = 0.001
 tracks/0/type = "value"
@@ -101,6 +109,9 @@ metadata/_custom_type_script = "uid://baliwsi8vvqi5"
 process_mode = 1
 y_sort_enabled = true
 position = Vector2(-942, 1175)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player" unique_id=1317957582]
+libraries/ = SubResource("AnimationLibrary_f73eh")
 
 [node name="Base" parent="." unique_id=847110166 instance=ExtResource("3_8j5p7")]
 position = Vector2(-852, -150)
