@@ -1,0 +1,61 @@
+## Had hydrogen make up docu for dialoge manager since its official one is obscure and messy 
+============================================================
+GODOT DIALOGUE MANAGER v4.x CHEATSHEET
+============================================================
+
+1. STRUCTURE & NAVIGATION
+------------------------------------------------------------
+~ title_name             -> Starts a section (used in show_dialogue_balloon(res, "title_name"))
+Character: Hello!        -> Spoken line (omit "Character:" for narrator)
+# comment                -> Comment (ignored)
+- Choice text            -> Player choice (indent lines underneath it)
+- Choice [if cond]       -> Choice only shown if cond is true
+=> other_title           -> Jump to another ~ title
+=> END                   -> End conversation
+=> END!                  -> Force-abort immediately (skips animations)
+=>< other_title          -> Jump to other_title, then return here after => END
+
+
+2. LOGIC, VARIABLES & CALLING FUNCTIONS (NO brackets on own line!)
+------------------------------------------------------------
+if cond: / elif / else:  -> Branch dialogue (uses indentation, no endif)
+while cond:              -> Loop indented lines while true
+set var = value          -> Change a variable (e.g. set Global.has_key = true)
+do func()                -> Run GDScript function (e.g. do SFX.play_knock())
+do await func()          -> Run async GDScript function and wait for it to finish
+{{variable}}             -> Print variable inside text ("Coins: {{Global.coins}}")
+[[Hi|Hello|Hey]]         -> Pick a random variation each time
+
+* Autoload note: Include the Autoload name (Global.my_var, SFX.play_knock())
+  unless added to Project Settings -> Dialogue Manager -> State Autoload Shortcuts.
+* Local script note: Pass [self] as 3rd arg in show_dialogue_balloon(res, "start", [self])
+  to call functions directly on that script (e.g. do eerie()).
+
+
+3. INLINE DIALOGUE MANAGER TAGS (Inside a spoken line!)
+------------------------------------------------------------
+[wait=1.5]               -> Pause typing mid-sentence for 1.5 seconds
+[speed=0.3]              -> Typing speed (< 1 = slower/creepier, > 1 = faster; no spaces around =)
+[next=auto]              -> Auto-advance to next line without clicking
+[next=1.0]               -> Wait 1.0s after typing finishes, then auto-advance
+[do my_func()]           -> Run function at that exact word mid-sentence
+[ID:my_id]               -> Optional static translation ID
+
+
+4. "WAVY THINGIES" (Godot RichTextLabel BBCode Effects)
+------------------------------------------------------------
+[wave amp=50 freq=5]text[/wave]            -> Wavy floating text
+[shake rate=20 level=5]text[/shake]        -> Shaking / trembling horror text
+[tornado radius=10 freq=2]text[/tornado]   -> Swirling letters
+[pulse freq=1.0 color=#ffffff40]text[/pulse] -> Pulsing color/alpha
+[fade start=4 length=14]text[/fade]         -> Fades out characters
+[rainbow freq=1.0 sat=0.8 val=0.8]text[/rainbow] -> Rainbow cycle
+[color=red]text[/color]                   -> Named color or hex (#ff0000)
+[font_size=28]text[/font_size]             -> Change font size for specific words
+[b]bold[/b]  [i]italic[/i]  [u]underline[/u]  [s]strikethrough[/s]
+
+
+QUICK REFERENCES IN GODOT:
+- Addons Docs: addons/dialogue_manager/docs/ (Writing_Dialogue.md, Conditions_Mutations.md, API.md)
+- More BBCode: Press F1 -> RichTextLabel (or Docs -> UI -> BBCode in RichTextLabel)
+============================================================

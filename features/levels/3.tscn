@@ -27,7 +27,7 @@ _data = {
 }
 
 [sub_resource type="Animation" id="Animation_j15d0"]
-length = 0.001
+length = 0.06666667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -50,10 +50,10 @@ tracks/0/path = NodePath(".:modulate:a")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.2, 0.4, 0.6333333, 0.8333333),
-"transitions": PackedFloat32Array(0.18946461, 0.18946461, 0.18946461, 0.18946461),
-"update": 1,
-"values": [1.0, 0.5, 0.2, 0.0]
+"times": PackedFloat32Array(0.2, 0.8333333),
+"transitions": PackedFloat32Array(0.18946461, 0.18946461),
+"update": 0,
+"values": [1.0, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tnwdq"]
@@ -102,10 +102,10 @@ _data = {
 size = Vector2(31.29, 20.349998)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w1mt8"]
-size = Vector2(1326.1827, 988.10547)
+size = Vector2(1326.1827, 1931.8013)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w7blf"]
-size = Vector2(94.2, 97.5)
+size = Vector2(151.69998, 130.19998)
 
 [sub_resource type="LabelSettings" id="LabelSettings_bn0o6"]
 font_size = 94
@@ -113,6 +113,96 @@ outline_size = 12
 outline_color = Color(0, 0, 0, 1)
 shadow_size = 11
 shadow_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_f73eh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.4026594, 0.3602854)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D:modulate:a")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_o6iyt"]
+resource_name = "seen"
+length = 1.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(-0.033333346, 0.36666667, 0.76666665),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.4026594, 0.3602854), Vector2(0.44, 0.393), Vector2(0.4026594, 0.3602854)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:skew")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.53333336, 0.8666667),
+"transitions": PackedFloat32Array(0.25881636, 1.3195075, 1, 1.3195075),
+"update": 0,
+"values": [0.0, -0.1500983156715125, 0.11868238913561437, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_xvju0"]
+resource_name = "vanish"
+length = 0.96666664
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xvju0"]
+_data = {
+&"RESET": SubResource("Animation_f73eh"),
+&"seen": SubResource("Animation_o6iyt"),
+&"vanish": SubResource("Animation_xvju0")
+}
 
 [node name="Level" type="Node2D" unique_id=1317548375 node_paths=PackedStringArray("player", "base")]
 script = ExtResource("1_vfbsf")
@@ -632,34 +722,33 @@ shape = SubResource("RectangleShape2D_bn0o6")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Area2D" unique_id=1664803277]
 stream = ExtResource("14_j15d0")
 
-[node name="Node2D" type="Node2D" parent="." unique_id=914989087]
+[node name="well1" type="Node2D" parent="." unique_id=914989087]
 position = Vector2(1526, -2162)
 script = ExtResource("16_f73eh")
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1921204320]
+[node name="Sprite2D" type="Sprite2D" parent="well1" unique_id=1921204320]
 position = Vector2(-76.000015, -16)
 scale = Vector2(0.4026594, 0.3602854)
 texture = ExtResource("17_o6iyt")
 
-[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/Sprite2D" unique_id=1377224261]
+[node name="StaticBody2D" type="StaticBody2D" parent="well1/Sprite2D" unique_id=1377224261]
 scale = Vector2(1.0000001, 1.0000001)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Sprite2D/StaticBody2D" unique_id=868559231]
-position = Vector2(-59.60376, 530.13525)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="well1/Sprite2D/StaticBody2D" unique_id=868559231]
+position = Vector2(-59.60376, 58.28711)
 scale = Vector2(0.9999999, 1.0000001)
 shape = SubResource("RectangleShape2D_w1mt8")
 
-[node name="Area2D" type="Area2D" parent="Node2D" unique_id=306116385]
+[node name="Area2D" type="Area2D" parent="well1" unique_id=306116385]
 position = Vector2(-20, 3)
 scale = Vector2(1.0000001, 1.0000001)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D" unique_id=1020821039]
-visible = false
-position = Vector2(-65, 0.5)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="well1/Area2D" unique_id=1020821039]
+position = Vector2(-190.49988, 56)
 scale = Vector2(10, 10)
 shape = SubResource("RectangleShape2D_w7blf")
 
-[node name="Label" type="Label" parent="Node2D" unique_id=1538832963]
+[node name="Label" type="Label" parent="well1" unique_id=1538832963]
 visible = false
 offset_left = -462.0
 offset_top = 130.0
@@ -668,7 +757,131 @@ offset_bottom = 243.0
 text = "Press E to Look into it "
 label_settings = SubResource("LabelSettings_bn0o6")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="well1" unique_id=237206130]
+libraries/ = SubResource("AnimationLibrary_xvju0")
+
+[node name="well2" type="Node2D" parent="." unique_id=1340307366]
+position = Vector2(-2222, -2517)
+script = ExtResource("16_f73eh")
+
+[node name="Sprite2D" type="Sprite2D" parent="well2" unique_id=1659935643]
+position = Vector2(-76.000015, -16)
+scale = Vector2(0.4026594, 0.3602854)
+texture = ExtResource("17_o6iyt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="well2/Sprite2D" unique_id=506242150]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="well2/Sprite2D/StaticBody2D" unique_id=1659007214]
+position = Vector2(-59.60376, 58.28711)
+scale = Vector2(0.9999999, 1.0000001)
+shape = SubResource("RectangleShape2D_w1mt8")
+
+[node name="Area2D" type="Area2D" parent="well2" unique_id=1276044064]
+position = Vector2(-20, 3)
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="well2/Area2D" unique_id=1203537284]
+position = Vector2(-190.49988, 56)
+scale = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_w7blf")
+
+[node name="Label" type="Label" parent="well2" unique_id=1800811520]
+visible = false
+offset_left = -462.0
+offset_top = 130.0
+offset_right = 307.0
+offset_bottom = 243.0
+text = "Press E to Look into it "
+label_settings = SubResource("LabelSettings_bn0o6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="well2" unique_id=668823236]
+libraries/ = SubResource("AnimationLibrary_xvju0")
+
+[node name="well3" type="Node2D" parent="." unique_id=1616978284]
+position = Vector2(1021, 617)
+script = ExtResource("16_f73eh")
+
+[node name="Sprite2D" type="Sprite2D" parent="well3" unique_id=430132453]
+position = Vector2(-76.000015, -16)
+scale = Vector2(0.4026594, 0.3602854)
+texture = ExtResource("17_o6iyt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="well3/Sprite2D" unique_id=1414981072]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="well3/Sprite2D/StaticBody2D" unique_id=1939755525]
+position = Vector2(-59.60376, 58.28711)
+scale = Vector2(0.9999999, 1.0000001)
+shape = SubResource("RectangleShape2D_w1mt8")
+
+[node name="Area2D" type="Area2D" parent="well3" unique_id=339598530]
+position = Vector2(-20, 3)
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="well3/Area2D" unique_id=1779893417]
+position = Vector2(-190.49988, 56)
+scale = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_w7blf")
+
+[node name="Label" type="Label" parent="well3" unique_id=1811815922]
+visible = false
+offset_left = -462.0
+offset_top = 130.0
+offset_right = 307.0
+offset_bottom = 243.0
+text = "Press E to Look into it "
+label_settings = SubResource("LabelSettings_bn0o6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="well3" unique_id=1840005827]
+libraries/ = SubResource("AnimationLibrary_xvju0")
+
+[node name="well4" type="Node2D" parent="." unique_id=980311567]
+position = Vector2(-3309, 481)
+script = ExtResource("16_f73eh")
+
+[node name="Sprite2D" type="Sprite2D" parent="well4" unique_id=1997759877]
+position = Vector2(-76.000015, -16)
+scale = Vector2(0.4026594, 0.3602854)
+texture = ExtResource("17_o6iyt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="well4/Sprite2D" unique_id=1457941976]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="well4/Sprite2D/StaticBody2D" unique_id=1146155487]
+position = Vector2(-59.60376, 58.28711)
+scale = Vector2(0.9999999, 1.0000001)
+shape = SubResource("RectangleShape2D_w1mt8")
+
+[node name="Area2D" type="Area2D" parent="well4" unique_id=1820409671]
+position = Vector2(-20, 3)
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="well4/Area2D" unique_id=301161993]
+position = Vector2(-190.49988, 56)
+scale = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_w7blf")
+
+[node name="Label" type="Label" parent="well4" unique_id=637652381]
+visible = false
+offset_left = -462.0
+offset_top = 130.0
+offset_right = 307.0
+offset_bottom = 243.0
+text = "Press E to Look into it "
+label_settings = SubResource("LabelSettings_bn0o6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="well4" unique_id=1971665363]
+libraries/ = SubResource("AnimationLibrary_xvju0")
+
 [connection signal="finished" from="Backgrouond/ColorRect/AudioStreamPlayer" to="IntroDialogue" method="_on_audio_stream_player_finished"]
 [connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
 [connection signal="area_shape_entered" from="Area2D" to="Player" method="_on_area_2d_area_shape_entered"]
-[connection signal="body_entered" from="Node2D/Area2D" to="Node2D" method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="well1/Area2D" to="well1" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="well1/Area2D" to="well1" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="well2/Area2D" to="well2" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="well2/Area2D" to="well2" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="well3/Area2D" to="well3" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="well3/Area2D" to="well3" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="well4/Area2D" to="well4" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="well4/Area2D" to="well4" method="_on_area_2d_body_exited"]

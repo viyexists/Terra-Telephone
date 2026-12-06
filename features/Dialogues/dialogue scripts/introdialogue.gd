@@ -19,13 +19,15 @@ func eerie():
 	
 ##dialogues for the scene , look up dialogue manager addon documentaion for details
 func _dialogue():
+	player.set_physics_process(false)
+	Global.player_attack = false
 	DialogueManager.show_dialogue_balloon(fade_in,"start",[self]) #for upcoming terrarians the fade in is te dialogue file name not a variable or somethin
 	await  DialogueManager.dialogue_ended
 	_no_dark()
 	chain.play(1)
-	player.set_physics_process(false)
 	await get_tree().create_timer(2).timeout
 	player.set_physics_process(true)
+	Global.player_attack=true
 	
 	
 func _ready():

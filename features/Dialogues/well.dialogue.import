@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://sc1albsaa8rj"
+path="res://.godot/imported/well.dialogue-0b94d68e4f881a9cd45c1d269d9a9390.tres"
+
+[deps]
+
+source_file="res://features/Dialogues/well.dialogue"
+dest_files=["res://.godot/imported/well.dialogue-0b94d68e4f881a9cd45c1d269d9a9390.tres"]
+
+[params]
+
+defaults=true

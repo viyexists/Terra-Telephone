@@ -8,12 +8,20 @@ var player_immune: bool = false
 var player_inventory: Array[int]
 var player_radiation: float = 0.0
 
+#a variable to check wheather player wants to attavk when pressing mouse since violence is not alwyas the answer :<
+var player_attack : bool = true
+
 var current_stage: int = 0
 var current_stage_node: Node
 var pending_spawn: Variant = null
 
 var next_stage:
 	get: return (current_stage + 1) % len(levels)
+
+#is player in dialogue?
+##remember to remove this/ to set this as false after player dialogue is over 
+var player_speaking :bool = false
+
 
 ## The location of the place to return to
 ## used for the arrow to point towards

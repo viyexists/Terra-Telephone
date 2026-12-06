@@ -1,0 +1,22 @@
+
+~ start
+%2 The sight of the well makes your mind feel ... queezy 
+% The bricks of the wall seem oppresive.
+~ mid
+The well : Look [font_size=30] INSIDE [/font_size] ?
+- Yes.
+	The well: You see the water glistening under the bright sun 
+	% The water : [font_size=30][wave]someone[/wave][/font_size] stares back at you. 
+	% The water : [font_size=30][wave]YOU [/wave][/font_size] stare back at you. 
+	The well : What do you do ?
+	- stare deeper
+		% The water : You know what you did that day ....
+		% The water : You [wave]Steal[/wave] from them,dont you?
+		%2 The water : .....
+	- look away
+- please i dont want to.
+	% ???: You have no real choice. You never did. => mid 
+	% ???: Stop trying. Do what is best for everyone you know. => mid 
+	% ???: You were only following orders. => mid 
+	
+=> END

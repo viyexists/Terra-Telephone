@@ -12,7 +12,7 @@ var mana_cost = 2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("attack") and current_cooldown <= 0.0:
+	if Input.is_action_just_pressed("attack") and current_cooldown <= 0.0 and Global.player_attack==true:
 		attack(current_attack)
 	current_cooldown -= _delta
 
