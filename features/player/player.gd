@@ -104,6 +104,7 @@ func _physics_process(delta: float) -> void:
 	
 	if Global.player_radiation > 100.0:
 		take_damage(0.003 * Global.player_radiation * delta) # Radiation damage
+		
 
 
 func play_idle_animation() -> void:
@@ -221,9 +222,9 @@ func walk_path(points: Array[Vector2], z_during: int = -1, z_after: int = -1, z_
 	if z_after != -1: z_index = z_after
 
 #camera zoom funciton with tween
-func cam_zoom(zoom,time):
+func cam_zoom(target_zoom : Vector2,time):
 	var tween = get_tree().create_tween()
-	tween.tween_property(cam,"zoom",Vector2(zoom),time)
+	tween.tween_property(cam,"zoom",target_zoom,time)
 
 	
 

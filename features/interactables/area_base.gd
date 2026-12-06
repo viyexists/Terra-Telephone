@@ -15,10 +15,10 @@ func _on_area_entered(area: Area2D) -> void:
 			print("entered working")
 			player.cam_zoom(Vector2(0.2,0.2),0.5)
 			await get_tree().create_timer(1).timeout
-			base_fade.play("base_fade")			
+			base_fade.play("base_fade")
 			air.play(2)
 			i += 1
 			await get_tree().create_timer(2).timeout
-			player.cam_zoom(Vector2(0.4,0.4),0.5)			
+			player.cam_zoom(Vector2(0.4,0.4),0.5)
 			base.queue_free()
 			

@@ -4,6 +4,7 @@ extends Area2D
 # These TODOs are listed within `docs/Subareas.md` as well,
 # If you've completed any of them, please update the TODO items accordingly
 
+
 @export var isExit: bool = false:
 	set(v):
 		isExit = v

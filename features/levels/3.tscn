@@ -15,6 +15,8 @@
 [ext_resource type="Script" uid="uid://dnqlldm8ku1fn" path="res://features/interactables/area_base.gd" id="13_0a70k"]
 [ext_resource type="AudioStream" uid="uid://d2kpwdnllvako" path="res://assets/music-sfx/sfx/ui_notification_eerie.wav" id="13_kil4w"]
 [ext_resource type="AudioStream" uid="uid://bi6thno5s6h24" path="res://assets/music-sfx/sfx/airwhoosh.mp3" id="14_j15d0"]
+[ext_resource type="Script" uid="uid://dp4bxcswrdexd" path="res://features/levels/3_well.gd" id="16_f73eh"]
+[ext_resource type="Texture2D" uid="uid://bn4s8ex36nibx" path="res://assets/terra_assets/sprites/level/Well.webp" id="17_o6iyt"]
 
 [sub_resource type="Animation" id="Animation_tnwdq"]
 resource_name = "new_animation"
@@ -97,7 +99,20 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bn0o6"]
-size = Vector2(33.74, 20.349998)
+size = Vector2(31.29, 20.349998)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w1mt8"]
+size = Vector2(1326.1827, 988.10547)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_w7blf"]
+size = Vector2(94.2, 97.5)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bn0o6"]
+font_size = 94
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 11
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="Level" type="Node2D" unique_id=1317548375 node_paths=PackedStringArray("player", "base")]
 script = ExtResource("1_vfbsf")
@@ -583,6 +598,7 @@ position = Vector2(-4206, 160)
 scale = Vector2(2.8897338, 2.8897338)
 
 [node name="Backgrouond" type="CanvasLayer" parent="." unique_id=778351033]
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Backgrouond" unique_id=1212018365]
 offset_left = -8898.0
@@ -610,12 +626,49 @@ scale = Vector2(100, 100)
 script = ExtResource("13_0a70k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1401481703]
-position = Vector2(-34.87, -13.91)
+position = Vector2(-36.095, -13.91)
 shape = SubResource("RectangleShape2D_bn0o6")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Area2D" unique_id=1664803277]
 stream = ExtResource("14_j15d0")
 
+[node name="Node2D" type="Node2D" parent="." unique_id=914989087]
+position = Vector2(1526, -2162)
+script = ExtResource("16_f73eh")
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1921204320]
+position = Vector2(-76.000015, -16)
+scale = Vector2(0.4026594, 0.3602854)
+texture = ExtResource("17_o6iyt")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D/Sprite2D" unique_id=1377224261]
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Sprite2D/StaticBody2D" unique_id=868559231]
+position = Vector2(-59.60376, 530.13525)
+scale = Vector2(0.9999999, 1.0000001)
+shape = SubResource("RectangleShape2D_w1mt8")
+
+[node name="Area2D" type="Area2D" parent="Node2D" unique_id=306116385]
+position = Vector2(-20, 3)
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/Area2D" unique_id=1020821039]
+visible = false
+position = Vector2(-65, 0.5)
+scale = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_w7blf")
+
+[node name="Label" type="Label" parent="Node2D" unique_id=1538832963]
+visible = false
+offset_left = -462.0
+offset_top = 130.0
+offset_right = 307.0
+offset_bottom = 243.0
+text = "Press E to Look into it "
+label_settings = SubResource("LabelSettings_bn0o6")
+
 [connection signal="finished" from="Backgrouond/ColorRect/AudioStreamPlayer" to="IntroDialogue" method="_on_audio_stream_player_finished"]
 [connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
 [connection signal="area_shape_entered" from="Area2D" to="Player" method="_on_area_2d_area_shape_entered"]
+[connection signal="body_entered" from="Node2D/Area2D" to="Node2D" method="_on_area_2d_body_entered"]
