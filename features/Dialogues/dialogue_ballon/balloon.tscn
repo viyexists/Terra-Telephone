@@ -1,9 +1,8 @@
-[gd_scene format=3 uid="uid://c443d8qnnhuv0"]
+[gd_scene format=3 uid="uid://bh5gbp3ibynq6"]
 
-[ext_resource type="Script" uid="uid://bibfjt53gupy5" path="res://features/Dialogues/dialogue_ballon/balloon.gd" id="1_36de5"]
+[ext_resource type="Script" uid="uid://dgq6bt0411x8n" path="res://features/Dialogues/dialogue_ballon/balloon.gd" id="1_36de5"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/nodes/dialogue_label/dialogue_label.tscn" id="2_a8ve6"]
 [ext_resource type="Script" uid="uid://bb52rsfwhkxbn" path="res://addons/dialogue_manager/nodes/responses_menu/dialogue_responses_menu.gd" id="3_72ixx"]
-[ext_resource type="AudioStream" uid="uid://dpcw0bi4lyq0f" path="res://assets/music-sfx/sfx/chain_rattle.wav" id="4_5m5qs"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spyqn"]
 content_margin_left = 20.0
@@ -204,7 +203,6 @@ text = "Response example"
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1162558754]
 unique_name_in_owner = true
-stream = ExtResource("4_5m5qs")
 
 [connection signal="gui_input" from="Balloon" to="." method="_on_balloon_gui_input"]
 [connection signal="response_selected" from="Balloon/CenterContainer/ResponsesMenu" to="." method="_on_responses_menu_response_selected"]

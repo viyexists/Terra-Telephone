@@ -1,6 +1,10 @@
 # Unit Tests
 For tests, I decided to use Godot Unit Tests (GUT) just because it had more stars on the asset store and john recommended it.
 
+# Notes on level 3 failing test: 
+uhm im really sorry but my level is literaly a exposition dump so i put in zero seeds , so no seeds so jsut ignore the test error on level three thnks :D
+
+
 ## TODO
 - Add teleporting to seeds within subareas (or a subarea override)
 	- `res://tests/test_levels_finishable.gd`
@@ -64,5 +68,6 @@ If this test fails:
 - Did you break user input in `pause_screen.gd` (`_unhandled_input()`)
 
 If you checked both items already or the pause menu is functional, ignore it and leave comments for the next person.
+
 
 *Ideally* none of these tests should fail. If any tests failed you have done something terribly, horribly, disgustingly wrong.

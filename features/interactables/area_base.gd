@@ -14,11 +14,17 @@ func _on_area_entered(area: Area2D) -> void:
 			enterbase = true
 			print("entered working")
 			player.cam_zoom(Vector2(0.2,0.2),0.5)
+			player.set_physics_process(false)
+			Global.player_attack = false
+			player.play_idle_animation() #had a bug where runing anime was runnnign  even where player supposed to stay still:skull:
 			await get_tree().create_timer(1).timeout
 			base_fade.play("base_fade")
 			air.play(2)
 			i += 1
 			await get_tree().create_timer(2).timeout
 			player.cam_zoom(Vector2(0.4,0.4),0.5)
-			base.queue_free()
+			player.set_physics_process(true)
+			Global.player_attack = true
+			base.move_local_x(10000)
+			base_fade.play_backwards("base_fade")
 			

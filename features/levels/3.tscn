@@ -17,6 +17,8 @@
 [ext_resource type="AudioStream" uid="uid://bi6thno5s6h24" path="res://assets/music-sfx/sfx/airwhoosh.mp3" id="14_j15d0"]
 [ext_resource type="Script" uid="uid://dp4bxcswrdexd" path="res://features/levels/3_well.gd" id="16_f73eh"]
 [ext_resource type="Texture2D" uid="uid://bn4s8ex36nibx" path="res://assets/terra_assets/sprites/level/Well.webp" id="17_o6iyt"]
+[ext_resource type="Script" uid="uid://dfumdxucpv5ja" path="res://features/levels/book.gd" id="18_xvju0"]
+[ext_resource type="Texture2D" uid="uid://ce1art3xcoxba" path="res://assets/custom/grimoire_temp.png" id="19_x8ykp"]
 
 [sub_resource type="Animation" id="Animation_tnwdq"]
 resource_name = "new_animation"
@@ -99,7 +101,7 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bn0o6"]
-size = Vector2(31.29, 20.349998)
+size = Vector2(45.42, 26.09)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_w1mt8"]
 size = Vector2(1326.1827, 1931.8013)
@@ -203,6 +205,18 @@ _data = {
 &"seen": SubResource("Animation_o6iyt"),
 &"vanish": SubResource("Animation_xvju0")
 }
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q6b12"]
+size = Vector2(432.37573, 334.88596)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2gane"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7jwkm"]
+font_size = 59
+outline_size = 1
+outline_color = Color(1, 0.23137255, 1, 1)
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 1)
 
 [node name="Level" type="Node2D" unique_id=1317548375 node_paths=PackedStringArray("player", "base")]
 script = ExtResource("1_vfbsf")
@@ -342,6 +356,13 @@ scale = Vector2(2.1777503, 2.1777503)
 z_index = 1
 position = Vector2(2804.0002, 948)
 scale = Vector2(4.7425966, 4.7425966)
+
+[node name="_Node2D_116520" parent="WallCreator/_Node2D_116520" unique_id=141495427 instance=ExtResource("6_b8gkn")]
+z_index = 1
+position = Vector2(1766.9646, -431.40924)
+rotation = 0.8063421
+scale = Vector2(1.9568434, 2.3426282)
+skew = 0.5061455
 
 [node name="@Node2D@116520" parent="WallCreator" unique_id=1986952945 instance=ExtResource("6_b8gkn")]
 position = Vector2(-3211, 1997.0001)
@@ -655,6 +676,10 @@ scale = Vector2(1.2840905, 1.2840905)
 position = Vector2(8430, -1590)
 scale = Vector2(2.1745613, 2.1745613)
 
+[node name="_Node2D_116597" parent="WallCreator/@Node2D@116597" unique_id=2025095007 instance=ExtResource("9_j15d0")]
+position = Vector2(501.71057, 89.67328)
+scale = Vector2(2.1745613, 2.1745613)
+
 [node name="@Node2D@116598" parent="WallCreator" unique_id=2032597882 instance=ExtResource("8_0a70k")]
 position = Vector2(6836, 308)
 scale = Vector2(1.7554171, 1.7554171)
@@ -688,13 +713,12 @@ position = Vector2(-4206, 160)
 scale = Vector2(2.8897338, 2.8897338)
 
 [node name="Backgrouond" type="CanvasLayer" parent="." unique_id=778351033]
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Backgrouond" unique_id=1212018365]
-offset_left = -8898.0
-offset_top = -5746.0
-offset_right = 9225.0
-offset_bottom = 3522.0
+offset_left = -5906.0
+offset_top = -4880.0
+offset_right = 12217.0
+offset_bottom = 4388.0
 color = Color(0, 0, 0, 1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Backgrouond/ColorRect" unique_id=2119934979]
@@ -716,7 +740,7 @@ scale = Vector2(100, 100)
 script = ExtResource("13_0a70k")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1401481703]
-position = Vector2(-36.095, -13.91)
+position = Vector2(-33.829998, -13.495)
 shape = SubResource("RectangleShape2D_bn0o6")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Area2D" unique_id=1664803277]
@@ -874,6 +898,46 @@ label_settings = SubResource("LabelSettings_bn0o6")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="well4" unique_id=1971665363]
 libraries/ = SubResource("AnimationLibrary_xvju0")
 
+[node name="book" type="Node2D" parent="." unique_id=117635050]
+position = Vector2(4916, -1122.9998)
+rotation = 0.44331363
+scale = Vector2(0.8, 0.8)
+skew = -0.30194196
+script = ExtResource("18_xvju0")
+
+[node name="Sprite2D" type="Sprite2D" parent="book" unique_id=1804792976]
+skew = 0.15882497
+texture = ExtResource("19_x8ykp")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="book/Sprite2D" unique_id=934452149]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="book/Sprite2D/StaticBody2D" unique_id=776942617]
+position = Vector2(-7.586426, -18.514648)
+rotation = 0.43633235
+scale = Vector2(0.99999994, 0.9999999)
+skew = 0.392699
+shape = SubResource("RectangleShape2D_q6b12")
+
+[node name="Area2D" type="Area2D" parent="book" unique_id=354886956]
+rotation = -0.59081966
+scale = Vector2(80.59395, 49.91223)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="book/Area2D" unique_id=1924004558]
+shape = SubResource("RectangleShape2D_2gane")
+
+[node name="Label" type="Label" parent="book" unique_id=823695231]
+visible = false
+offset_left = -549.313
+offset_top = 434.95856
+offset_right = 484.687
+offset_bottom = 505.95856
+rotation = -0.40636116
+scale = Vector2(1.3971946, 1.7523478)
+text = "Read the book? . DO NOT. nonononoyoushouldnot"
+label_settings = SubResource("LabelSettings_7jwkm")
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [connection signal="finished" from="Backgrouond/ColorRect/AudioStreamPlayer" to="IntroDialogue" method="_on_audio_stream_player_finished"]
 [connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
 [connection signal="area_shape_entered" from="Area2D" to="Player" method="_on_area_2d_area_shape_entered"]
@@ -885,3 +949,5 @@ libraries/ = SubResource("AnimationLibrary_xvju0")
 [connection signal="body_exited" from="well3/Area2D" to="well3" method="_on_area_2d_body_exited"]
 [connection signal="body_entered" from="well4/Area2D" to="well4" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="well4/Area2D" to="well4" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="book/Area2D" to="book" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="book/Area2D" to="book" method="_on_area_2d_body_exited"]
