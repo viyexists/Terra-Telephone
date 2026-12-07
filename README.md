@@ -89,6 +89,17 @@ For particularly complicated systems please refer to the `./docs`
 - [Subareas](docs/Subareas.md)
 - Kiev Oblast level
 
+### Week 4 Features (Reaous)
+ - added dialogue manager , dialoge boxes
+ - function for camera zoom
+ - added alot of lore dumps
+ - added jumpscare soundbits
+ - added coin pickup sounds
+ - adeed my level "dreams"
+ - added documentation for dialogue manager addon
+ - added lore book so that everyone is on track on what kinda lore we following 
+
+
 ### What's next?
 
 Broken things
@@ -106,4 +117,7 @@ Here's some ideas that could be added next (these do not have to be added if you
 - Fix Z levels for mountains and enemies (see: [FORGETDONTREADME](FORGETDONTREADME.md))
 - Collected seed sprite so the player knows which seeds are collected
 - ADDING JOHN INTO THE GAME >:(
-- More sound effects
+- More sound effects specifically enemy , attack , envirnonmental
+- MORE MUSIC
+- add some tidbits of lore here and there in every level via dialogue manager :D
+
