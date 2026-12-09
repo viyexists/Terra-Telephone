@@ -28,6 +28,7 @@ var levelBalloon
 
 #player sound effects 
 @onready var hit: AudioStreamPlayer = $hit
+
 @onready var cam: Camera2D = $Camera2D
 
 
@@ -50,12 +51,10 @@ func _ready() -> void:
 	
 	# Applying the shop item effects
 	for item in Items.bought_items:
-		if Items.all_items[item][Items.ITEM_EFFECT] == "slowness":
-			speed /= 2
-		elif Items.all_items[item][Items.ITEM_EFFECT] == "super speed":
-			speed *= 2
-		elif Items.all_items[item][Items.ITEM_EFFECT] == "inverted controls":
-			is_controls_inverted = true
+		match Items.all_items[item][Items.ITEM_EFFECT]:
+			"slowness": speed /= 2
+			"super speed": speed *= 2
+			"inverted controls": is_controls_inverted = true
 	
 	# Subarea handling
 	if Global.pending_spawn != null:
@@ -69,8 +68,7 @@ func set_vignette():
 	$UI/TextureRect.visible = vignette_enabled
 
 func _process(_delta: float) -> void:
-	if Engine.is_editor_hint(): return
-	$ArrowToBase.look_at(Global.base_position)
+	if not Engine.is_editor_hint(): $ArrowToBase.look_at(Global.base_position)
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
@@ -95,17 +93,12 @@ func _physics_process(delta: float) -> void:
 	elif input_direction.x < 0:
 		flip_sprite(true)
 		
-	if velocity != Vector2.ZERO:
-		play_walk_animation()
-	else:
-		play_idle_animation()
+	play_walk_animation() if velocity != Vector2.ZERO else play_idle_animation()
 
 	move_and_slide()
 	
 	if Global.player_radiation > 100.0:
 		take_damage(0.003 * Global.player_radiation * delta) # Radiation damage
-		
-
 
 func play_idle_animation() -> void:
 	player_body.play("idle")
@@ -127,17 +120,15 @@ func flip_sprite(flipped: bool) -> void:
 		#player_clothes.flip_h = false
 		$Sprite.scale.x = 1
 
-
 func toggle_base_arrow(on: bool) -> void:
 	if on:
 		$ArrowToBase.show()
 	else:
 		$ArrowToBase.hide()
 
-
 func take_damage(damage_taken: float) -> void:
-	if Global.player_immune:
-		return
+	if Global.player_immune: return
+	
 	# Take damage effect
 	var tween := get_tree().create_tween()
 	tween.tween_property(self, "modulate", Color(1.0, 0.586, 0.525, 1.0), 0.1)
@@ -151,7 +142,6 @@ func take_damage(damage_taken: float) -> void:
 	health -= damage_taken
 	if health <= 0:
 		die()
-
 
 func die() -> void:
 	if is_dead:
@@ -225,8 +215,6 @@ func walk_path(points: Array[Vector2], z_during: int = -1, z_after: int = -1, z_
 func cam_zoom(target_zoom : Vector2,time):
 	var tween = get_tree().create_tween()
 	tween.tween_property(cam,"zoom",target_zoom,time)
-
-	
 
 # DEPRECATED
 # Was a TODO but retrying a level just uses die() which brings you back to the main menu

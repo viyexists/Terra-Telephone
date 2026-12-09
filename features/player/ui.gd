@@ -51,12 +51,10 @@ func _process(_delta: float) -> void:
 	$BottomLeftUI/HBoxContainer/Magic.visible = Magic.unlocked
 
 	$Inventory.visible = Input.is_action_pressed("show_items")
-	if Input.is_action_just_pressed("test"):
-		Items.buy(randi_range(0, len(Items.all_items)-1), true)
 	
 	$BottomLeftUI/HBoxContainer/Radiation.value = Global.player_radiation
 
-func _on_item_bought(id:int)->void:
+func _on_item_bought(id: int) -> void:
 	var cnode = $Inventory/GridContainer.get_node_or_null(Items.all_items[id][Items.NAME])
 	if cnode:
 		cnode.get_child(0).text = str(Items.bought_items.count(id))

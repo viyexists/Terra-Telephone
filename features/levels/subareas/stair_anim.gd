@@ -12,16 +12,10 @@ var armed := true
 var walking := false
 
 func _ready() -> void:
-	$Up.body_entered.connect(_on_up_entered)
-	$Down.body_entered.connect(_on_down_entered)
+	$Up.body_entered.connect(func(body: Node2D): if body is Player: _walk(false))
+	$Down.body_entered.connect(func(body: Node2D): if body is Player: _walk(true))
 	$Up.body_exited.connect(_on_exited)
 	$Down.body_exited.connect(_on_exited)
-
-func _on_up_entered(body: Node2D) -> void:
-	if body is Player: _walk(false)
-
-func _on_down_entered(body: Node2D) -> void:
-	if body is Player: _walk(true)
 
 func _on_exited(body: Node2D) -> void:
 	if body is Player and not walking:

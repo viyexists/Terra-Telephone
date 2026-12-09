@@ -3,7 +3,7 @@ extends Marker2D
 @export var tomato: PackedScene
 
 var current_attack = 'tomato'
-@export var attack_marker: Sprite2D#Marker2D
+@export var attack_marker: Sprite2D #Marker2D
 var tomato_cooldown = 0.35
 var current_cooldown = 0.0
 var mana_cost = 2
@@ -12,11 +12,11 @@ var mana_cost = 2
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("attack") and current_cooldown <= 0.0 and Global.player_attack==true:
+	if Input.is_action_just_pressed("attack") and current_cooldown <= 0.0 and Global.player_attack == true:
 		attack(current_attack)
 	current_cooldown -= _delta
 
-func attack(a)->void:
+func attack(a) -> void:
 	if Magic.mana < mana_cost: return
 	var t = tomato.instantiate()
 	t.global_position = self.global_position

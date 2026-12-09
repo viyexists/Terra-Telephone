@@ -12,7 +12,7 @@ class_name EntitySpawner
 ## Should the spawner spawn all it's enemies at once or gradually (following the spawn rate)
 @export var burst: bool = false
 ## Spawn an entity every # seconds (default: 30)
-@export_range(0, 3600,1) var spawn_rate:int = 30
+@export_range(0, 3600,1) var spawn_rate: int = 30
 ## Maximum amount of entities from this spawner
 @export_range(0, 100,1) var max_entities: int = 1
 ## Amount of entities spawned at once
@@ -26,7 +26,7 @@ class_name EntitySpawner
 ## 2 - When player leaves area
 ## 3 - When player is inside area (only effective if not oneshot)
 ## 4 - When player is outside area (only effective if not oneshot)
-@export_enum("Always", "Enters", "Exits", "Inside", "Outside") var mode:int=0
+@export_enum("Always", "Enters", "Exits", "Inside", "Outside") var mode: int = 0
 @export var area: Area2D 
 
 var cooldown: Timer

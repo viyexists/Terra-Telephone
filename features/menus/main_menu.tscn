@@ -3,32 +3,20 @@
 [ext_resource type="Theme" uid="uid://cf7i3mwrbf3hp" path="res://features/terra_theme.tres" id="1_82xxc"]
 [ext_resource type="Script" uid="uid://boyk1ggruugu2" path="res://features/menus/main_menu.gd" id="1_ilxdq"]
 [ext_resource type="Texture2D" uid="uid://gwvtmumck33u" path="res://assets/terrafried_logo/Terrrafried_Logo.png" id="2_ilxdq"]
-[ext_resource type="PackedScene" uid="uid://3rckugmiqiq6" path="res://features/levels/tutorial_stage.tscn" id="3_82xxc"]
-[ext_resource type="AudioStream" uid="uid://s7cgkxns2sl7" path="res://assets/terra_assets/sounds/music/town.mp3" id="5_is0er"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tg1c1"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
 
-[node name="MainMenu" type="Control" unique_id=954692551]
-layout_mode = 3
+[node name="MainMenu" type="Panel" unique_id=1557231026]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_82xxc")
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhdvr")
 script = ExtResource("1_ilxdq")
-starting_stage = ExtResource("3_82xxc")
 
-[node name="Panel" type="Panel" parent="." unique_id=809920755]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_tg1c1")
-
-[node name="TextureRect" type="TextureRect" parent="Panel" unique_id=368237714]
+[node name="Title" type="TextureRect" parent="." unique_id=368237714]
 custom_minimum_size = Vector2(200, 350)
 layout_mode = 1
 anchors_preset = 5
@@ -44,45 +32,3 @@ pivot_offset = Vector2(584, 0)
 texture = ExtResource("2_ilxdq")
 expand_mode = 2
 stretch_mode = 6
-
-[node name="StartButton" type="Button" parent="." unique_id=461405245]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 148.0
-offset_top = 535.0
-offset_right = 377.0
-offset_bottom = 595.0
-pivot_offset = Vector2(115, 30)
-theme_override_font_sizes/font_size = 48
-text = "Start"
-
-[node name="SettingsButton" type="Button" parent="." unique_id=1573343929]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 456.0
-offset_top = 535.0
-offset_right = 685.0
-offset_bottom = 595.0
-pivot_offset = Vector2(115, 30)
-theme_override_font_sizes/font_size = 48
-text = "Options"
-
-[node name="QuitButton" type="Button" parent="." unique_id=1720906221]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 757.0
-offset_top = 531.0
-offset_right = 986.0
-offset_bottom = 591.0
-pivot_offset = Vector2(115, 30)
-theme_override_font_sizes/font_size = 48
-text = "Quit"
-
-[node name="BackgroundMusic" type="AudioStreamPlayer2D" parent="." unique_id=111294788]
-stream = ExtResource("5_is0er")
-autoplay = true
-bus = &"Music"
-
-[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

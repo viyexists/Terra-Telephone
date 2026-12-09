@@ -50,6 +50,7 @@ orange_tree=""
 
 theme/custom="uid://cf7i3mwrbf3hp"
 theme/custom_font="uid://bd3pnhvp8f5yx"
+timers/defaults/default_clear_color=Color(0.6, 0.6, 0.6, 1)
 
 [input]
 
@@ -134,4 +135,4 @@ locale/translations_pot_files=PackedStringArray("res://features/Dialogues/untitl
 rendering_device/driver.windows="d3d12"
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-environment/defaults/default_clear_color=Color(0.2997993, 0.5111771, 0.20044002, 1)
+environment/defaults/default_clear_color=Color(0.6, 0.6, 0.6, 1)

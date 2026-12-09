@@ -14,7 +14,7 @@ func _ready() -> void:
 		Global.current_stage = stage_index
 		Global.seeds_this_stage = Global.levels[stage_index].seeds
 
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pause"):
 		add_child(preload("res://features/menus/pause_screen.tscn").instantiate())
 		self.process_mode = Node.PROCESS_MODE_DISABLED

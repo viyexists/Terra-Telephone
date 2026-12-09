@@ -4,10 +4,9 @@
 [ext_resource type="Script" uid="uid://dmsp4jbjt5538" path="res://features/stages/shop.gd" id="1_tldte"]
 [ext_resource type="Texture2D" uid="uid://bjen6c0cghuyu" path="res://assets/terra_assets/sprites/level/Shop.webp" id="2_tldte"]
 [ext_resource type="Script" uid="uid://bhrsaynny18uu" path="res://features/speech/speech_engine.gd" id="5_5pagp"]
-[ext_resource type="Script" uid="uid://be7h2rnk4qypr" path="res://features/stages/shop_option.gd" id="6_2p4ce"]
 [ext_resource type="Theme" uid="uid://bslva4sc3tbty" path="res://features/main_theme.tres" id="6_04lra"]
 [ext_resource type="AudioStream" uid="uid://brdocn5oxky32" path="res://assets/terra_assets/sounds/sfx/letter-library-npc.wav" id="6_iex1q"]
-[ext_resource type="Texture2D" uid="uid://f8bbifwd6qlb" path="res://assets/terra_assets/sprites/level/Egg.webp" id="7_5pagp"]
+[ext_resource type="PackedScene" uid="uid://o5b8bi74cob4" path="res://features/stages/shop_option.tscn" id="7_5pagp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5pagp"]
 bg_color = Color(0, 0, 0, 1)
@@ -129,9 +128,11 @@ theme = ExtResource("6_04lra")
 
 [node name="CoinLabel" type="Label" parent="UI" unique_id=292227640]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 10.0
+offset_right = 175.0
+offset_bottom = 50.0
 theme_override_font_sizes/font_size = 36
+text = "Coins: 0.0"
 
 [node name="ContinueButton" type="Button" parent="UI" unique_id=264961239]
 layout_mode = 1
@@ -157,125 +158,14 @@ offset_right = 642.0
 offset_bottom = -10.0
 grow_vertical = 0
 
-[node name="Option1" type="Control" parent="UI/OptionsContainer" unique_id=1365080179]
-custom_minimum_size = Vector2(200, 200)
+[node name="ShopOption1" parent="UI/OptionsContainer" unique_id=1162009166 instance=ExtResource("7_5pagp")]
 layout_mode = 2
-script = ExtResource("6_2p4ce")
-cost = 5.0
-option_image = ExtResource("7_5pagp")
+tooltip_auto_translate_mode = 1
 
-[node name="Button" type="Button" parent="UI/OptionsContainer/Option1" unique_id=1609640472]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="UI/OptionsContainer/Option1" unique_id=687517364]
-custom_maximum_size = Vector2(180, 180)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Label" type="Label" parent="UI/OptionsContainer/Option1" unique_id=1349698937]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-text = "Option 1"
-horizontal_alignment = 1
-
-[node name="Option2" type="Control" parent="UI/OptionsContainer" unique_id=588975895]
-custom_minimum_size = Vector2(200, 200)
+[node name="ShopOption2" parent="UI/OptionsContainer" unique_id=1107598042 instance=ExtResource("7_5pagp")]
 layout_mode = 2
-script = ExtResource("6_2p4ce")
-cost = 2.0
 
-[node name="Button" type="Button" parent="UI/OptionsContainer/Option2" unique_id=1602399795]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="UI/OptionsContainer/Option2" unique_id=1366704231]
-custom_maximum_size = Vector2(180, 180)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Label" type="Label" parent="UI/OptionsContainer/Option2" unique_id=1325231767]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-text = "Option 2"
-horizontal_alignment = 1
-
-[node name="Option3" type="Control" parent="UI/OptionsContainer" unique_id=526843700]
-custom_minimum_size = Vector2(200, 200)
+[node name="ShopOption3" parent="UI/OptionsContainer" unique_id=222653423 instance=ExtResource("7_5pagp")]
 layout_mode = 2
-script = ExtResource("6_2p4ce")
-
-[node name="Button" type="Button" parent="UI/OptionsContainer/Option3" unique_id=2034678356]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TextureRect" type="TextureRect" parent="UI/OptionsContainer/Option3" unique_id=1281937366]
-custom_maximum_size = Vector2(180, 180)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Label" type="Label" parent="UI/OptionsContainer/Option3" unique_id=1798307684]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-text = "Option 3"
-horizontal_alignment = 1
 
 [connection signal="pressed" from="UI/ContinueButton" to="." method="_on_continue_button_pressed"]

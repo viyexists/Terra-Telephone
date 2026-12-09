@@ -20,7 +20,7 @@ var next_stage:
 
 #is player in dialogue?
 ##remember to remove this/ to set this as false after player dialogue is over 
-var player_speaking :bool = false
+var player_speaking: bool = false
 
 
 ## The location of the place to return to
@@ -30,18 +30,13 @@ var base_position: Vector2
 # Where to return the player to (position wise) on subarea exit
 var return_position: Array[Dictionary] = []
 
-var stages: Array[String] = [
-	"res://features/stages/tutorial_stage.tscn",
-]
-
-
 ## level/stage array. Stores the available levels and their status
 ## A locked stage needs its previous stages completed first.
 var levels: Array[Dictionary] = [
 	{"name": "Tutorial", "path": "res://features/levels/tutorial_stage.tscn", "seeds": 3, "unlocked": true},
 	{"name": "Arrival", "path": "res://features/levels/1.tscn", "seeds": 3, "unlocked": false},
 	{"name": "Kiev Oblast", "path": "res://features/levels/2.tscn", "seeds": 5, "unlocked": false},
-	{"name":"Dreams..","path": "res://features/levels/3.tscn", "seeds" :0 ,"unlocked" :false}
+	{"name": "Dreams..", "path": "res://features/levels/3.tscn", "seeds": 0, "unlocked": false}
 	# Feel free to move the Kiev Oblast level further down, it's a little bit long
 ]
 
@@ -49,13 +44,19 @@ var coins: float = 0
 
 ## Seeds collected on the current stage
 var seeds_collected: int = 0
-var seeds_this_stage:int = 0
+var seeds_this_stage: int = 0
 
-var screen_size: Vector2
+@onready var screen_size = get_viewport().get_visible_rect().size
 
-func _ready() -> void:
-	screen_size = get_viewport().get_visible_rect().size
+# Menus
+@onready var menus: Dictionary = {
+	"level_select": preload("res://features/menus/level_select.tscn"),
+	"options_menu": preload("res://features/menus/options_menu.tscn"),
+	"loading_screen": preload("res://features/menus/loading_screen.tscn")
+}
 
+func _ready():
+	RenderingServer.set_default_clear_color(Color.from_rgba8(0x4c, 0x82, 0x33))
 
 func coin_collected(value: float = 1) -> void:
 	coins += value
@@ -75,7 +76,7 @@ func load_new_scene_reset_seeds(scene_to_load: String, scene_came_from: Node) ->
 # Used for subareas
 func load_new_scene(scene_to_load: String, scene_came_from: Node) -> void:
 	_drop_parked()
-	var loading_screen: CanvasLayer = load("res://features/menus/loading_screen.tscn").instantiate()
+	var loading_screen: CanvasLayer = menus["loading_screen"].instantiate()
 	loading_screen.scene_to_change_to = scene_to_load
 	get_tree().change_scene_to_node(loading_screen)
 	scene_came_from.queue_free()
@@ -117,7 +118,7 @@ func enter_subarea(path: String, from: Node) -> void:
 		entry.subarea.erase(key)
 		_show_scene.call_deferred(parked)
 		return
-	var loading_screen: CanvasLayer = load("res://features/menus/loading_screen.tscn").instantiate()
+	var loading_screen: CanvasLayer = menus["loading_screen"].instantiate()
 	loading_screen.scene_to_change_to = path
 	get_tree().root.add_child(loading_screen)
 

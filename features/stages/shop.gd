@@ -19,6 +19,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	# TODO: this is unnecessary logic happening every frame
 	$UI/CoinLabel.text = "Coins: " + str(Global.coins)
 
 
@@ -35,8 +36,7 @@ func opening_animation() -> void:
 	$AnimationPlayer.play("opening_animation")
 	await $AnimationPlayer.animation_finished
 	$UI.show()
-	var tween := get_tree().create_tween()
-	tween.tween_property($BlackBackground, "modulate:a", 0, 0.5)
+	get_tree().create_tween().tween_property($BlackBackground, "modulate:a", 0, 0.5)
 	$SpeechEngine.say("Hello!")
 	$SpeechEngine.say("Welcome to my shop! What would you like today?")
 
@@ -53,9 +53,8 @@ func _on_continue_button_pressed() -> void:
 
 func option_chosen(index: int) -> void:
 	var cur_option: Control = options_container.get_child(index)
-	if Items.buy(cur_option.option_id):
-		cur_option.disabled = true
-		return
-	$SpeechEngine.say("You don't have enough coins to buy this :<", true)
-	print("Not enough coins to buy this")
+	if Items.buy(cur_option.option_id): cur_option.disabled = true
+	else:
+		$SpeechEngine.say("You don't have enough coins to buy this :<", true)
+		print("Not enough coins to buy this")
 	

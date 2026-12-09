@@ -21,7 +21,7 @@ func eerie():
 func _dialogue():
 	player.set_physics_process(false)
 	Global.player_attack = false
-	DialogueManager.show_dialogue_balloon(fade_in,"start",[self]) #for upcoming terrarians the fade in is te dialogue file name not a variable or somethin
+	DialogueManager.show_dialogue_balloon(fade_in, "start", [self]) #for upcoming terrarians the fade in is te dialogue file name not a variable or somethin
 	await  DialogueManager.dialogue_ended
 	_no_dark()
 	chain.play(1)

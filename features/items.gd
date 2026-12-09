@@ -1,13 +1,13 @@
 extends Node
 
-signal item_bought(item_id)
+signal item_bought(item_id: int)
 
-enum{
+enum {
 	ID, NAME, COST, IMAGE_PATH, ITEM_EFFECT
 }
 
 var all_items: Array[Array] = [
-	# ID: int Name: String, cost: float, sprite: String, item effect: String
+	# ID: int, Name: String, cost: float, sprite: String, item effect: String
 	[0, "Egg", 5.0, "res://assets/terra_assets/sprites/level/Egg.webp", "slowness"],
 	[1, "Clover", 2.0, "res://assets/terra_assets/sprites/level/PlantClover2.webp", "less tax"],
 	[2, "Mushroom", 3.0, "res://assets/terra_assets/sprites/level/Mushroom1.webp", "nothing"],
@@ -18,10 +18,10 @@ var all_items: Array[Array] = [
 var bought_items: Array[int] = []
 
 ## Attempt to buy an item. True is successful, False otherwise
-func buy(item_id:int, free:bool=false)->bool:
+func buy(item_id: int, free: bool = false) -> bool:
 	var item = all_items[item_id]
 	if item[COST] <= Global.coins or free:
-		Global.coins -= item[COST]
+		if not free: Global.coins -= item[COST]
 		bought_items.push_back(item_id)
 		item_bought.emit(item_id)
 		return true

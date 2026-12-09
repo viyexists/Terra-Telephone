@@ -2,11 +2,11 @@ extends Control
 
 const SETTINGS_PATH = "user://settings.cfg"
 var config: ConfigFile = ConfigFile.new()
-@onready var volume_label: Label = $MarginContainer/NinePatchRect/VBoxContainer/HBoxContainer/VolumeLabel
-@onready var volume_slider: HSlider = $MarginContainer/NinePatchRect/VBoxContainer/HBoxContainer/VolumeSlider
+@onready var volume_label: Label = $MenuBackground/DashedBorder/SettingsBackground/SettingsPage/SettingKeys/Volume
+@onready var volume_slider: HSlider = $MenuBackground/DashedBorder/SettingsBackground/SettingsPage/SettingValues/Volume
 
 # Settings
-var MASTER_VOLUME: float = 100
+var MASTER_VOLUME: float = AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Master"))
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -19,7 +19,7 @@ func _on_close_button_pressed() -> void:
 
 # Someone please find a better way to handle inputs this CAN'T be the only way :sob:
 func _on_volume_slider_value_changed(value: float) -> void:
-	volume_label.text = "Volume: " + str(value)
+	volume_label.text = "Volume: %d%%" % value
 	MASTER_VOLUME = value
 	var masterBus = AudioServer.get_bus_index("Master")
 	AudioServer.set_bus_volume_db(masterBus, linear_to_db(MASTER_VOLUME / 100))

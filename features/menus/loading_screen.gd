@@ -1,9 +1,10 @@
 extends CanvasLayer
 
+## Set in [method Global.load_new_scene]
 var scene_to_change_to: String
 
+# Get element for use
 @onready var progress_bar: ProgressBar = $MarginContainer/ProgressBar
-@onready var loading_label: Label = $MarginContainer/LoadingLabel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -16,9 +17,13 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	# $LoadingLabel.text += ". " # Can be added back later, but redundant
-	var progress: Array
+	
+	# Get progress through the thread's "loaded" progress
+	var progress: Array[float]
 	ResourceLoader.load_threaded_get_status(scene_to_change_to, progress)
 	progress_bar.value = progress[0]
+	
+	# If done loading
 	if is_equal_approx(progress[0], 1.0):
 		set_process(false)
 		await get_tree().create_timer(1.0).timeout
@@ -30,6 +35,6 @@ func _process(_delta: float) -> void:
 		var tween := get_tree().create_tween().set_parallel(true)
 		tween.tween_property($BlackBackground, "modulate:a", 0, 1.5)
 		tween.tween_property(progress_bar, "modulate:a", 0, 1.5)
-		tween.tween_property(loading_label, "modulate:a", 0, 1.5)
+		tween.tween_property($MarginContainer/LoadingLabel, "modulate:a", 0, 1.5)
 		await tween.finished
 		queue_free()

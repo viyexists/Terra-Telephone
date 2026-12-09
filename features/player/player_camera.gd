@@ -50,4 +50,3 @@ func _shake()->void:
 
 func _zoom(zoom)-> void:
 	set_zoom(zoom)
-	

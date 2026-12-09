@@ -9,4 +9,3 @@ func _on_area_2d_area_entered(area: Area2D) -> void:
 func collected() -> void:
 	Global.seed_collected()
 	has_been_collected = true
-	
