@@ -14,7 +14,7 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if inrange ==true:
 		if Input.is_action_just_pressed("interact") and Global.player_speaking==false:
 			label.visible = false

@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 		attack(current_attack)
 	current_cooldown -= _delta
 
-func attack(a) -> void:
+func attack(_a) -> void:
 	if Magic.mana < mana_cost: return
 	var t = tomato.instantiate()
 	t.global_position = self.global_position

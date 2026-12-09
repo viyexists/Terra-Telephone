@@ -20,8 +20,7 @@ var disabled := false
 
 func _ready() -> void:
 	## Generates the placeholder message for placement in the editor.
-	## Only in the editor (you do not need to add any functionality to remove it
-	## the scene loads)
+	## Only in the editor (you do not need to add any functionality to remove it)
 	if Engine.is_editor_hint():
 		var b = SpeechBubble.new(Audio)
 		b._static = true

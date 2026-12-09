@@ -1,18 +1,33 @@
 extends Control
 
 ## Cost of option in coins
-@export var cost: float
-@export var option_name: String
-@export var option_image: Texture2D
-@export var option_id: int
+@export var cost: int
+@export var title: String
+@export var image: Texture2D
+@export var id: int
 @export var disabled: bool = false
+@onready var buy_button: Button = $Popup/Organizer/ButtonMargin/ButtonRow/Buy
+@onready var pressed: Signal = buy_button.pressed
 
-func _process(_delta: float) -> void:
+func hide_popup() -> void:
+	$Popup.hide()
+
+func _ready() -> void:
+	# Initial update
 	update_option()
+	
+	$Button.pressed.connect($Popup.show)
+	$Popup/Organizer/ButtonMargin/ButtonRow/Cancel.pressed.connect(hide_popup)
 
+## Updates the displayed state with its variables
 func update_option() -> void:
-	$Label.text = option_name + "\nCost: " + str(cost)
-	$TextureRect.texture = option_image
+	# Set popup stuff
+	$Popup/Organizer/InfoList/Cost.text = "Cost: %s" % Items.stringifyCost(cost)
+	$Popup/Organizer/InfoList/Title.text = title
+	$Popup/Organizer/InfoList/Effects.text = "Effect: %s" % Items.all_items[id][Items.ITEM_EFFECT]
+	
+	# Set main stuff
+	$Label.text = title
+	$ImageDisplay.texture = image
 	$Button.disabled = disabled
-	#self.tooltip_text = "ID: %d" % option_id
 	mouse_filter = Control.MOUSE_FILTER_STOP

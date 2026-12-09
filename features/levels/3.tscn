@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://baliwsi8vvqi5" path="res://features/levels/_level.gd" id="1_vfbsf"]
 [ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="2_rn834"]
 [ext_resource type="PackedScene" uid="uid://42v5pri44n8m" path="res://features/interactables/base.tscn" id="3_8j5p7"]
-[ext_resource type="Script" uid="uid://rvxj863xmllw" path="res://Base_level_3.gd" id="4_xukqt"]
+[ext_resource type="Script" uid="uid://rvxj863xmllw" path="res://features/interactables/base_level_3.gd" id="4_xukqt"]
 [ext_resource type="Script" uid="uid://du03pqqpwdkty" path="res://features/environment/walls_creator.gd" id="5_34bjh"]
 [ext_resource type="PackedScene" uid="uid://8uip4v5vhv3s" path="res://features/environment/rock_1.tscn" id="6_b8gkn"]
 [ext_resource type="PackedScene" uid="uid://cvas6ohx78wjb" path="res://features/environment/rock_2.tscn" id="7_rahwi"]
@@ -341,6 +341,7 @@ position = Vector2(-3832.0005, 1510.0001)
 scale = Vector2(1.6999217, 1.6999217)
 
 [node name="_Node2D_116517" parent="WallCreator" unique_id=36140283 instance=ExtResource("8_0a70k")]
+visible = false
 position = Vector2(-2748, -2763)
 scale = Vector2(2.8897338, 2.8897338)
 
@@ -709,6 +710,7 @@ position = Vector2(8388, 339)
 scale = Vector2(2.0726194, 2.0726194)
 
 [node name="_Node2D_116518" parent="WallCreator" unique_id=234026509 instance=ExtResource("8_0a70k")]
+visible = false
 position = Vector2(-4206, 160)
 scale = Vector2(2.8897338, 2.8897338)
 

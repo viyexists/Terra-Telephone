@@ -20,7 +20,7 @@ const behind = [5, 6, 7]
 const inside = [-5, -3, 10]
 const front = [-7, -6, -5]
 
-func _process(dt: float) -> void:
+func _process(_delta: float) -> void:
 	var layers: Array
 	if ended_stage:
 		layers = inside

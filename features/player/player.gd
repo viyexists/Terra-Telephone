@@ -15,7 +15,9 @@ var levelBalloon
 @export var vignette_enabled: bool = true:
 	set(v):
 		vignette_enabled = v
-		set_vignette()
+		# Annoying when you're trying to see stuff in the map, debug only
+		# or to be used on really bright maps where the vignette doesn't fit
+		$UI/TextureRect.visible = vignette_enabled
 
 ## How fast the player walks. This is occasionally modified by external sources.
 @export var speed: float = 5.5
@@ -26,11 +28,9 @@ var levelBalloon
 @onready var player_body: AnimatedSprite2D = $Sprite/PlayerBody
 @onready var player_clothes: AnimatedSprite2D = $Sprite/PlayerClothes
 
-#player sound effects 
+## Player sound effects 
 @onready var hit: AudioStreamPlayer = $hit
-
 @onready var cam: Camera2D = $Camera2D
-
 
 ## If the controls are inverted, up is down, right is left, etc.
 ## This is caused when you obtain a certain item.
@@ -41,7 +41,7 @@ var is_dead: bool = false
 func _ready() -> void:
 	$Camera2D.offset.y = camera_y_offset
 	if Engine.is_editor_hint(): return
-	play_idle_animation()
+	play_animation(AnimationType.IDLE)
 	$UI.visible = true
 	Global.player = self
 	Global.player_immune = false
@@ -62,23 +62,18 @@ func _ready() -> void:
 		Global.pending_spawn = null
 		$Camera2D.reset_smoothing()
 
-# Annoying when you're trying to see stuff in the map, debug only
-# or to be used on really bright maps where the vignette doesn't fit
-func set_vignette():
-	$UI/TextureRect.visible = vignette_enabled
-
 func _process(_delta: float) -> void:
 	if not Engine.is_editor_hint(): $ArrowToBase.look_at(Global.base_position)
 
 func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if moving_to_balloon:
-		play_walk_animation()
+		play_animation(AnimationType.WALK)
 		global_position = global_position.move_toward(target, speed * 100 * delta)
 		
 		if global_position.distance_to(target) < 2.0:
 			global_position = target
-			play_idle_animation()
+			play_animation(AnimationType.IDLE)
 			reached_balloon.emit()
 		return
 	var input_direction: Vector2 = Input.get_vector("left", "right", "up", "down")
@@ -93,22 +88,21 @@ func _physics_process(delta: float) -> void:
 	elif input_direction.x < 0:
 		flip_sprite(true)
 		
-	play_walk_animation() if velocity != Vector2.ZERO else play_idle_animation()
+	play_animation(AnimationType.IDLE if velocity == Vector2.ZERO else AnimationType.WALK)
 
 	move_and_slide()
 	
 	if Global.player_radiation > 100.0:
 		take_damage(0.003 * Global.player_radiation * delta) # Radiation damage
 
-func play_idle_animation() -> void:
-	player_body.play("idle")
-	player_clothes.play("idle")
-	
-	
-func play_walk_animation() -> void:
-	player_body.play("walk")
-	player_clothes.play("walk")
+enum AnimationType {
+	IDLE, WALK
+}
+var animations: Array[String] = ["idle", "walk"]
 
+func play_animation(type: Player.AnimationType) -> void:
+	player_body.play(animations[type])
+	player_clothes.play(animations[type])
 
 func flip_sprite(flipped: bool) -> void:
 	if flipped:
@@ -158,7 +152,7 @@ func die() -> void:
 	end_stage.emit()
 	Global.coins = 0
 	Items.bought_items.clear()
-	
+
 
 
 func show_seed_collected() -> void:
@@ -193,7 +187,7 @@ func go_to_balloon(Balloon) -> void:
 		global_position = target
 		# moving to balloon isnt set to false to prevent player inputs
 		# this should've been called from base.gd as part of the finishing animation stuff
-		play_idle_animation()
+		play_animation(AnimationType.IDLE)
 
 # This function was written by john
 func walk_path(points: Array[Vector2], z_during: int = -1, z_after: int = -1, z_path: Array[int] = []) -> void:
@@ -207,11 +201,11 @@ func walk_path(points: Array[Vector2], z_during: int = -1, z_after: int = -1, z_
 		while global_position.distance_to(target) > 2.0:
 			await get_tree().physics_frame
 	moving_to_balloon = false
-	play_idle_animation()
+	play_animation(AnimationType.IDLE)
 	get_node("CollisionShape2D").set_deferred("disabled", false)
 	if z_after != -1: z_index = z_after
 
-#camera zoom funciton with tween
+## Camera zoom funciton with tween
 func cam_zoom(target_zoom : Vector2,time):
 	var tween = get_tree().create_tween()
 	tween.tween_property(cam,"zoom",target_zoom,time)

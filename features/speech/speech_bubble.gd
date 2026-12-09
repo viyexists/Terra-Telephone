@@ -17,7 +17,7 @@ var message: String = ''
 ## Disables the typing animation. Mostly for use within the editor.
 ## DO NOT SET TO TRUE WHEN USING WITH OTHER NON STATIC MESSAGES
 ## IT *WILL NOT* FREE ITSELF
-var _static:bool = false
+var _static: bool = false
 
 func _init(audio):
 	AudioInstance = audio
@@ -59,7 +59,7 @@ func _ready():
 
 ## Shows the next character.
 ## DO NOT CALL BY ITSELF
-func _show_next_character()->void:
+func _show_next_character() -> void:
 	label.visible_characters += 1
 
 	if label.visible_characters >= len(message):
@@ -68,13 +68,12 @@ func _show_next_character()->void:
 		AudioInstance.stop()
 		timer.stop()
 		await get_tree().create_timer(TIME_UNTIL_SPEECH_BUBBLE_GONE).timeout
-		if not is_inside_tree():
-			return
+		if not is_inside_tree(): return
 		message_completed.emit()
 		self.queue_free()
 
 ## If a message interrupts others, kill all current SpeechBubbles
-func _interrupt()->void:
+func _interrupt() -> void:
 	# timer is stopped for safety, it might fire while being freed
 	timer.stop()
 	self.queue_free()

@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bhrsaynny18uu" path="res://features/speech/speech_engine.gd" id="2_wqdnt"]
 [ext_resource type="AudioStream" uid="uid://brdocn5oxky32" path="res://assets/terra_assets/sounds/sfx/letter-library-npc.wav" id="3_73gke"]
 [ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="4_usuwq"]
-[ext_resource type="Script" uid="uid://dy4igp1qk3cmb" path="res://features/interactables/base_level_2_extended.gd" id="5_cvk23"]
+[ext_resource type="Script" uid="uid://dy4igp1qk3cmb" path="res://features/interactables/base_level_2.gd" id="5_cvk23"]
 [ext_resource type="PackedScene" uid="uid://42v5pri44n8m" path="res://features/interactables/base.tscn" id="5_ip4ls"]
 [ext_resource type="PackedScene" uid="uid://dglhrt4qwxc5r" path="res://features/environment/tree_orange.tscn" id="7_fiivu"]
 [ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="7_kr10t"]

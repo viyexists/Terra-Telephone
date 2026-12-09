@@ -5,7 +5,7 @@ class_name Level
 @export var base : Base
 
 ## ALl enemies in the level, sorted by type
-var current_enemies:Dictionary[String, Enemy] = {}
+var current_enemies: Dictionary[String, Enemy] = {}
 
 
 func _enter_tree() -> void:
@@ -24,7 +24,7 @@ func _ready() -> void:
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pause"):
 		add_child(preload("res://features/menus/pause_screen.tscn").instantiate())
 		self.process_mode = Node.PROCESS_MODE_DISABLED

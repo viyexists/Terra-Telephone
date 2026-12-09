@@ -66,7 +66,7 @@ func create_walls() -> void:
 	
 	if generate_physical_border:
 		if $Border:
-			await $Border.free()
+			$Border.free()
 		var border = StaticBody2D.new()
 		var border_collision = CollisionPolygon2D.new()
 		border_collision.polygon.append_array(points)

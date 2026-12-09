@@ -1,8 +1,6 @@
 extends CharacterBody2D
 class_name Enemy
 
-signal attacking
-
 ## The type of enemy
 @export var type:String = 'blargh'
 ## Speed of the enemy, player default is 5.5

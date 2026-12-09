@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://be7h2rnk4qypr" path="res://features/stages/shop_option.gd" id="1_jjwsh"]
 [ext_resource type="Theme" uid="uid://bslva4sc3tbty" path="res://features/main_theme.tres" id="1_tkhgq"]
-[ext_resource type="Texture2D" uid="uid://f8bbifwd6qlb" path="res://assets/terra_assets/sprites/level/Egg.webp" id="2_tkhgq"]
 
 [node name="ShopOption" type="Control" unique_id=1162009166]
 custom_minimum_size = Vector2(200, 200)
@@ -10,8 +9,6 @@ layout_mode = 3
 anchors_preset = 0
 tooltip_text = "ID: "
 script = ExtResource("1_jjwsh")
-cost = 5.0
-option_image = ExtResource("2_tkhgq")
 
 [node name="Button" type="Button" parent="." unique_id=1058492734]
 layout_mode = 1
@@ -22,7 +19,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_tkhgq")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=198578139]
+[node name="ImageDisplay" type="TextureRect" parent="." unique_id=198578139]
 custom_maximum_size = Vector2(180, 180)
 layout_mode = 1
 anchors_preset = 8
@@ -48,5 +45,68 @@ offset_top = -23.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-text = "Option #"
+text = "Option #
+Click for More Info"
 horizontal_alignment = 1
+
+[node name="Popup" type="Panel" parent="." unique_id=101665308]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_tkhgq")
+
+[node name="Organizer" type="VBoxContainer" parent="Popup" unique_id=156421640]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="InfoList" type="VBoxContainer" parent="Popup/Organizer" unique_id=283148975]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Title" type="Label" parent="Popup/Organizer/InfoList" unique_id=1435816571]
+layout_mode = 2
+text = "Item Title"
+horizontal_alignment = 1
+
+[node name="Cost" type="Label" parent="Popup/Organizer/InfoList" unique_id=813472946]
+layout_mode = 2
+text = "Cost: $10.00"
+horizontal_alignment = 1
+
+[node name="Effects" type="Label" parent="Popup/Organizer/InfoList" unique_id=1635307758]
+layout_mode = 2
+text = "Effect: Does Stuff"
+horizontal_alignment = 1
+
+[node name="ButtonMargin" type="MarginContainer" parent="Popup/Organizer" unique_id=1154943512]
+layout_mode = 2
+theme_override_constants/margin_bottom = 4
+
+[node name="ButtonRow" type="HBoxContainer" parent="Popup/Organizer/ButtonMargin" unique_id=1298977771]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Cancel" type="Button" parent="Popup/Organizer/ButtonMargin/ButtonRow" unique_id=1332352176]
+layout_mode = 2
+theme = ExtResource("1_tkhgq")
+text = "Cancel"
+
+[node name="Buy" type="Button" parent="Popup/Organizer/ButtonMargin/ButtonRow" unique_id=1341668319]
+layout_mode = 2
+text = "Purchase"

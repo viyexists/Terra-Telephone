@@ -63,8 +63,7 @@ func _input(event):
 				magic_update.emit()
 
 func _process(dt: float):
-	mana += 0.5 * (1.0 + experience) * dt
-	mana = min(mana, maxMana)
+	mana = min(mana + 0.5 * (1.0 + experience) * dt, maxMana)
 	mana_update.emit()
 
 # Spell that turns the nearest orange tree into an apple tree
@@ -101,15 +100,13 @@ func TurnOrangeTreesIntoAppleTrees():
 			shake *= 1.01
 			await get_tree().create_timer(shake_duration / shake_count).timeout
 		
-		if not is_instance_valid(orange_tree):
-			return
-		
+		# Get and validate orange_tree
+		if not is_instance_valid(orange_tree): return
 		var parent = orange_tree.get_parent()
-		if not is_instance_valid(parent):
-			return
+		if not is_instance_valid(parent): return
 		
 		var apple_tree = load("res://features/environment/tree_apple.tscn").instantiate()
-		orange_tree.get_parent().add_child(apple_tree)
+		parent.add_child(apple_tree)
 		apple_tree.global_position = initial_tree_position
 		orange_tree.queue_free()
 

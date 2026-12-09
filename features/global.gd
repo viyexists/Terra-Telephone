@@ -15,19 +15,18 @@ var current_stage: int = 0
 var current_stage_node: Node
 var pending_spawn: Variant = null
 
-var next_stage:
-	get: return (current_stage + 1) % len(levels)
+func next_stage():
+	return (current_stage + 1) % len(levels)
 
-#is player in dialogue?
-##remember to remove this/ to set this as false after player dialogue is over 
+# Is player in dialogue?
+# Remember to remove this/ to set this as false after player dialogue is over 
 var player_speaking: bool = false
-
 
 ## The location of the place to return to
 ## used for the arrow to point towards
 var base_position: Vector2
 
-# Where to return the player to (position wise) on subarea exit
+## Where to return the player to (position wise) on subarea exit
 var return_position: Array[Dictionary] = []
 
 ## level/stage array. Stores the available levels and their status
@@ -40,7 +39,8 @@ var levels: Array[Dictionary] = [
 	# Feel free to move the Kiev Oblast level further down, it's a little bit long
 ]
 
-var coins: float = 0
+## How many coins the player owns, stored as a int with the two decimal places moved up (100 is 1.00 and 1099 is 10.99)
+var coins: int = 0
 
 ## Seeds collected on the current stage
 var seeds_collected: int = 0
@@ -58,9 +58,8 @@ var seeds_this_stage: int = 0
 func _ready():
 	RenderingServer.set_default_clear_color(Color.from_rgba8(0x4c, 0x82, 0x33))
 
-func coin_collected(value: float = 1) -> void:
-	coins += value
-
+func coin_collected(value: int = 1) -> void:
+	coins += value * 100
 
 func seed_collected() -> void:
 	seeds_collected += 1

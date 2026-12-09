@@ -103,8 +103,8 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 10.0
 offset_top = -311.0
-offset_right = 50.0
-offset_bottom = -271.0
+offset_right = 625.0
+offset_bottom = -219.0
 grow_vertical = 0
 theme = ExtResource("6_04lra")
 script = ExtResource("5_5pagp")
@@ -129,8 +129,8 @@ theme = ExtResource("6_04lra")
 [node name="CoinLabel" type="Label" parent="UI" unique_id=292227640]
 layout_mode = 0
 offset_left = 10.0
-offset_right = 175.0
-offset_bottom = 50.0
+offset_right = 129.0
+offset_bottom = 44.0
 theme_override_font_sizes/font_size = 36
 text = "Coins: 0.0"
 
@@ -154,7 +154,7 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 10.0
 offset_top = -210.0
-offset_right = 642.0
+offset_right = 618.0
 offset_bottom = -10.0
 grow_vertical = 0
 
@@ -167,5 +167,3 @@ layout_mode = 2
 
 [node name="ShopOption3" parent="UI/OptionsContainer" unique_id=222653423 instance=ExtResource("7_5pagp")]
 layout_mode = 2
-
-[connection signal="pressed" from="UI/ContinueButton" to="." method="_on_continue_button_pressed"]
