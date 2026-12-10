@@ -15,7 +15,7 @@ var current_stage: int = 0
 var current_stage_node: Node
 var pending_spawn: Variant = null
 
-func next_stage():
+func next_stage() -> int:
 	return (current_stage + 1) % len(levels)
 
 # Is player in dialogue?
@@ -46,7 +46,7 @@ var coins: int = 0
 var seeds_collected: int = 0
 var seeds_this_stage: int = 0
 
-@onready var screen_size = get_viewport().get_visible_rect().size
+@onready var screen_size: Vector2 = get_viewport().get_visible_rect().size
 
 # Menus
 @onready var menus: Dictionary = {
@@ -55,11 +55,11 @@ var seeds_this_stage: int = 0
 	"loading_screen": preload("res://features/menus/loading_screen.tscn")
 }
 
-func _ready():
+func _ready() -> void:
 	RenderingServer.set_default_clear_color(Color.from_rgba8(0x4c, 0x82, 0x33))
 
-func coin_collected(value: int = 1) -> void:
-	coins += value * 100
+func coin_collected() -> void:
+	coins += 100
 
 func seed_collected() -> void:
 	seeds_collected += 1

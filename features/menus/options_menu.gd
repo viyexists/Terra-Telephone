@@ -1,6 +1,6 @@
 extends Control
 
-const SETTINGS_PATH = "user://settings.cfg"
+const SETTINGS_PATH: String = "user://settings.cfg"
 var config: ConfigFile = ConfigFile.new()
 @onready var volume_label: Label = $MenuBackground/DashedBorder/SettingsBackground/SettingsPage/SettingKeys/Volume
 @onready var volume_slider: HSlider = $MenuBackground/DashedBorder/SettingsBackground/SettingsPage/SettingValues/Volume
@@ -21,7 +21,7 @@ func _on_close_button_pressed() -> void:
 func _on_volume_slider_value_changed(value: float) -> void:
 	volume_label.text = "Volume: %d%%" % value
 	MASTER_VOLUME = value
-	var masterBus = AudioServer.get_bus_index("Master")
+	var masterBus: int = AudioServer.get_bus_index("Master")
 	AudioServer.set_bus_volume_db(masterBus, linear_to_db(MASTER_VOLUME / 100))
 
 
@@ -35,14 +35,14 @@ func _unhandled_input(event: InputEvent) -> void:
 # Save settings
 func save_settings() -> void:
 	config.set_value("audio", "master_volume", MASTER_VOLUME)
-	var err = config.save(SETTINGS_PATH)
+	var err: Error = config.save(SETTINGS_PATH)
 	if err != OK:
 		push_error("Settings miraculously failed to save")
 
 
 # Load settings
 func load_settings() -> void:
-	var err = config.load(SETTINGS_PATH)
+	var err: Error = config.load(SETTINGS_PATH)
 	# if settings doesn't exist, make one
 	if err != OK:
 		save_settings()

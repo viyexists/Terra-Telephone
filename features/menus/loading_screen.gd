@@ -27,12 +27,12 @@ func _process(_delta: float) -> void:
 	if is_equal_approx(progress[0], 1.0):
 		set_process(false)
 		await get_tree().create_timer(1.0).timeout
-		var scene = ResourceLoader.load_threaded_get(scene_to_change_to).instantiate()
+		var scene: Node = (ResourceLoader.load_threaded_get(scene_to_change_to) as PackedScene).instantiate()
 		if scene is Node2D:
-			scene.z_index = 0
+			(scene as Node2D).z_index = 0
 		get_tree().root.add_child(scene)
 		get_tree().current_scene = scene
-		var tween := get_tree().create_tween().set_parallel(true)
+		var tween: Tween = get_tree().create_tween().set_parallel(true)
 		tween.tween_property($BlackBackground, "modulate:a", 0, 1.5)
 		tween.tween_property(progress_bar, "modulate:a", 0, 1.5)
 		tween.tween_property($MarginContainer/LoadingLabel, "modulate:a", 0, 1.5)

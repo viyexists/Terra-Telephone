@@ -18,12 +18,8 @@ func _ready() -> void:
 			did_item_reduce_tax = true
 	Global.coins -= tax
 	
-	var coin_plural: String = "coins"
-	if abs(tax) == 1.0:
-		coin_plural = "coin"
-	
 	if tax > 0:
-		label.text += "Ratticus has taken " + str(tax) + " " + coin_plural + " from you as tax."
+		label.text += "Ratticus has taken " + Items.stringifyCost(tax) + " from you as tax."
 	else:
 		label.text += "Ratticus tried to take tax from you, but "
 		if tax == 0 and did_item_reduce_tax:
@@ -31,7 +27,7 @@ func _ready() -> void:
 		elif tax == 0:
 			label.text += "you were too broke..."
 		elif tax < 0:
-			label.text += "ended up giving you " + str(-tax) + " " + coin_plural + " instead...?"
+			label.text += "ended up giving you " + Items.stringify_price(-tax) + " instead...?"
 	
 	# These three .modulate.a were moved to fix flashing when level ends
 	black_background.modulate.a = 0

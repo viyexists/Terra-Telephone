@@ -4,10 +4,10 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	for idx in Global.levels.size():
-		var level = Global.levels[idx]
-		var b = Button.new()
-		b.connect("pressed", func():_load_level(idx, level.path))
+	for idx: int in range(Global.levels.size()):
+		var level: Dictionary = Global.levels[idx]
+		var b: Button = Button.new()
+		b.connect("pressed", func() -> void: _load_level(idx, level.path as String))
 		b.custom_minimum_size = Vector2(80,80)
 		b.text = '%s - %s' % [idx + 1, level.name]
 		b.disabled = not level.unlocked and not (bypass_level_lock and OS.is_debug_build())
@@ -17,7 +17,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-func _load_level(level_idx, level_path)->void:
+func _load_level(level_idx: int, level_path: String)->void:
 	Global.load_new_scene_reset_seeds(level_path, self)
 	Global.current_stage = level_idx
 

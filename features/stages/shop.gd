@@ -20,7 +20,7 @@ func _ready() -> void:
 	$SpeechEngine.say("Hello!")
 	$SpeechEngine.say("Welcome to my shop! What would you like today?")
 	
-	for opt in $UI/OptionsContainer.get_children(true):
+	for opt in options_container.get_children(true):
 		opt.pressed.connect(option_chosen.bind(opt))
 	
 	$UI/ContinueButton.pressed.connect(func(): 
@@ -33,6 +33,7 @@ func _ready() -> void:
 			Global.load_new_scene("res://features/menus/main_menu.tscn", self)
 		self.queue_free()
 	)
+	$UI/CoinLabel.text = "Coins: " + Items.stringify_price(Global.coins, false)
 
 ## Buy a item specified by the option element
 func option_chosen(cur_option: Control) -> void:
@@ -43,11 +44,7 @@ func option_chosen(cur_option: Control) -> void:
 		print("Not enough coins to buy this ")
 	cur_option.hide_popup()
 
-func _process(_delta: float) -> void:
-	# TODO: this is unnecessary logic happening every frame
-	$UI/CoinLabel.text = "Coins: " + str(Global.coins)
-
-## Basically reroll shop items
+## Reroll shop items
 func _randomise_shop_items() -> void:
 	for option in options_container.get_children():
 		var random_item: Array = Items.all_items.pick_random()

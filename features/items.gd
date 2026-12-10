@@ -10,18 +10,18 @@ enum {
 
 var all_items: Array[Array] = [
 	# ID: int, Name: String, cost: int, sprite: String, item effect: String
-	[0, "Egg", 5.0, "res://assets/terra_assets/sprites/level/Egg.webp", "slowness"],
-	[1, "Clover", 2.0, "res://assets/terra_assets/sprites/level/PlantClover2.webp", "less tax"],
-	[2, "Mushroom", 3.0, "res://assets/terra_assets/sprites/level/Mushroom1.webp", "nothing"],
-	[3, "Shiny Tablet", 9.0, "res://assets/custom/ButtonBattery.png", "super speed"],
-	[4, "Puffball Mushroom", 6.5, "res://assets/terra_assets/sprites/level/Mushroom7.webp", "inverted controls"]
+	[0, "Egg", 500, "res://assets/terra_assets/sprites/level/Egg.webp", "slowness"],
+	[1, "Clover", 200, "res://assets/terra_assets/sprites/level/PlantClover2.webp", "less tax"],
+	[2, "Mushroom", 300, "res://assets/terra_assets/sprites/level/Mushroom1.webp", "nothing"],
+	[3, "Shiny Tablet", 900, "res://assets/custom/ButtonBattery.png", "super speed"],
+	[4, "Puffball Mushroom", 650, "res://assets/terra_assets/sprites/level/Mushroom7.webp", "inverted controls"]
 ]
 
 var bought_items: Array[int] = []
 
 ## Attempt to buy an item. True is successful, False otherwise
 func buy(item_id: int, free: bool = false) -> bool:
-	var item = all_items[item_id]
+	var item: Array = all_items[item_id]
 	if item[COST] <= Global.coins or free:
 		if not free: Global.coins -= item[COST]
 		bought_items.push_back(item_id)
@@ -29,5 +29,11 @@ func buy(item_id: int, free: bool = false) -> bool:
 		return true
 	return false
 
+## DEPRECATED: Old stringify cost function but uses camelCase like in Javascript instead of GDScript conventions
 func stringifyCost(cost: int) -> String:
-	return "$%d.%d" % [cost / 100, cost % 100]
+	return stringify_price(cost)
+
+## Returns the price as a nicely formatted string
+func stringify_price(price: int, include_measure_word: bool = true) -> String:
+	@warning_ignore("integer_division")
+	return "%d.%s%s" % [price / 100, str(price % 100).pad_zeros(2), (" coin" if abs(price) == 1.0 else " coins") if include_measure_word else ""]

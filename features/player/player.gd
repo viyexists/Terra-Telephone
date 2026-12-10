@@ -163,7 +163,7 @@ func show_seed_collected() -> void:
 
 # Set target for moving to the balloon
 # Actually moves in _process
-func go_to_balloon(Balloon) -> void:
+func go_to_balloon(Balloon: Base) -> void:
 	levelBalloon = Balloon
 	
 	for point in [1, 2]:
