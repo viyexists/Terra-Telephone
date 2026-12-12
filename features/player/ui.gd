@@ -26,6 +26,7 @@ func _ready() -> void:
 	
 	for item: int in Items.bought_items:
 		_add_item_to_inventory(item)
+		print("ITEM: %d" % item)
 
 func update_magic_icons() -> void:
 	# Set up the two icons for magic
@@ -60,11 +61,12 @@ func _process(_delta: float) -> void:
 	
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("show_items"):
+		# Toggle inventory visibility
 		inventory.visible = not inventory.visible
 		inventory_close_button.visible = inventory.visible
 
 func _add_item_to_inventory(id: int) -> void:
-	var cnode: Node2D = inventory_items.get_node_or_null(Items.all_items[id][Items.NAME])
+	var cnode = inventory_items.get_node_or_null(Items.all_items[id][Items.NAME])
 	if cnode != null:
 		# Increase the count of the items existing of that type in the inventory
 		cnode.get_child(0).text = str(Items.bought_items.count(id))
@@ -72,24 +74,6 @@ func _add_item_to_inventory(id: int) -> void:
 		_create_inventory_item(id)
 
 func _create_inventory_item(id: int) -> void:
-	# Create a new node to represent this newly bought item
-	#var t: TextureRect = TextureRect.new()
-	#t.texture = load(Items.all_items[id][Items.IMAGE_PATH])
-	#t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	#t.expand_mode = TextureRect.EXPAND_FIT_HEIGHT
-	#t.size = Vector2(80,80)
-	#t.custom_maximum_size = Vector2(80, 80)
-	#t.custom_minimum_size = Vector2(80, 80)
-	#t.name = Items.all_items[id][Items.NAME]
-	#
-	#var l: Label = Label.new()
-	#l.add_theme_font_size_override('larger_font', 32)
-	#l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	#l.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	#l.size = Vector2(40,40)
-	#l.text = "1"
-	#l.position = Vector2(40,40)
-	#t.add_child(l)
-	var t: Panel = InventoryItem.new()
+	var t: Panel = (load("res://features/player/inventory_item.tscn") as PackedScene).instantiate()
 	t.image = load(Items.all_items[id][Items.IMAGE_PATH])
 	inventory_items.add_child(t)

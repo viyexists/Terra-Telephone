@@ -13,10 +13,10 @@ signal messages_interrupted
 @export var Audio: AudioStreamPlayer2D
 
 ## Holds the messages queued for playing
-var message_queue:Array = []
-var current_bubble:SpeechBubble
+var message_queue: Array[String] = []
+var current_bubble: SpeechBubble
 
-var disabled := false
+var disabled: bool = false
 
 class SpeechBubble extends Panel:
 	signal message_completed
@@ -37,10 +37,10 @@ class SpeechBubble extends Panel:
 	## IT *WILL NOT* FREE ITSELF
 	var _static: bool = false
 	
-	func _init(audio):
+	func _init(audio: AudioStreamPlayer2D) -> void:
 		AudioInstance = audio
 	
-	func _ready():
+	func _ready() -> void:
 		# Listen to if a message intterupts others
 		self.get_parent().connect('messages_interrupted', _interrupt)
 		
@@ -100,7 +100,7 @@ func _ready() -> void:
 	## Generates the placeholder message for placement in the editor.
 	## Only in the editor (you do not need to add any functionality to remove it)
 	if Engine.is_editor_hint():
-		var b = SpeechBubble.new(Audio)
+		var b: SpeechBubble = SpeechBubble.new(Audio)
 		b._static = true
 		b.message = "Message will appear here"
 		b.FONT_SIZE = FONT_SIZE
@@ -147,11 +147,11 @@ func _on_message_completed()->void:
 	current_bubble = null
 	_next_message()
 	
-func _set_font_size(s):
+func _set_font_size(s: int) -> int:
 	if Engine.is_editor_hint():
 		if get_child_count() > 0:
 			get_child(0).free()
-		var b = SpeechBubble.new(Audio)
+		var b: SpeechBubble = SpeechBubble.new(Audio)
 		b._static = true
 		b.message = "Message will appear here"
 		b.FONT_SIZE = FONT_SIZE

@@ -33,12 +33,14 @@ func _ready() -> void:
 			Global.load_new_scene("res://features/menus/main_menu.tscn", self)
 		self.queue_free()
 	)
+	Global.coins += 1000
 	$UI/CoinLabel.text = "Coins: " + Items.stringify_price(Global.coins, false)
 
 ## Buy a item specified by the option element
 func option_chosen(cur_option: ShopOption) -> void:
 	if Items.buy(cur_option.id):
 		cur_option.disabled = true
+		$UI/CoinLabel.text = "Coins: " + Items.stringify_price(Global.coins, false)
 	else:
 		$SpeechEngine.say("You don't have enough coins to buy this :<", true)
 		print("Not enough coins to buy this ")

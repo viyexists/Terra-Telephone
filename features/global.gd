@@ -8,7 +8,7 @@ var player_immune: bool = false
 var player_inventory: Array[int]
 var player_radiation: float = 0.0
 
-#a variable to check wheather player wants to attavk when pressing mouse since violence is not alwyas the answer :<
+# a variable to check wheather player wants to attavk when pressing mouse since violence is not alwyas the answer :<
 var player_attack : bool = true
 
 var current_stage: int = 0
@@ -22,18 +22,19 @@ func next_stage() -> int:
 # Remember to remove this/ to set this as false after player dialogue is over 
 var player_speaking: bool = false
 
-## The location of the place to return to
-## used for the arrow to point towards
+## The location of the place to return to; used for the arrow to point towards
 var base_position: Vector2
 
 ## Where to return the player to (position wise) on subarea exit
 var return_position: Array[Dictionary] = []
 
+# TODO: Maybe format this into a Dictionary[String, Dictionary] so like "Tutorial": {"path":"res://features/levels/tutorial_stage.tscn", "seeds": 3, "unlocked": true} so that the level name would be the key
 ## level/stage array. Stores the available levels and their status
 ## A locked stage needs its previous stages completed first.
 var levels: Array[Dictionary] = [
 	{"name": "Tutorial", "path": "res://features/levels/tutorial_stage.tscn", "seeds": 3, "unlocked": true},
-	{"name": "Arrival", "path": "res://features/levels/1.tscn", "seeds": 3, "unlocked": false},
+	{"name": "Arrival", "path": "res://features/levels/1.tscn", "seeds": 3, "unlocked": true},
+	# TODO: Level here
 	{"name": "Kiev Oblast", "path": "res://features/levels/2.tscn", "seeds": 5, "unlocked": false},
 	{"name": "Dreams..", "path": "res://features/levels/3.tscn", "seeds": 0, "unlocked": false}
 	# Feel free to move the Kiev Oblast level further down, it's a little bit long
@@ -56,10 +57,33 @@ var seeds_this_stage: int = 0
 }
 
 func _ready() -> void:
+	# Set the background to green (so that green doesn't flash on startup)
 	RenderingServer.set_default_clear_color(Color.from_rgba8(0x4c, 0x82, 0x33))
+	
+	# Load previous session
+	var config: ConfigFile = ConfigFile.new()
+	if config.load("user://game_save.cfg") == OK:
+		# @Nullable, do not add type
+		var unlocked_stages = config.get_value("", "unlocked_stages")
+		if unlocked_stages != null:
+			for entry in (unlocked_stages as Dictionary[String, bool]):
+				for level in levels:
+					if level.get("name") == entry:
+						level.set("unlocked", unlocked_stages[entry])
+		coins = config.get_value("", "coins", 0)
+
+func save_game() -> void:
+	var config: ConfigFile = ConfigFile.new()
+	var unlocked_stages: Dictionary[String, bool] = {}
+	for level in levels:
+		unlocked_stages.set(level.get("name"), level.get("unlocked"))
+	config.set_value("", "unlocked_stages", unlocked_stages)
+	config.set_value("", "coins", coins)
+	config.save("user://game_save.cfg")
 
 func coin_collected() -> void:
 	coins += 100
+	save_game()
 
 func seed_collected() -> void:
 	seeds_collected += 1
