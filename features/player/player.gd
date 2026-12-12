@@ -9,7 +9,7 @@ signal reached_balloon
 var max_health: float = 10
 var moving_to_balloon: bool = false
 var target: Vector2
-var levelBalloon
+var levelBalloon: Base
 
 # Debug
 @export var vignette_enabled: bool = true:
@@ -50,7 +50,7 @@ func _ready() -> void:
 	$SeedLabel.hide()
 	
 	# Applying the shop item effects
-	for item in Items.bought_items:
+	for item: int in Items.bought_items:
 		match Items.all_items[item][Items.ITEM_EFFECT]:
 			"slowness": speed /= 2
 			"super speed": speed *= 2
@@ -124,7 +124,7 @@ func take_damage(damage_taken: float) -> void:
 	if Global.player_immune: return
 	
 	# Take damage effect
-	var tween := get_tree().create_tween()
+	var tween: Tween = get_tree().create_tween()
 	tween.tween_property(self, "modulate", Color(1.0, 0.586, 0.525, 1.0), 0.1)
 	tween.tween_property(self, "modulate", Color.WHITE, 0.1)
 	tween.tween_property(self, "modulate", Color(1.0, 0.534, 0.469, 1.0), 0.1)
@@ -143,7 +143,7 @@ func die() -> void:
 	is_dead = true
 	$Hitbox.set_deferred("monitoring", false)
 	$Hitbox.set_deferred("monitorable", false)
-	var tween := get_tree().create_tween()
+	var tween: Tween = get_tree().create_tween()
 	tween.tween_property(self, "rotation", 6*PI, 1)
 	tween.parallel().tween_property($Sprite, "position", Vector2(1000, 1000), 1)
 	await tween.finished
@@ -154,7 +154,6 @@ func die() -> void:
 	Items.bought_items.clear()
 
 
-
 func show_seed_collected() -> void:
 	$SeedLabel.show()
 	await get_tree().create_timer(2).timeout
@@ -163,20 +162,17 @@ func show_seed_collected() -> void:
 
 # Set target for moving to the balloon
 # Actually moves in _process
-func go_to_balloon(Balloon: Base) -> void:
-	levelBalloon = Balloon
+func go_to_balloon(balloon: Base) -> void:
+	levelBalloon = balloon
 	
-	for point in [1, 2]:
-		var posA = levelBalloon.get_node("Start/Left").global_position if point == 1 else levelBalloon.get_node("End/Left").global_position
-		var posB = levelBalloon.get_node("Start/Right").global_position if point == 1 else levelBalloon.get_node("End/Right").global_position
-		var deltA = global_position.distance_squared_to(posA)
-		var deltB = global_position.distance_squared_to(posB)
+	for point: int in [1, 2]:
+		var posA: Vector2 = levelBalloon.get_node("Start/Left" if point == 1 else "End/Left").global_position
+		var posB: Vector2 = levelBalloon.get_node("Start/Right" if point == 1 else "End/Right").global_position
 		
-		target = posA if deltA <= deltB else posB 
+		target = posA if global_position.distance_squared_to(posA) <= global_position.distance_squared_to(posB) else posB 
 		z_index = 20 if point == 1 else 1
 		
-		var direction = global_position.direction_to(target)
-		flip_sprite(direction.x < 0)
+		flip_sprite(global_position.direction_to(target).x < 0)
 			
 		self.get_node("CollisionShape2D").set_deferred("disabled", true)
 		moving_to_balloon = true
@@ -193,7 +189,7 @@ func go_to_balloon(Balloon: Base) -> void:
 func walk_path(points: Array[Vector2], z_during: int = -1, z_after: int = -1, z_path: Array[int] = []) -> void:
 	get_node("CollisionShape2D").set_deferred("disabled", true)
 	if z_during != -1: z_index = z_during
-	for i in points.size():
+	for i: int in points.size():
 		if i < z_path.size(): z_index = z_path[i]
 		target = points[i]
 		flip_sprite(global_position.direction_to(points[i]).x < 0)
@@ -205,10 +201,10 @@ func walk_path(points: Array[Vector2], z_during: int = -1, z_after: int = -1, z_
 	get_node("CollisionShape2D").set_deferred("disabled", false)
 	if z_after != -1: z_index = z_after
 
-## Camera zoom funciton with tween
-func cam_zoom(target_zoom : Vector2,time):
-	var tween = get_tree().create_tween()
-	tween.tween_property(cam,"zoom",target_zoom,time)
+## Camera zoom function with tween
+func cam_zoom(target_zoom: Vector2, time: float) -> void:
+	var tween: Tween = get_tree().create_tween()
+	tween.tween_property(cam, "zoom", target_zoom, time)
 
 # DEPRECATED
 # Was a TODO but retrying a level just uses die() which brings you back to the main menu

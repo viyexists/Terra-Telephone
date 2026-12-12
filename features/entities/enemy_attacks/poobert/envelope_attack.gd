@@ -2,9 +2,9 @@ extends EnemyAttack
 
 @export var envelope: PackedScene
 
-func attack()->void:
+func attack() -> void:
 	if envelope:
-		var e = envelope.instantiate()
+		var e: Node2D = envelope.instantiate()
 		e.target = Global.player.global_position
 		e.source = self.global_position
 		e.global_position = self.global_position

@@ -1,4 +1,5 @@
 extends Control
+class_name ShopOption
 
 ## Cost of option in coins
 @export var cost: int
@@ -22,9 +23,9 @@ func _ready() -> void:
 ## Updates the displayed state with its variables
 func update_option() -> void:
 	# Set popup stuff
-	$Popup/Organizer/InfoList/Cost.text = "Cost: %s" % Items.stringifyCost(cost)
+	$Popup/Organizer/InfoList/Cost.text = "Cost: " + Items.stringifyCost(cost)
 	$Popup/Organizer/InfoList/Title.text = title
-	$Popup/Organizer/InfoList/Effects.text = "Effect: %s" % Items.all_items[id][Items.ITEM_EFFECT]
+	$Popup/Organizer/InfoList/Effects.text = "Effect: " + Items.all_items[id][Items.ITEM_EFFECT]
 	
 	# Set main stuff
 	$Label.text = title

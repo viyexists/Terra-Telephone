@@ -30,9 +30,9 @@ class_name EntitySpawner
 @export var area: Area2D 
 
 var cooldown: Timer
-var total_spawns = 0
+var total_spawns: int = 0
 
-var player_in_area:= false
+var player_in_area: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

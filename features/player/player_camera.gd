@@ -1,7 +1,7 @@
 extends Camera2D
-"""
-Holds functions for camera effects. E.g. camera shake.
-"""
+
+# Holds functions for camera effects. E.g. camera shake.
+
 var base_offset := Vector2.ZERO
 @onready var noise = FastNoiseLite.new()
 var noise_y = 0
@@ -35,13 +35,11 @@ func add_trauma(amount:float=1.0)->void:
 	## Adds trauma, and starts camera shake
 
 	print('Adding trauma ', amount)
-	trauma = min(trauma+amount,1.0)
+	trauma = min(trauma + amount, 1.0)
 
 func _shake()->void:
-	"""
-	Do not call on itself. Use `add_trauma` instead
-	Shakes the camera.
-	"""
+	# Do not call on itself. Use `add_trauma` instead
+	# Shakes the camera.
 	var amount = pow(trauma, trauma_power)
 	noise_y += 4
 	rotation = max_roll * amount * noise.get_noise_2d(0.0, noise_y)

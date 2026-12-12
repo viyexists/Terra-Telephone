@@ -1,4 +1,5 @@
 extends Area2D
+class_name RottenTomato
 
 @export var speed = 6.0
 @export var knockback_modifier = 10
@@ -36,11 +37,10 @@ func _start_break()->void:
 		$Sprite2D.hide()
 		$CollisionShape2D.queue_free()
 	
-func _quadratic_bezier(p0: Vector2, p1: Vector2, p2: Vector2, t: float):
-	var q0 = p0.lerp(p1, t)
-	var q1 = p1.lerp(p2, t)
-	var r = q0.lerp(q1, t)
-	return r
+func _quadratic_bezier(p0: Vector2, p1: Vector2, p2: Vector2, t: float) -> Vector2:
+	var q0: Vector2 = p0.lerp(p1, t)
+	var q1: Vector2 = p1.lerp(p2, t)
+	return q0.lerp(q1, t)
 
 func _on_cpu_particles_2d_finished() -> void:
 	queue_free()

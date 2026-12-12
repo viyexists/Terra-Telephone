@@ -20,7 +20,7 @@ func _ready() -> void:
 	$SpeechEngine.say("Hello!")
 	$SpeechEngine.say("Welcome to my shop! What would you like today?")
 	
-	for opt in options_container.get_children(true):
+	for opt: ShopOption in options_container.get_children(true):
 		opt.pressed.connect(option_chosen.bind(opt))
 	
 	$UI/ContinueButton.pressed.connect(func(): 
@@ -36,7 +36,7 @@ func _ready() -> void:
 	$UI/CoinLabel.text = "Coins: " + Items.stringify_price(Global.coins, false)
 
 ## Buy a item specified by the option element
-func option_chosen(cur_option: Control) -> void:
+func option_chosen(cur_option: ShopOption) -> void:
 	if Items.buy(cur_option.id):
 		cur_option.disabled = true
 	else:
@@ -46,7 +46,7 @@ func option_chosen(cur_option: Control) -> void:
 
 ## Reroll shop items
 func _randomise_shop_items() -> void:
-	for option in options_container.get_children():
+	for option: ShopOption in options_container.get_children():
 		var random_item: Array = Items.all_items.pick_random()
 		option.title = random_item[Items.NAME]
 		option.cost = random_item[Items.COST]

@@ -10,7 +10,7 @@ var target: Vector2
 var tracer: Line2D
 var lifetime: float = 1.0
 
-var breaking:= false
+var breaking: bool = false
 
 func _ready() -> void:
 	look_at(target)
