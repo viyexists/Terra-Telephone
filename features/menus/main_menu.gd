@@ -4,38 +4,37 @@ const BUTTON_SCROLL_SPEED: float = 100
 const BUTTON_ROTATION_SPEED: float = 0.2
 
 var buttons: Array[Button]
-@onready var button_funcs: Array[Callable] = [func(): add_child(Global.menus["level_select"].instantiate()), func(): add_child(Global.menus["options_menu"].instantiate()), get_tree().quit]
+@onready var button_funcs: Array[Callable] = [
+	func(): add_child(Global.menus["level_select"].instantiate()),
+	func(): add_child(Global.menus["options_menu"].instantiate()),
+	func(): add_child(Global.menus["achievements_menu"].instantiate()),
+	get_tree().quit
+]
 
 ## Set initial button positions
 func _ready() -> void:
-	# Create buttons
-	var start_button: Button = Button.new()
-	var settings_button: Button = Button.new()
-	var quit_button: Button = Button.new()
-	start_button.text = "Start"
-	start_button.name = "StartButton"
-	settings_button.text = "Options"
-	settings_button.name = "SettingsButton"
-	quit_button.text = "Quit"
-	quit_button.name = "QuitButton"
-	buttons = [start_button, settings_button, quit_button]
+	# Just in case _ready() is called again
+	buttons.clear()
 	
-	# Load button properties
-	var offset: float = get_viewport_rect().size.x / 3
-	for i: int in range(buttons.size()):
-		var button: Button = buttons[i]
+	# Create all the buttons
+	var buttons_to_create: Array[String] = ["Start", "Options", "Achievements", "Quit"]
+	var offset: float = get_viewport_rect().size.x / buttons_to_create.size()
+	for i: int in buttons_to_create.size():
+		var button: Button = Button.new()
+		button.text = buttons_to_create[i]
+		button.name = button.text + "Button"
 		button.pivot_offset.x = 115.0
 		button.pivot_offset.y = 30.0
-	
 		button.add_theme_font_size_override("font_size", 48)
-		button.size.x = 229.0
+		button.size.x = 240.0
 		button.size.y = 67.0
-		button.position.x = 200 + (i * 200)
-		button.position.y = 535.0
-		button.position.x = offset * (i + 0.5) - button.size.x / 2
-		button.rotation = randf() * 360
+		button.position.y = 520.0
+		button.position.x = (offset * (i + 0.5)) - (button.size.x / 2)
+		button.rotation = (randf_range(0.99, 1.01) * (i as float / buttons_to_create.size() as float)) * 360
 		button.pressed.connect(button_funcs[i])
 		button.set_meta("i", i)
+		
+		buttons.append(button)
 		add_child(button)
 	
 	# Audio

@@ -17,7 +17,7 @@ var all_items: Array[Array] = [
 	[4, "Puffball Mushroom", 650, "res://assets/terra_assets/sprites/level/Mushroom7.webp", "inverted controls"]
 ]
 
-var bought_items: Array[int] = []
+var bought_items: Array[int] = [0, 1, 1, 2]
 
 ## Attempt to buy an item. True is successful, False otherwise
 func buy(item_id: int, free: bool = false) -> bool:

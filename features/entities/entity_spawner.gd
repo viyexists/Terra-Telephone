@@ -60,7 +60,7 @@ func _on_body_exit(body:Node2D)->void:
 		if mode == 2:
 			cooldown.start()
 
-func spawn_entity()->bool:
+func spawn_entity() -> bool:
 	# oneshot
 	if oneshot and total_spawns >= amount:
 		cooldown.stop()
@@ -73,7 +73,7 @@ func spawn_entity()->bool:
 				# Continous spawning in bursts of `amount`
 				var spawned = 0
 				while spawned < amount and len(get_children()) < max_entities:
-					var e = entity.instantiate()
+					var e: Node = entity.instantiate()
 					add_child(e)
 					total_spawns += 1
 				return spawned != 0
@@ -87,15 +87,14 @@ func spawn_entity()->bool:
 	return false
 
 
-func update_entity_display(ent: PackedScene):
-
+func update_entity_display(ent: PackedScene) -> Variant:
 	if get_child_count() > 0:
 		self.get_child(0).free()
 	
 	if not ent:
 		return null
 
-	var e = ent.instantiate()
+	var e: Node2D = ent.instantiate()
 	e.modulate.a = 0.5
 	add_child(e)
 	return ent

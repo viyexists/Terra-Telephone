@@ -28,6 +28,9 @@ var base_position: Vector2
 ## Where to return the player to (position wise) on subarea exit
 var return_position: Array[Dictionary] = []
 
+## All the achievements the player gets
+var achievements: Array[Dictionary]
+
 # TODO: Maybe format this into a Dictionary[String, Dictionary] so like "Tutorial": {"path":"res://features/levels/tutorial_stage.tscn", "seeds": 3, "unlocked": true} so that the level name would be the key
 ## level/stage array. Stores the available levels and their status
 ## A locked stage needs its previous stages completed first.
@@ -53,7 +56,8 @@ var seeds_this_stage: int = 0
 @onready var menus: Dictionary = {
 	"level_select": preload("res://features/menus/level_select.tscn"),
 	"options_menu": preload("res://features/menus/options_menu.tscn"),
-	"loading_screen": preload("res://features/menus/loading_screen.tscn")
+	"loading_screen": preload("res://features/menus/loading_screen.tscn"),
+	"achievements_menu": preload("res://features/menus/achievements_menu.tscn")
 }
 
 func _ready() -> void:
@@ -71,6 +75,11 @@ func _ready() -> void:
 					if level.get("name") == entry:
 						level.set("unlocked", unlocked_stages[entry])
 		coins = config.get_value("", "coins", 0)
+		achievements = config.get_value("", "achievements", [] as Array[Dictionary])
+
+func award_achievement(title: String, description: String) -> void:
+	achievements.append({"title": title, "description": description, "time": Time.get_unix_time_from_system()})
+	save_game()
 
 func save_game() -> void:
 	var config: ConfigFile = ConfigFile.new()
@@ -79,6 +88,7 @@ func save_game() -> void:
 		unlocked_stages.set(level.get("name"), level.get("unlocked"))
 	config.set_value("", "unlocked_stages", unlocked_stages)
 	config.set_value("", "coins", coins)
+	config.set_value("" ,"achievements", achievements)
 	config.save("user://game_save.cfg")
 
 func coin_collected() -> void:

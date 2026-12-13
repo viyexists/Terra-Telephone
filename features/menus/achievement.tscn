@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://blrguidt3dmed"]
+
+[ext_resource type="Theme" uid="uid://bslva4sc3tbty" path="res://features/main_theme.tres" id="1_3ymrl"]
+[ext_resource type="Script" uid="uid://brj14ucqu25pp" path="res://features/menus/achievement.gd" id="2_x4hf2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_85llr"]
+line_spacing = -6.0
+
+[node name="Achievement" type="Panel" unique_id=49717137]
+custom_minimum_size = Vector2(322, 71)
+custom_maximum_size = Vector2(322, 71)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -830.0
+offset_bottom = -577.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_3ymrl")
+script = ExtResource("2_x4hf2")
+
+[node name="Title" type="Label" parent="." unique_id=609367462]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 3.0
+offset_right = 101.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "Shoot a Tomato"
+
+[node name="Description" type="Label" parent="." unique_id=296130775]
+custom_minimum_size = Vector2(308, 20)
+custom_maximum_size = Vector2(308, -1)
+layout_mode = 0
+offset_left = 7.0
+offset_top = 29.0
+offset_right = 315.0
+offset_bottom = 64.0
+text = "Summon a tomato and release it somewhere"
+label_settings = SubResource("LabelSettings_85llr")
+autowrap_mode = 3
