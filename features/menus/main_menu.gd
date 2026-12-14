@@ -10,11 +10,16 @@ var buttons: Array[Button]
 	func(): add_child(Global.menus["achievements_menu"].instantiate()),
 	get_tree().quit
 ]
+var buttons_container: Control
 
 ## Set initial button positions
 func _ready() -> void:
 	# Just in case _ready() is called again
 	buttons.clear()
+	
+	# Buttons container
+	buttons_container = Control.new()
+	add_child(buttons_container)
 	
 	# Create all the buttons
 	var buttons_to_create: Array[String] = ["Start", "Options", "Achievements", "Quit"]
@@ -35,7 +40,7 @@ func _ready() -> void:
 		button.set_meta("i", i)
 		
 		buttons.append(button)
-		add_child(button)
+		buttons_container.add_child(button)
 	
 	# Audio
 	var background_music_player: AudioStreamPlayer2D = AudioStreamPlayer2D.new()
@@ -57,7 +62,7 @@ func _process(delta: float) -> void:
 			dupe.position.x = -dupe.size.x
 			dupe.pressed.connect(button_funcs[dupe.get_meta("i")])
 			buttons.append(dupe)
-			add_child(dupe)
+			buttons_container.add_child(dupe)
 			button.set_meta("gone", true)
 		
 		# Remove the original

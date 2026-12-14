@@ -11,6 +11,7 @@ var MASTER_VOLUME: float = db_to_linear(AudioServer.get_bus_volume_db(MASTER_VOL
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	load_settings()
 	volume_slider.value = MASTER_VOLUME
 
 func _on_close_button_pressed() -> void:
@@ -21,6 +22,7 @@ func _on_volume_slider_value_changed(value: float) -> void:
 	volume_label.text = "Volume: %d%%" % value
 	MASTER_VOLUME = value
 	AudioServer.set_bus_volume_db(MASTER_VOLUME_BUS_INDEX, linear_to_db(MASTER_VOLUME / 100))
+	save_settings()
 
 # esc event
 func _unhandled_input(event: InputEvent) -> void:
@@ -46,3 +48,4 @@ func load_settings() -> void:
 		return
 	
 	MASTER_VOLUME = config.get_value("audio", "master_volume", 100)
+	AudioServer.set_bus_volume_linear(MASTER_VOLUME_BUS_INDEX, MASTER_VOLUME)
