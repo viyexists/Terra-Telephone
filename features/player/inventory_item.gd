@@ -12,6 +12,4 @@ func _setup() -> void:
 	$TextureRect.texture = image
 	$Label.text = str(count)
 	name = Items.all_items[id][Items.NAME]
-
-func _process(delta: float) -> void:
-	pass
+	

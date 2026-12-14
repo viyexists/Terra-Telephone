@@ -76,9 +76,36 @@ func _ready() -> void:
 						level.set("unlocked", unlocked_stages[entry])
 		coins = config.get_value("", "coins", 0)
 		achievements = config.get_value("", "achievements", [] as Array[Dictionary])
-		Items.bought_items = config.get_value("", "items", [0, 1, 1, 1] as Array[int])
+		Items.bought_items = config.get_value("", "items", [] as Array[int])
 
+## Adds a achievement if not already awarded
+func trigger_safe_achievement(title: String, description: String) -> void:
+	print("Attempted to get advancement")
+	
+	if not has_achievement(title, description):
+		trigger_achievement(title, description)
+
+## Adds a achievement (doesn't care whether or not its already been added)
+func trigger_achievement(title: String, description: String) -> void:
+	print("Got advancement")
+	
+	award_achievement(title, description)
+	
+	var current = get_tree().current_scene
+	if player:
+		var ui = player.get_node("UI")
+		ui.show_advancement(title, description)
+
+## Checks whether or not this achievement has already been awarded
+func has_achievement(title: String, description: String) -> bool:
+	for achievement in achievements:
+		if achievement.title == title and achievement.description == description:
+			return true
+	return false
+
+## Adds the achievement and puts it into the savefile
 func award_achievement(title: String, description: String) -> void:
+	print("Saving advancement")
 	achievements.append({"title": title, "description": description, "time": Time.get_unix_time_from_system()})
 	save_game()
 
@@ -95,11 +122,13 @@ func save_game() -> void:
 
 func coin_collected() -> void:
 	coins += 100
+	trigger_safe_achievement("Coins!", "Collect a coin")
 	save_game()
 
 func seed_collected() -> void:
+	trigger_safe_achievement("Seeds!", "Collect a seed")
 	seeds_collected += 1
-	Global.player.show_seed_collected()
+	player.show_seed_collected()
 
 # Load new scene resetting current seed and level seed count
 # Used for going into new levels

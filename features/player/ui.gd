@@ -1,12 +1,13 @@
 extends CanvasLayer
+class_name UI
 
 @onready var coins_label: Label = $VBoxContainer/CoinsLabel
 @onready var seeds_label: Label = $VBoxContainer/SeedsLabel
 
 # Inventory elements
-@onready var inventory_close_button: Button = $InventoryCloseButton
 @onready var inventory: MarginContainer = $Inventory
 @onready var inventory_items: HBoxContainer = $Inventory/DashedBorder/Contents/Items
+var advancement_delete_timer: Timer
 
 func _ready() -> void:
 	Items.item_bought.connect(_add_item_to_inventory)
@@ -26,7 +27,12 @@ func _ready() -> void:
 	
 	for item: int in Items.bought_items:
 		_add_item_to_inventory(item)
-		print("ITEM: %d" % item)
+	
+	# Advancements stuff
+	advancement_delete_timer = Timer.new()
+	advancement_delete_timer.one_shot = true
+	advancement_delete_timer.timeout.connect(func(): $Notifications/Achievements.visible = false)
+	add_child(advancement_delete_timer)
 
 func update_magic_icons() -> void:
 	# Set up the two icons for magic
@@ -63,20 +69,26 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("show_items"):
 		# Toggle inventory visibility
 		inventory.visible = not inventory.visible
-		inventory_close_button.visible = inventory.visible
 
 func _add_item_to_inventory(id: int) -> void:
 	var cnode = inventory_items.get_node_or_null(Items.all_items[id][Items.NAME])
 	if cnode != null:
 		# Increase the count of the items existing of that type in the inventory
 		cnode.get_child(1).text = str(Items.bought_items.count(id))
-		print("ITEM")
 	else:
 		_create_inventory_item(id)
 
 func _create_inventory_item(id: int) -> void:
-	print("New Item")
 	var t: Panel = (load("res://features/player/inventory_item.tscn") as PackedScene).instantiate()
 	t.image = load(Items.all_items[id][Items.IMAGE_PATH])
 	t.id = id
 	inventory_items.add_child(t)
+
+func show_advancement(title: String, description: String) -> void:
+	$Notifications/Achievements/Title.text = title
+	$Notifications/Achievements/Description.text = description
+	$Notifications/Achievements.visible = true
+	
+	print("Showing advancement")
+	
+	advancement_delete_timer.start(3.0)

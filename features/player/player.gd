@@ -81,7 +81,14 @@ func _physics_process(delta: float) -> void:
 	if is_controls_inverted:
 		input_direction *= -1
 	
+	var sprint: bool = Input.is_action_pressed("sprint")
+	if sprint:
+		speed = 7.5
+		Global.trigger_safe_achievement("Sprint", "Use sprint")
+	
 	velocity = input_direction * speed * delta * 1e4
+	
+	if sprint: speed = 5.5
 	
 	if input_direction.x > 0:
 		flip_sprite(false)
@@ -89,11 +96,12 @@ func _physics_process(delta: float) -> void:
 		flip_sprite(true)
 		
 	play_animation(AnimationType.IDLE if velocity == Vector2.ZERO else AnimationType.WALK)
-
+	
 	move_and_slide()
 	
 	if Global.player_radiation > 100.0:
 		take_damage(0.003 * Global.player_radiation * delta) # Radiation damage
+		Global.trigger_safe_achievement("Radiation Damage", "Take radiation damage")
 
 enum AnimationType {
 	IDLE, WALK
@@ -141,6 +149,7 @@ func die() -> void:
 	if is_dead:
 		return
 	is_dead = true
+	Global.trigger_safe_achievement("Die", "Die in a level")
 	$Hitbox.set_deferred("monitoring", false)
 	$Hitbox.set_deferred("monitorable", false)
 	var tween: Tween = get_tree().create_tween()
@@ -153,12 +162,10 @@ func die() -> void:
 	Global.coins = 0
 	Items.bought_items.clear()
 
-
 func show_seed_collected() -> void:
 	$SeedLabel.show()
 	await get_tree().create_timer(2).timeout
 	$SeedLabel.hide()
-
 
 # Set target for moving to the balloon
 # Actually moves in _process
@@ -176,6 +183,8 @@ func go_to_balloon(balloon: Base) -> void:
 			
 		self.get_node("CollisionShape2D").set_deferred("disabled", true)
 		moving_to_balloon = true
+		
+		Global.trigger_safe_achievement("Level Beater", "Beat a level")
 		
 		while global_position.distance_to(target) > 2.0:
 			await get_tree().physics_frame

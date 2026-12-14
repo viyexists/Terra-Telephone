@@ -99,6 +99,12 @@ For particularly complicated systems please refer to the `./docs`
  - added documentation for dialogue manager addon
  - added lore book so that everyone is on track on what kinda lore we following 
 
+### Week 5 Features (Jazhdo)
+- Added advancements
+- Improved inventory
+- Added confirmation for shop purchases
+- Added sprint
+- Improved main menu buttons
 
 ### What's next?
 
@@ -112,7 +118,7 @@ Here's some ideas that could be added next (these do not have to be added if you
 - More stages/levels
 - More interactables (maybe some items that give you temporary abilities when you pick it up?)
 - Player abilities? (invisibility, dash) <- Can also be added to magic
-- Collectables and achievements?
+- Collectables
 - Balloon cutscene with ratticus and lore in between levels
 - Fix Z levels for mountains and enemies (see: [FORGETDONTREADME](FORGETDONTREADME.md))
 - Collected seed sprite so the player knows which seeds are collected
@@ -120,4 +126,3 @@ Here's some ideas that could be added next (these do not have to be added if you
 - More sound effects specifically enemy , attack , envirnonmental
 - MORE MUSIC
 - add some tidbits of lore here and there in every level via dialogue manager :D
-
