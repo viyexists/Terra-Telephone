@@ -6,7 +6,7 @@ extends CanvasLayer
 # Inventory elements
 @onready var inventory_close_button: Button = $InventoryCloseButton
 @onready var inventory: MarginContainer = $Inventory
-@onready var inventory_items: ItemList = $Inventory/DashedBorder/Contents/Items
+@onready var inventory_items: HBoxContainer = $Inventory/DashedBorder/Contents/Items
 
 func _ready() -> void:
 	Items.item_bought.connect(_add_item_to_inventory)
@@ -69,11 +69,14 @@ func _add_item_to_inventory(id: int) -> void:
 	var cnode = inventory_items.get_node_or_null(Items.all_items[id][Items.NAME])
 	if cnode != null:
 		# Increase the count of the items existing of that type in the inventory
-		cnode.get_child(0).text = str(Items.bought_items.count(id))
+		cnode.get_child(1).text = str(Items.bought_items.count(id))
+		print("ITEM")
 	else:
 		_create_inventory_item(id)
 
 func _create_inventory_item(id: int) -> void:
+	print("New Item")
 	var t: Panel = (load("res://features/player/inventory_item.tscn") as PackedScene).instantiate()
 	t.image = load(Items.all_items[id][Items.IMAGE_PATH])
+	t.id = id
 	inventory_items.add_child(t)

@@ -76,6 +76,7 @@ func _ready() -> void:
 						level.set("unlocked", unlocked_stages[entry])
 		coins = config.get_value("", "coins", 0)
 		achievements = config.get_value("", "achievements", [] as Array[Dictionary])
+		Items.bought_items = config.get_value("", "items", [0, 1, 1, 1] as Array[int])
 
 func award_achievement(title: String, description: String) -> void:
 	achievements.append({"title": title, "description": description, "time": Time.get_unix_time_from_system()})
@@ -89,6 +90,7 @@ func save_game() -> void:
 	config.set_value("", "unlocked_stages", unlocked_stages)
 	config.set_value("", "coins", coins)
 	config.set_value("" ,"achievements", achievements)
+	config.set_value("", "items", Items.bought_items)
 	config.save("user://game_save.cfg")
 
 func coin_collected() -> void:

@@ -5,7 +5,7 @@
 
 [node name="InventoryItem" type="Panel" unique_id=744869971]
 custom_minimum_size = Vector2(80, 80)
-custom_maximum_size = Vector2(80, -1)
+custom_maximum_size = Vector2(80, 80)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -13,6 +13,7 @@ offset_right = -1072.0
 offset_bottom = -568.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_vertical = 0
 theme = ExtResource("1_vht43")
 script = ExtResource("2_rsre5")
 
