@@ -12,7 +12,6 @@ After you collect all the seeds, return to Ratticus and get some upgrades from H
 
 This game can be played at [itch.io](https://viywolf.itch.io/terrafried-blarghs-revenge-featuring-john). It is available as a web playable and windows executable.
 
-
 ## Credits
 
 This game was made with Godot 4.7.
@@ -105,6 +104,7 @@ For particularly complicated systems please refer to the `./docs`
 - Added confirmation for shop purchases
 - Added sprint
 - Improved main menu buttons
+- Added the game save
 
 ### What's next?
 
@@ -114,7 +114,7 @@ Broken things
 Here's some ideas that could be added next (these do not have to be added if you don't want to!)
 - Diverse enemy types with abilities
 - Player can attack (add more attacks?) <- Preferably add them to magic
-- More shop items
+- More shop items!
 - More stages/levels
 - More interactables (maybe some items that give you temporary abilities when you pick it up?)
 - Player abilities? (invisibility, dash) <- Can also be added to magic
@@ -123,6 +123,9 @@ Here's some ideas that could be added next (these do not have to be added if you
 - Fix Z levels for mountains and enemies (see: [FORGETDONTREADME](FORGETDONTREADME.md))
 - Collected seed sprite so the player knows which seeds are collected
 - ADDING JOHN INTO THE GAME >:(
-- More sound effects specifically enemy , attack , envirnonmental
+- More sound effects specifically enemy, attack, envirnonmental
 - MORE MUSIC
 - add some tidbits of lore here and there in every level via dialogue manager :D
+- Notifications system
+- Downloadable game savefiles
+- Level "dreams" wall or something to keep players from just getting out
