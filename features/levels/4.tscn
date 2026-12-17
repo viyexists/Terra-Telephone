@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://b1xob1yfglvw7"]
+
+[ext_resource type="Script" uid="uid://baliwsi8vvqi5" path="res://features/levels/_level.gd" id="1_3fabd"]
+[ext_resource type="Script" uid="uid://du03pqqpwdkty" path="res://features/environment/walls_creator.gd" id="2_2wuur"]
+[ext_resource type="PackedScene" uid="uid://42v5pri44n8m" path="res://features/interactables/base.tscn" id="2_4uc6n"]
+[ext_resource type="PackedScene" uid="uid://8uip4v5vhv3s" path="res://features/environment/rock_1.tscn" id="3_826kw"]
+[ext_resource type="PackedScene" uid="uid://cvas6ohx78wjb" path="res://features/environment/rock_2.tscn" id="4_o1ert"]
+[ext_resource type="PackedScene" uid="uid://8h0gl6br5do4" path="res://features/environment/rock_3.tscn" id="5_5cimm"]
+[ext_resource type="Texture2D" uid="uid://b4yab0a0pg54a" path="res://assets/terra_assets/sprites/level/BushDaisy.webp" id="6_7670n"]
+[ext_resource type="PackedScene" uid="uid://dwp3sqcej53so" path="res://features/entities/blargh.tscn" id="7_7670n"]
+[ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="8_lw7te"]
+[ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="9_lw7te"]
+[ext_resource type="Script" path="res://features/interactables/fake-seed.gd" id="11_dnak0"]
+[ext_resource type="Texture2D" path="res://assets/custom/kreska_art_20261216_230716_v1.6.96.png" id="12_2khag"]
+
+[node name="4" type="Node2D" unique_id=680925808 node_paths=PackedStringArray("player", "base")]
+script = ExtResource("1_3fabd")
+player = NodePath("Player")
+base = NodePath("WallCreator/Base")
+metadata/_custom_type_script = "uid://baliwsi8vvqi5"
+
+[node name="WallCreator" type="Line2D" parent="." unique_id=1582986293]
+script = ExtResource("2_2wuur")
+metadata/_custom_type_script = "uid://du03pqqpwdkty"
+
+[node name="Base" parent="WallCreator" unique_id=847110166 instance=ExtResource("2_4uc6n")]
+position = Vector2(-3, 27)
+
+[node name="Rock1" parent="WallCreator" unique_id=275115240 instance=ExtResource("3_826kw")]
+position = Vector2(4695.0005, -840)
+scale = Vector2(5, 5)
+
+[node name="Rock2" parent="WallCreator" unique_id=1659898495 instance=ExtResource("3_826kw")]
+position = Vector2(-1652, -4275)
+scale = Vector2(4.34, 4.34)
+
+[node name="Rock3" parent="WallCreator" unique_id=983797413 instance=ExtResource("4_o1ert")]
+position = Vector2(-1218, -3707.0002)
+scale = Vector2(5.6, 5.6)
+
+[node name="Rock4" parent="WallCreator" unique_id=1162116440 instance=ExtResource("5_5cimm")]
+position = Vector2(2556, -1959)
+scale = Vector2(5.175, 5.175)
+
+[node name="Rock5" parent="WallCreator" unique_id=1511397953 instance=ExtResource("4_o1ert")]
+position = Vector2(-5109, 314)
+scale = Vector2(7.39, 7.39)
+
+[node name="Rock6" parent="WallCreator" unique_id=1305582527 instance=ExtResource("5_5cimm")]
+position = Vector2(6317, 3287)
+scale = Vector2(5.17, 5.17)
+
+[node name="Rock7" parent="WallCreator" unique_id=222867663 instance=ExtResource("4_o1ert")]
+position = Vector2(-4573.0005, -3421)
+scale = Vector2(4.07, 4.07)
+
+[node name="Rock8" parent="WallCreator" unique_id=1591732798 instance=ExtResource("3_826kw")]
+position = Vector2(-5932, 1273)
+scale = Vector2(5.51, 5.51)
+
+[node name="Rock9" parent="WallCreator" unique_id=1676628964 instance=ExtResource("3_826kw")]
+position = Vector2(-4508, -723.0001)
+scale = Vector2(4.795, 4.795)
+
+[node name="Rock10" parent="WallCreator" unique_id=1259850040 instance=ExtResource("4_o1ert")]
+position = Vector2(7400, 1204)
+scale = Vector2(6.915, 6.915)
+
+[node name="Rock11" parent="WallCreator" unique_id=777068402 instance=ExtResource("5_5cimm")]
+position = Vector2(588, 2840)
+scale = Vector2(4.97, 4.97)
+
+[node name="Rock12" parent="WallCreator" unique_id=1116422660 instance=ExtResource("3_826kw")]
+position = Vector2(-4731, -1809)
+scale = Vector2(5.07, 5.07)
+
+[node name="Rock13" parent="WallCreator" unique_id=848650409 instance=ExtResource("4_o1ert")]
+position = Vector2(3662.9998, 2617)
+scale = Vector2(6.075, 6.075)
+
+[node name="Rock14" parent="WallCreator" unique_id=2126368630 instance=ExtResource("5_5cimm")]
+position = Vector2(-614, -2998)
+scale = Vector2(4.1, 4.1)
+
+[node name="Rock15" parent="WallCreator" unique_id=1276791167 instance=ExtResource("3_826kw")]
+position = Vector2(-743.99976, -2556.0002)
+scale = Vector2(3.59, 3.59)
+
+[node name="Rock16" parent="WallCreator" unique_id=1723212449 instance=ExtResource("4_o1ert")]
+position = Vector2(4481, 74)
+scale = Vector2(7.845, 7.845)
+
+[node name="Rock17" parent="WallCreator" unique_id=1467394926 instance=ExtResource("3_826kw")]
+position = Vector2(6145, 507.00003)
+scale = Vector2(4.475, 4.475)
+
+[node name="Rock18" parent="WallCreator" unique_id=408921850 instance=ExtResource("4_o1ert")]
+position = Vector2(10628, 3355)
+scale = Vector2(5.52, 5.52)
+
+[node name="Rock19" parent="WallCreator" unique_id=1545657781 instance=ExtResource("5_5cimm")]
+position = Vector2(4941, -2087)
+scale = Vector2(6.255, 6.255)
+
+[node name="Rock20" parent="WallCreator" unique_id=1707468441 instance=ExtResource("4_o1ert")]
+position = Vector2(-17867.002, -5785.0005)
+scale = Vector2(7.82, 7.82)
+
+[node name="Rock21" parent="WallCreator" unique_id=1520122663 instance=ExtResource("5_5cimm")]
+position = Vector2(8316, 3447)
+scale = Vector2(5.365, 5.365)
+
+[node name="Rock22" parent="WallCreator" unique_id=486645808 instance=ExtResource("4_o1ert")]
+position = Vector2(-4567, -3885.9998)
+scale = Vector2(5.615, 5.615)
+
+[node name="Rock23" parent="WallCreator" unique_id=1057797274 instance=ExtResource("3_826kw")]
+position = Vector2(-1207, 3010)
+scale = Vector2(4.79, 4.79)
+
+[node name="Rock24" parent="WallCreator" unique_id=1458880171 instance=ExtResource("3_826kw")]
+position = Vector2(-2941, -4488)
+scale = Vector2(4.33, 4.33)
+
+[node name="Rock25" parent="WallCreator" unique_id=1919998824 instance=ExtResource("4_o1ert")]
+position = Vector2(9067, 1407)
+scale = Vector2(6.625, 6.625)
+
+[node name="Rock26" parent="WallCreator" unique_id=1735241433 instance=ExtResource("5_5cimm")]
+position = Vector2(-5262, 3367)
+scale = Vector2(5.85, 5.85)
+
+[node name="Rock27" parent="WallCreator" unique_id=853765920 instance=ExtResource("4_o1ert")]
+position = Vector2(-6278.0005, 2103.0002)
+scale = Vector2(6.295, 6.295)
+
+[node name="Rock28" parent="WallCreator" unique_id=300234786 instance=ExtResource("5_5cimm")]
+position = Vector2(-3820, 3342)
+scale = Vector2(5.58, 5.58)
+
+[node name="Rock29" parent="WallCreator" unique_id=1732617472 instance=ExtResource("3_826kw")]
+position = Vector2(11149, 1557)
+scale = Vector2(3.89, 3.89)
+skew = 0.13962626
+
+[node name="Rock30" parent="WallCreator" unique_id=592474984 instance=ExtResource("4_o1ert")]
+position = Vector2(1067, -2421.0002)
+scale = Vector2(6.09, 6.09)
+
+[node name="Rock32" parent="WallCreator" unique_id=1063906908 instance=ExtResource("3_826kw")]
+position = Vector2(2096.0002, 2877.0002)
+rotation = 0.03316126
+scale = Vector2(3.51, 3.51)
+
+[node name="Rock33" parent="WallCreator" unique_id=832697758 instance=ExtResource("3_826kw")]
+position = Vector2(-2576.0002, 2575.0002)
+scale = Vector2(4.66, 4.66)
+
+[node name="Rock34" parent="WallCreator" unique_id=397432296 instance=ExtResource("3_826kw")]
+position = Vector2(9767, 3351.0002)
+scale = Vector2(2.315, 2.315)
+
+[node name="Rock35" parent="WallCreator" unique_id=1375146328 instance=ExtResource("3_826kw")]
+position = Vector2(4974, 2770)
+scale = Vector2(2.385, 2.385)
+
+[node name="Rock36" parent="WallCreator" unique_id=1609484870 instance=ExtResource("3_826kw")]
+position = Vector2(3895, -2116)
+scale = Vector2(3.925, 3.925)
+
+[node name="BushDaisy" type="Sprite2D" parent="." unique_id=1070659918]
+position = Vector2(12248, 2157)
+scale = Vector2(4.820889, 7.130758)
+texture = ExtResource("6_7670n")
+
+[node name="Blargh" parent="." unique_id=2017245619 instance=ExtResource("7_7670n")]
+position = Vector2(-3021, -3635)
+
+[node name="Player" parent="." unique_id=1646932784 instance=ExtResource("8_lw7te")]
+position = Vector2(1104, 172)
+
+[node name="Seed" parent="." unique_id=1413849496 instance=ExtResource("9_lw7te")]
+position = Vector2(2034, -730)
+script = ExtResource("11_dnak0")
+
+[node name="Seed" parent="Seed" unique_id=1126259158 instance=ExtResource("9_lw7te")]
+position = Vector2(-5412, -1787)
+script = ExtResource("11_dnak0")
+
+[node name="Seed2" parent="Seed" unique_id=1740437373 instance=ExtResource("9_lw7te")]
+position = Vector2(-4205, -1868)
+script = ExtResource("11_dnak0")
+
+[node name="Seed3" parent="Seed" unique_id=1172431612 instance=ExtResource("9_lw7te")]
+position = Vector2(-5058, -3320)
+script = ExtResource("11_dnak0")
+
+[node name="Seed4" parent="Seed" unique_id=354416493 instance=ExtResource("9_lw7te")]
+position = Vector2(-587, -1163)
+script = ExtResource("11_dnak0")
+
+[node name="Seed5" parent="Seed" unique_id=2076515940 instance=ExtResource("9_lw7te")]
+position = Vector2(3783, 1557)
+script = ExtResource("11_dnak0")
+
+[node name="Seed7" parent="Seed" unique_id=463433526 instance=ExtResource("9_lw7te")]
+position = Vector2(6339, 2975)
+script = ExtResource("11_dnak0")
+
+[node name="Seed6" parent="Seed" unique_id=743178384 instance=ExtResource("9_lw7te")]
+position = Vector2(-6610, 2551)
+script = ExtResource("11_dnak0")
+
+[node name="KreskaArt20261216230716V1_6_96" type="Sprite2D" parent="." unique_id=478108615]
+position = Vector2(17882, 1827)
+scale = Vector2(4.57, 4.57)
+texture = ExtResource("12_2khag")
