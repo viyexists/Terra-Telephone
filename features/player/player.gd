@@ -166,6 +166,11 @@ func show_seed_collected() -> void:
 	$SeedLabel.show()
 	await get_tree().create_timer(2).timeout
 	$SeedLabel.hide()
+	
+func show_fake_seed_collected() -> void:
+	$FakeSeedLabel.show()
+	await get_tree().create_timer(2).timeout
+	$FakeSeedLabel.hide()
 
 # Set target for moving to the balloon
 # Actually moves in _process

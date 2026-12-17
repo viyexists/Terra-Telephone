@@ -37,9 +37,10 @@ var achievements: Array[Dictionary]
 var levels: Array[Dictionary] = [
 	{"name": "Tutorial", "path": "res://features/levels/tutorial_stage.tscn", "seeds": 3, "unlocked": true},
 	{"name": "Arrival", "path": "res://features/levels/1.tscn", "seeds": 3, "unlocked": true},
-	# TODO: Level here
 	{"name": "Kiev Oblast", "path": "res://features/levels/2.tscn", "seeds": 5, "unlocked": false},
-	{"name": "Dreams..", "path": "res://features/levels/3.tscn", "seeds": 0, "unlocked": false}
+	{"name": "Dreams..", "path": "res://features/levels/3.tscn", "seeds": 0, "unlocked": false},
+	{"name": "The Hand That Feeds You", "path": "res://features/levels/4.tscn", "seeds": 7, "unlocked": true}
+	
 	# Feel free to move the Kiev Oblast level further down, it's a little bit long
 ]
 
@@ -129,6 +130,12 @@ func seed_collected() -> void:
 	trigger_safe_achievement("Seeds!", "Collect a seed")
 	seeds_collected += 1
 	player.show_seed_collected()
+
+# for lore reasons this is a function to collect fake seeds, and bc I'm lazy and this seemed the easist way to do it...
+# 
+func fake_seed_collected() -> void:
+	trigger_safe_achievement("Tricked!", "Collect a FAKE seed")
+	player.show_fake_seed_collected()
 
 # Load new scene resetting current seed and level seed count
 # Used for going into new levels

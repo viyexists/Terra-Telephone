@@ -1,6 +1,6 @@
 extends Control
 
-@export var bypass_level_lock : bool = false
+@export var bypass_level_lock : bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
