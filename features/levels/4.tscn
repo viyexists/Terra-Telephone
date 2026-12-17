@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b1xob1yfglvw7"]
+[gd_scene format=3 uid="uid://dg1b5wwhasa4v"]
 
 [ext_resource type="Script" uid="uid://baliwsi8vvqi5" path="res://features/levels/_level.gd" id="1_3fabd"]
 [ext_resource type="Script" uid="uid://du03pqqpwdkty" path="res://features/environment/walls_creator.gd" id="2_2wuur"]
@@ -10,8 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://dwp3sqcej53so" path="res://features/entities/blargh.tscn" id="7_7670n"]
 [ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="8_lw7te"]
 [ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="9_lw7te"]
-[ext_resource type="Script" path="res://features/interactables/fake-seed.gd" id="11_dnak0"]
-[ext_resource type="Texture2D" path="res://assets/custom/kreska_art_20261216_230716_v1.6.96.png" id="12_2khag"]
+[ext_resource type="Script" uid="uid://c6o8rxqayy2y0" path="res://features/interactables/fake-seed.gd" id="11_dnak0"]
+[ext_resource type="Texture2D" uid="uid://bwab5g1o1cg1t" path="res://assets/custom/kreska_art_20261216_230716_v1.6.96.png" id="12_2khag"]
 
 [node name="4" type="Node2D" unique_id=680925808 node_paths=PackedStringArray("player", "base")]
 script = ExtResource("1_3fabd")
