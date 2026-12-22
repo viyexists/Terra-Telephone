@@ -42,8 +42,8 @@ As for why the taking hand sucks at its job…it’s because (my head canon) its
 <br>
 <br>
 The TAKING hand cannot GIVE without TAKING. When the researchers made their first wish, the TAKING hand TOOK their exits from them. When the researchers asked it for food to survive being trapped inside, the taking hand took their souls--you get the point.  
-<br>
-<br>
+
+<h4>Properties and Personalities of the TAKING Hand</h4>
 So, now for the gripping question. The absolute delicious question. Is the taking hand conscious? It certainly shows characteristics of being conscious, by banging on the door to its cage. My idea is that it's sort of conscious in the way that a baby is conscious. It knows nothing of the world, so it must learn of it from the people around it and the things it encounters. 
 <br>
 <br>
@@ -101,10 +101,16 @@ Okay that's good and well but where is the Taking Hand now? It's somewhere outsi
 
 <h2>Lemion Industries</h2>
 I don't have much lore for this :(. Feel free to zero in on this lore in your level!! I zeroed in on sealand lore only really. Only the following things exist rn:
+<br>
+<br>
   - Lemion Industries is a highlander company
+  <br>
   - Lemion Industries made a program called Terra to collect code to make their own version of JOHN (don't ask how that works)
+  <br>
   - Lemion Industries sponsors pretty much all of the evil tech stuff in the Highlands
+  <br>
   - Lemion Industries is in control of all the electricity and infrastructure in major Highland cities
+  <br>
   - Lemion Industries has 'regulated' access to the GIVING hand. 
   
 
