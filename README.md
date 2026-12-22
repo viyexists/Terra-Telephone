@@ -106,6 +106,18 @@ For particularly complicated systems please refer to the `./docs`
 - Improved main menu buttons
 - Added the game save
 
+### Week 6 Features (Qweeeezi)
+
+- Added a new version of Terra's Audio
+- Added a fake seeds feature
+- Added new enemies
+  - Soulless fox
+  - Soulless Blargh
+- Made a collectables system
+- Documented the collectables system (docs/collectables.md)
+- Expanded the lore book (docs/lorebook.md)
+- The Hand that Feeds You level (my level!)
+  
 ### What's next?
 
 Broken things
@@ -118,7 +130,7 @@ Here's some ideas that could be added next (these do not have to be added if you
 - More stages/levels
 - More interactables (maybe some items that give you temporary abilities when you pick it up?)
 - Player abilities? (invisibility, dash) <- Can also be added to magic
-- Collectables
+- Collectables (I did this alr!!)
 - Balloon cutscene with ratticus and lore in between levels
 - Fix Z levels for mountains and enemies (see: [FORGETDONTREADME](FORGETDONTREADME.md))
 - Collected seed sprite so the player knows which seeds are collected
