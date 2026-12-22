@@ -1,0 +1,25 @@
+<h1>Collectables</h1>
+
+Okay so this entire thing is hamfisted as hell but basically these are the steps to adding a collectable. I can think of a thousand ways I could have made this easier but oh well
+<br>
+1. Go to the Global.gd script. Located the Array[dictionary] titled collectables.
+<br>
+<br>
+2. Add an entry to this array. It should be in the format {"name": "name", "icon": "icon", unlocked: false, id: unique integer}
+<br>
+  - Name: This should be a string that is the name of your collectable. When the player collects it, it will show them this name.
+  <br>
+  - Icon: This should be a string that is the path to the Sprite2D asset you'll use as a visual for your collectable.
+  <br>
+  - unlocked: This should be false always, unless you just want the player to automatically have it for some strange reason
+  <br>
+  - id: This is something that is unique to YOUR collectable. Don't use any of the ids of other entries. Unless you want duplicate collectables in a level or smth.
+3. Add your sprite2D to your level, in the place where you want the player to collect it. 
+<br>
+<br>
+4. From the file thing at the bottom, drag the collectable template tscn onto your sprite2D
+<br>
+<br>
+5. Change the transform scale property on the collectable template tscn to fit your sprite and the id property on it too. Have it match the entry to the collectables array
+
+And you're done
