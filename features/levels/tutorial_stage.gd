@@ -2,7 +2,7 @@ extends Node2D
 
 
 func _enter_tree() -> void:
-	Global.seeds_this_stage = Global.levels[Global.current_stage].seeds
+	Global.seeds_this_stage = Global.levels.values()[Global.current_stage].seeds
 	Global.current_stage_node = self
 	
 

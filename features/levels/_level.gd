@@ -10,7 +10,7 @@ var current_enemies: Dictionary[String, Enemy] = {}
 
 func _enter_tree() -> void:
 	Global.current_stage_node = self
-	Global.seeds_this_stage = Global.levels[Global.current_stage].seeds
+	Global.seeds_this_stage = Global.levels.values()[Global.current_stage].seeds
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
