@@ -130,7 +130,7 @@ For particularly complicated systems please refer to the `./docs`
 - [ ] More stages/levels
 - [ ] More interactables (maybe some items that give you temporary abilities when you pick it up?)
 - [ ] Player abilities? (invisibility, dash) <- Can also be added to magic
-- [x] collectables (I did this alr!!) (then remove it from the list queezi :facepalm:)
+- [x] collectables
 - [ ] Balloon cutscene with ratticus and lore in between levels
 - [ ] Fix Z levels for mountains and enemies (see: [FORGETDONTREADME](FORGETDONTREADME.md))
 - [x] Collected seed sprite so the player knows which seeds are collected
