@@ -54,7 +54,7 @@ border_color = Color(0.27450982, 0.12941177, 0.078431375, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 
-[node name="LevelSelect" type="Control" unique_id=1286863963]
+[node name="LevelSelect2" type="Control" unique_id=1286863963]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

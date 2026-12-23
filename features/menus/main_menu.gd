@@ -8,6 +8,7 @@ var buttons: Array[Button]
 	func(): add_child(Global.menus["level_select"].instantiate()),
 	func(): add_child(Global.menus["options_menu"].instantiate()),
 	func(): add_child(Global.menus["achievements_menu"].instantiate()),
+	func(): add_child(Global.menus["collectables_menu"].instantiate()),
 	get_tree().quit
 ]
 var buttons_container: Control
@@ -22,7 +23,7 @@ func _ready() -> void:
 	add_child(buttons_container)
 	
 	# Create all the buttons
-	var buttons_to_create: Array[String] = ["Start", "Options", "Achievements", "Quit"]
+	var buttons_to_create: Array[String] = ["Start", "Options", "Achievements", "Collectables", "Quit"]
 	var offset: float = get_viewport_rect().size.x / buttons_to_create.size()
 	for i: int in buttons_to_create.size():
 		var button: Button = Button.new()

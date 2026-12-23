@@ -16,6 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://dglhrt4qwxc5r" path="res://features/environment/tree_orange.tscn" id="12_ggwjl"]
 [ext_resource type="PackedScene" uid="uid://chfgf0hbq3770" path="res://features/interactables/coin.tscn" id="13_s6eo5"]
 [ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="14_0irvv"]
+[ext_resource type="Texture2D" uid="uid://bs4wahqotuhr" path="res://assets/terra_assets/sprites/level/Rock1.webp" id="17_rkrpj"]
+[ext_resource type="Script" uid="uid://bm2bf8uut8gn5" path="res://features/levels/collectable_template.gd" id="18_skc0g"]
+[ext_resource type="Texture2D" uid="uid://d3y27cbbfsif8" path="res://assets/custom/E09V59WQY1E-U0A0HQ4TYJX-d92c1c5b1aeb-512.jpg" id="19_rkrpj"]
 
 [node name="1" type="Node2D" unique_id=296359183 node_paths=PackedStringArray("player", "base")]
 y_sort_enabled = true
@@ -283,11 +286,11 @@ position = Vector2(2273, -5014)
 scale = Vector2(2.543005, 2.543005)
 
 [node name="@Node2D@265987" parent="Border" unique_id=359573868 instance=ExtResource("6_8kuq6")]
-position = Vector2(2685, -4750)
+position = Vector2(2524.0002, -4850)
 scale = Vector2(3.7332199, 3.7332199)
 
 [node name="@Node2D@265988" parent="Border" unique_id=192954333 instance=ExtResource("7_qk0jo")]
-position = Vector2(3253, -4569)
+position = Vector2(3170, -6020.0005)
 scale = Vector2(2.9694896, 2.9694896)
 
 [node name="@Node2D@265989" parent="Border" unique_id=1874623061 instance=ExtResource("6_8kuq6")]
@@ -471,6 +474,10 @@ scale = Vector2(2.1722744, 2.1722744)
 [node name="@CollisionPolygon2D@266055" type="CollisionPolygon2D" parent="Border/@StaticBody2D@266054" unique_id=1232653283]
 build_mode = 1
 
+[node name="Rock1" parent="Border" unique_id=1897132288 instance=ExtResource("5_8w6ul")]
+position = Vector2(4289, -5994)
+scale = Vector2(3.555, 3.555)
+
 [node name="Coins" type="Node2D" parent="." unique_id=954935803]
 y_sort_enabled = true
 
@@ -632,7 +639,7 @@ position = Vector2(1660, -2941)
 scale = Vector2(1.1507398, 1.1507398)
 
 [node name="@Node2D@306886" parent="Trees" unique_id=736904887 instance=ExtResource("12_ggwjl")]
-position = Vector2(3295, -2929)
+position = Vector2(3978.9998, -4391)
 scale = Vector2(1.2253554, 1.2253554)
 
 [node name="@Node2D@306887" parent="Trees" unique_id=1151315805 instance=ExtResource("12_ggwjl")]
@@ -702,3 +709,28 @@ scale = Vector2(1.2623535, 1.2623535)
 [node name="@Node2D@306903" parent="Trees" unique_id=2069446067 instance=ExtResource("11_w6toh")]
 position = Vector2(7536, -3501)
 scale = Vector2(1.3117597, 1.3117597)
+
+[node name="Rock1" type="Sprite2D" parent="." unique_id=145597784]
+position = Vector2(3433, -3255.0005)
+scale = Vector2(2.076842, 2.3235295)
+texture = ExtResource("17_rkrpj")
+
+[node name="collectable_template" type="StaticBody2D" parent="." unique_id=452527927]
+position = Vector2(3433, -3255.0005)
+scale = Vector2(2.076842, 2.3235295)
+script = ExtResource("18_skc0g")
+id = 3
+
+[node name="Area2D" type="Area2D" parent="collectable_template" unique_id=606533904]
+scale = Vector2(0.9999998, 0.9999999)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collectable_template/Area2D" unique_id=1181651141]
+scale = Vector2(1.0000002, 1.0000001)
+polygon = PackedVector2Array(-112.67114, -404.55664, 161.30249, -398.53137, 183.45154, -265.97437, 66.44702, -246.177, -95.337036, -248.32886)
+
+[node name="E09v59wqy1eU0a0hq4tyjxD92c1c5b1Aeb512" type="Sprite2D" parent="collectable_template/Area2D" unique_id=1089839496]
+position = Vector2(26.96408, -328.37955)
+scale = Vector2(0.329782, 0.28565073)
+texture = ExtResource("19_rkrpj")
+
+[connection signal="body_entered" from="collectable_template/Area2D" to="collectable_template" method="_on_area_2d_body_entered"]

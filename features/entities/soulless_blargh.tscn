@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://4rlnkshoy7qh"]
+
+[ext_resource type="Script" uid="uid://clnuwonjga1wl" path="res://features/entities/enemy.gd" id="1_f2hhq"]
+[ext_resource type="Texture2D" uid="uid://be14etffopyip" path="res://assets/custom/kreska_art_20261221_222706_v1.6.96.png" id="2_f2hhq"]
+[ext_resource type="Script" uid="uid://cxgiurreftj86" path="res://features/entities/enemy_attack.gd" id="3_dnrg1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_klosm"]
+radius = 100.0
+height = 400.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ambiy"]
+radius = 111.91
+height = 474.47
+
+[node name="Soulless Blargh" type="CharacterBody2D" unique_id=2017245619 node_paths=PackedStringArray("attack_list") groups=["enemies"]]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_f2hhq")
+speed = 1.5
+attack_list = [NodePath("EnemyAttack")]
+attack_cooldown = 1.5
+
+[node name="Sprite" type="Node2D" parent="." unique_id=1511392565]
+
+[node name="Sprite2D" type="Sprite2D" parent="Sprite" unique_id=1911799841 groups=["enemies"]]
+position = Vector2(-7.1054274e-15, -3.0517578e-05)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_f2hhq")
+offset = Vector2(-409.99997, -19.999998)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=342753885]
+shape = SubResource("CapsuleShape2D_klosm")
+
+[node name="EnemyAttack" type="Area2D" parent="." unique_id=1922626169]
+script = ExtResource("3_dnrg1")
+metadata/_custom_type_script = "uid://cxgiurreftj86"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyAttack" unique_id=2125391100]
+shape = SubResource("CapsuleShape2D_ambiy")

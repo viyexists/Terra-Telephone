@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://diurdhsb0jhj"]
+
+[ext_resource type="Script" uid="uid://b8qr6h77dmah7" path="res://features/interactables/collectable.gd" id="2_83x7o"]
+[ext_resource type="Theme" uid="uid://bslva4sc3tbty" path="res://features/main_theme.tres" id="2_p1b4w"]
+
+[node name="cc" type="Panel" unique_id=1195372312]
+custom_minimum_size = Vector2(100, 100)
+custom_maximum_size = Vector2(100, 100)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -80.0
+offset_right = -992.0
+offset_bottom = -488.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 0
+theme = ExtResource("2_p1b4w")
+script = ExtResource("2_83x7o")
+metadata/_custom_type_script = "uid://b8qr6h77dmah7"
+
+[node name="tx" type="TextureRect" parent="." unique_id=1008762790]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 8.0
+offset_right = 90.0
+offset_bottom = 93.0
+theme = ExtResource("2_p1b4w")
+expand_mode = 4
+stretch_mode = 5

@@ -5,4 +5,6 @@
 /export
 
 # vscode editor config
-.vscode/
+.vscode/*.pck
+*.wasm
+*.zip

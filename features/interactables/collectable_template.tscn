@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cv3sgxweoch0i"]
+
+[ext_resource type="Script" uid="uid://bm2bf8uut8gn5" path="res://features/levels/collectable_template.gd" id="1_bg2em"]
+
+[node name="collectable_template" type="StaticBody2D" unique_id=1154128681]
+scale = Vector2(2.076842, 2.3235295)
+script = ExtResource("1_bg2em")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=93774222]
+scale = Vector2(0.9999998, 0.9999999)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Area2D" unique_id=1696018698]
+position = Vector2(-3011.0625, 1258.172)
+scale = Vector2(1.0000002, 1.0000001)
+polygon = PackedVector2Array(3027.9143, -1259.0326, 3066.4343, -1322.7289, 3146.8447, -1325.3112, 3181.9944, -1271.944, 3189.2168, -1246.982, 3136.7334, -1224.1719, 3073.6567, -1212.982)
+
+[connection signal="area_shape_entered" from="Area2D" to="." method="_on_area_2d_area_shape_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

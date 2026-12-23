@@ -4,12 +4,13 @@ var player: CharacterBody2D
 
 ## Is the player immune to damage? Used when the level ends so the player doesn't die when they finish.
 var player_immune: bool = false
-
+var nextNum: int = 0
 var player_inventory: Array[int]
 var player_radiation: float = 0.0
 
 # a variable to check wheather player wants to attavk when pressing mouse since violence is not alwyas the answer :<
 var player_attack : bool = true
+var check_vanish : bool = false
 
 var current_stage: int = 0
 var current_stage_node: Node
@@ -39,16 +40,26 @@ var levels: Array[Dictionary] = [
 	{"name": "Arrival", "path": "res://features/levels/1.tscn", "seeds": 3, "unlocked": true},
 	{"name": "Kiev Oblast", "path": "res://features/levels/2.tscn", "seeds": 5, "unlocked": false},
 	{"name": "Dreams..", "path": "res://features/levels/3.tscn", "seeds": 0, "unlocked": false},
-	{"name": "The Hand That Feeds You", "path": "res://features/levels/4.tscn", "seeds": 7, "unlocked": true}
+	{"name": "The Hand That Feeds You", "path": "res://features/levels/4.tscn", "seeds": 7, "unlocked": false}
 	
 	# Feel free to move the Kiev Oblast level further down, it's a little bit long
 ]
 
+var collectables:  Array[Dictionary] = [
+	{"name": "Yaoi Simulation", "icon": "uid://ub6e0k7wd2nf", "unlocked": false, "id": 1},
+	{"name": "Lemion Industries Subsidiary Poster", "icon": "uid://do7evm8rt3rpo", "unlocked": false, "id": 2},
+	{"name": "Niko Owl", "icon": "uid://d3y27cbbfsif8", "unlocked": false, "id": 3},
+	{"name": "Dewn", "icon": "uid://dmfh87prby8cx", "unlocked": false, "id": 4},
+	{"name": "Random Poster", "icon": "uid://b3r0sthpxck2g", "unlocked": false, "id": 5},
+	{"name": "Lemion Industries AI Pitch", "icon": "uid://b36bw0gjvt2rc", "unlocked": false, "id": 6},
+	{"name": "Re's Employee ID Card", "icon": "uid://caok2kbs1r72d", "unlocked": false, "id": 7}
+]
 ## How many coins the player owns, stored as a int with the two decimal places moved up (100 is 1.00 and 1099 is 10.99)
 var coins: int = 0
 
 ## Seeds collected on the current stage
 var seeds_collected: int = 0
+var fake_seeds_collected: int = 0
 var seeds_this_stage: int = 0
 
 @onready var screen_size: Vector2 = get_viewport().get_visible_rect().size
@@ -58,7 +69,8 @@ var seeds_this_stage: int = 0
 	"level_select": preload("res://features/menus/level_select.tscn"),
 	"options_menu": preload("res://features/menus/options_menu.tscn"),
 	"loading_screen": preload("res://features/menus/loading_screen.tscn"),
-	"achievements_menu": preload("res://features/menus/achievements_menu.tscn")
+	"achievements_menu": preload("res://features/menus/achievements_menu.tscn"),
+	"collectables_menu": preload("res://features/menus/collectables.tscn")
 }
 
 func _ready() -> void:
@@ -77,6 +89,7 @@ func _ready() -> void:
 						level.set("unlocked", unlocked_stages[entry])
 		coins = config.get_value("", "coins", 0)
 		achievements = config.get_value("", "achievements", [] as Array[Dictionary])
+		collectables = config.get_value("", "collectables", collectables)
 		Items.bought_items = config.get_value("", "items", [] as Array[int])
 
 ## Adds a achievement if not already awarded
@@ -118,6 +131,7 @@ func save_game() -> void:
 	config.set_value("", "unlocked_stages", unlocked_stages)
 	config.set_value("", "coins", coins)
 	config.set_value("" ,"achievements", achievements)
+	config.set_value("" ,"collectables", collectables)
 	config.set_value("", "items", Items.bought_items)
 	config.save("user://game_save.cfg")
 
@@ -135,6 +149,8 @@ func seed_collected() -> void:
 # 
 func fake_seed_collected() -> void:
 	trigger_safe_achievement("Tricked!", "Collect a FAKE seed")
+	fake_seeds_collected += 1
+	print(Global.fake_seeds_collected)
 	player.show_fake_seed_collected()
 
 # Load new scene resetting current seed and level seed count

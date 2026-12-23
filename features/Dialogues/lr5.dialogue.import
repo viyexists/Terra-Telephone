@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://du6n8s34uwr8r"
+path="res://.godot/imported/lr5.dialogue-05ed108d36a840b8107d148cb671f36f.tres"
+
+[deps]
+
+source_file="res://features/Dialogues/lr5.dialogue"
+dest_files=["res://.godot/imported/lr5.dialogue-05ed108d36a840b8107d148cb671f36f.tres"]
+
+[params]
+
+defaults=true

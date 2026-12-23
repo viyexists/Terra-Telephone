@@ -166,6 +166,12 @@ func show_seed_collected() -> void:
 	$SeedLabel.show()
 	await get_tree().create_timer(2).timeout
 	$SeedLabel.hide()
+
+func show_collectable_collected(name):
+	$CollectLabel.text = "You collected a " + name + " collectable!"
+	$CollectLabel.show()
+	await get_tree().create_timer(4).timeout
+	$CollectLabel.hide()
 	
 func show_fake_seed_collected() -> void:
 	$FakeSeedLabel.show()

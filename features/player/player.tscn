@@ -351,6 +351,17 @@ theme_override_font_sizes/font_size = 50
 text = "This seed is fake!"
 metadata/_edit_use_anchors_ = true
 
+[node name="CollectLabel" type="Label" parent="." unique_id=900742002]
+visible = false
+z_index = 1
+offset_left = -82.0
+offset_top = -443.0
+offset_right = 177.0
+offset_bottom = -383.0
+theme_override_font_sizes/font_size = 50
+text = "You found a collectable!"
+metadata/_edit_use_anchors_ = true
+
 [node name="InteractionLabel" type="Label" parent="." unique_id=716433646]
 visible = false
 z_index = 1

@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://chfgf0hbq3770" path="res://features/interactables/coin.tscn" id="9_4tv3b"]
 [ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="10_oen3x"]
 [ext_resource type="PackedScene" uid="uid://dwp3sqcej53so" path="res://features/entities/blargh.tscn" id="11_oni0p"]
+[ext_resource type="Texture2D" uid="uid://do7evm8rt3rpo" path="res://assets/custom/image (5).png" id="12_6w1km"]
+[ext_resource type="PackedScene" uid="uid://cv3sgxweoch0i" path="res://features/interactables/collectable_template.tscn" id="13_ond5j"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c1lg8"]
 size = Vector2(676, 890)
@@ -374,6 +376,16 @@ collision_mask = 3
 [node name="CollisionShape2D" parent="Enemies/Blargh2" index="1" unique_id=342753885]
 position = Vector2(5.000001, 215.00002)
 scale = Vector2(1, 0.107186675)
+
+[node name="Image(5)" type="Sprite2D" parent="." unique_id=2015730383]
+position = Vector2(10458, -2866)
+scale = Vector2(0.20773888, 0.18259564)
+texture = ExtResource("12_6w1km")
+
+[node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("13_ond5j")]
+position = Vector2(10189.001, -2814)
+scale = Vector2(2.839, 3.184)
+id = 2
 
 [editable path="Enemies/Blargh"]
 [editable path="Enemies/Blargh2"]

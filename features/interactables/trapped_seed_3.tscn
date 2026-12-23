@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cgaeexhp5jl2b"]
+
+[ext_resource type="Texture2D" uid="uid://cx7pm22nm31vg" path="res://assets/terra_modified/CideryGlassClean.png" id="1_1upqy"]
+[ext_resource type="Script" uid="uid://qgyhxunri3do" path="res://features/interactables/trapped_seed.gd" id="1_ifh3m"]
+[ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="2_ifh3m"]
+
+[node name="TrappedSeed3" type="StaticBody2D" unique_id=1449542152]
+scale = Vector2(0.56755376, 0.49345183)
+script = ExtResource("1_ifh3m")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=995767199]
+scale = Vector2(1.225, 1.225)
+polygon = PackedVector2Array(-484.53558, -376.93652, -303.055, 462.05078, -35.238953, 522.84766, 299.53107, 445.83887, 452.82056, -308.03418, 292.48334, -484.34326, -169.14697, -539.06006)
+
+[node name="CideryGlassClean" type="Sprite2D" parent="." unique_id=1697314002]
+scale = Vector2(1.225, 1.225)
+texture = ExtResource("1_1upqy")
+
+[node name="Seed" parent="." unique_id=1413849496 instance=ExtResource("2_ifh3m")]
+position = Vector2(0, 40.530273)
+scale = Vector2(1.098, 1.262)

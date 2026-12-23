@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://dg1b5wwhasa4v"]
+[gd_scene format=3 uid="uid://b1xob1yfglvw7"]
 
 [ext_resource type="Script" uid="uid://baliwsi8vvqi5" path="res://features/levels/_level.gd" id="1_3fabd"]
 [ext_resource type="Script" uid="uid://du03pqqpwdkty" path="res://features/environment/walls_creator.gd" id="2_2wuur"]
@@ -7,11 +7,16 @@
 [ext_resource type="PackedScene" uid="uid://cvas6ohx78wjb" path="res://features/environment/rock_2.tscn" id="4_o1ert"]
 [ext_resource type="PackedScene" uid="uid://8h0gl6br5do4" path="res://features/environment/rock_3.tscn" id="5_5cimm"]
 [ext_resource type="Texture2D" uid="uid://b4yab0a0pg54a" path="res://assets/terra_assets/sprites/level/BushDaisy.webp" id="6_7670n"]
-[ext_resource type="PackedScene" uid="uid://dwp3sqcej53so" path="res://features/entities/blargh.tscn" id="7_7670n"]
 [ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="8_lw7te"]
 [ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="9_lw7te"]
 [ext_resource type="Script" uid="uid://c6o8rxqayy2y0" path="res://features/interactables/fake-seed.gd" id="11_dnak0"]
-[ext_resource type="Texture2D" uid="uid://bwab5g1o1cg1t" path="res://assets/custom/kreska_art_20261216_230716_v1.6.96.png" id="12_2khag"]
+[ext_resource type="AudioStream" uid="uid://ddks0k65go0u4" path="res://assets/music-sfx/audiomass-output.wav" id="11_gehhn"]
+[ext_resource type="Texture2D" uid="uid://bjpvrrgh8iq13" path="res://assets/custom/kreska_art_20261216_230716_v1.6.96.png" id="12_2khag"]
+[ext_resource type="Script" uid="uid://dm4bwu3buqf32" path="res://features/levels/bush_obstacle.gd" id="12_d37fq"]
+[ext_resource type="PackedScene" uid="uid://cykmspb7scy53" path="res://features/levels/subareas/EntryArea.tscn" id="14_k6dl5"]
+[ext_resource type="PackedScene" uid="uid://cv3sgxweoch0i" path="res://features/interactables/collectable_template.tscn" id="15_u6hfv"]
+[ext_resource type="Texture2D" uid="uid://b36bw0gjvt2rc" path="res://assets/custom/Blue and White Modern Technology Article A4 Document.png" id="16_12unl"]
+[ext_resource type="PackedScene" uid="uid://4rlnkshoy7qh" path="res://features/entities/soulless_blargh.tscn" id="16_gehhn"]
 
 [node name="4" type="Node2D" unique_id=680925808 node_paths=PackedStringArray("player", "base")]
 script = ExtResource("1_3fabd")
@@ -99,11 +104,11 @@ position = Vector2(10628, 3355)
 scale = Vector2(5.52, 5.52)
 
 [node name="Rock19" parent="WallCreator" unique_id=1545657781 instance=ExtResource("5_5cimm")]
-position = Vector2(4941, -2087)
+position = Vector2(17737, 3138)
 scale = Vector2(6.255, 6.255)
 
 [node name="Rock20" parent="WallCreator" unique_id=1707468441 instance=ExtResource("4_o1ert")]
-position = Vector2(-17867.002, -5785.0005)
+position = Vector2(20026, 2971.0002)
 scale = Vector2(7.82, 7.82)
 
 [node name="Rock21" parent="WallCreator" unique_id=1520122663 instance=ExtResource("5_5cimm")]
@@ -123,7 +128,7 @@ position = Vector2(-2941, -4488)
 scale = Vector2(4.33, 4.33)
 
 [node name="Rock25" parent="WallCreator" unique_id=1919998824 instance=ExtResource("4_o1ert")]
-position = Vector2(9067, 1407)
+position = Vector2(9511, 1312)
 scale = Vector2(6.625, 6.625)
 
 [node name="Rock26" parent="WallCreator" unique_id=1735241433 instance=ExtResource("5_5cimm")]
@@ -139,7 +144,7 @@ position = Vector2(-3820, 3342)
 scale = Vector2(5.58, 5.58)
 
 [node name="Rock29" parent="WallCreator" unique_id=1732617472 instance=ExtResource("3_826kw")]
-position = Vector2(11149, 1557)
+position = Vector2(11102.001, 1617)
 scale = Vector2(3.89, 3.89)
 skew = 0.13962626
 
@@ -160,6 +165,14 @@ scale = Vector2(4.66, 4.66)
 position = Vector2(9767, 3351.0002)
 scale = Vector2(2.315, 2.315)
 
+[node name="Rock31Rock32" parent="WallCreator" unique_id=1854489466 instance=ExtResource("3_826kw")]
+position = Vector2(48171, 5376)
+scale = Vector2(21.762224, 21.762224)
+
+[node name="Rock31Rock31" parent="WallCreator" unique_id=182033099 instance=ExtResource("3_826kw")]
+position = Vector2(12453.001, 1061)
+scale = Vector2(4.665, 4.665)
+
 [node name="Rock35" parent="WallCreator" unique_id=1375146328 instance=ExtResource("3_826kw")]
 position = Vector2(4974, 2770)
 scale = Vector2(2.385, 2.385)
@@ -168,16 +181,47 @@ scale = Vector2(2.385, 2.385)
 position = Vector2(3895, -2116)
 scale = Vector2(3.925, 3.925)
 
-[node name="BushDaisy" type="Sprite2D" parent="." unique_id=1070659918]
-position = Vector2(12248, 2157)
-scale = Vector2(4.820889, 7.130758)
-texture = ExtResource("6_7670n")
+[node name="Rock31" parent="WallCreator" unique_id=163906002 instance=ExtResource("4_o1ert")]
+position = Vector2(23333, -1662)
 
-[node name="Blargh" parent="." unique_id=2017245619 instance=ExtResource("7_7670n")]
-position = Vector2(-3021, -3635)
+[node name="Rock37" parent="WallCreator" unique_id=168491459 instance=ExtResource("5_5cimm")]
+position = Vector2(13781, -37.000015)
+scale = Vector2(6.755, 6.755)
+
+[node name="Rock38" parent="WallCreator" unique_id=72606340 instance=ExtResource("4_o1ert")]
+position = Vector2(17365, -1283.0002)
+scale = Vector2(8.44, 8.44)
+
+[node name="Rock39" parent="WallCreator" unique_id=1221688716 instance=ExtResource("3_826kw")]
+position = Vector2(15650.001, 3132.0002)
+scale = Vector2(4.625, 4.625)
+
+[node name="Rock40" parent="WallCreator" unique_id=99217535 instance=ExtResource("4_o1ert")]
+position = Vector2(13214, 3190)
+scale = Vector2(9.065, 9.065)
+
+[node name="Rock41" parent="WallCreator" unique_id=813046857 instance=ExtResource("5_5cimm")]
+position = Vector2(20486, 838.00006)
+scale = Vector2(7.5, 7.5)
+
+[node name="Rock42" parent="WallCreator" unique_id=1940596106 instance=ExtResource("3_826kw")]
+position = Vector2(19629, -402)
+scale = Vector2(5.975, 5.975)
+
+[node name="Rock43" parent="WallCreator" unique_id=2131679168 instance=ExtResource("4_o1ert")]
+position = Vector2(35461, 6230)
+
+[node name="Rock44" parent="WallCreator" unique_id=2026830633 instance=ExtResource("5_5cimm")]
+position = Vector2(21066, 1844.0001)
+scale = Vector2(6.595, 6.595)
+
+[node name="Rock45" parent="WallCreator" unique_id=1666098564 instance=ExtResource("3_826kw")]
+position = Vector2(15554, -656)
+scale = Vector2(4.81, 4.81)
 
 [node name="Player" parent="." unique_id=1646932784 instance=ExtResource("8_lw7te")]
-position = Vector2(1104, 172)
+position = Vector2(54, 448)
+speed = 5.3
 
 [node name="Seed" parent="." unique_id=1413849496 instance=ExtResource("9_lw7te")]
 position = Vector2(2034, -730)
@@ -212,6 +256,84 @@ position = Vector2(-6610, 2551)
 script = ExtResource("11_dnak0")
 
 [node name="KreskaArt20261216230716V1_6_96" type="Sprite2D" parent="." unique_id=478108615]
-position = Vector2(17882, 1827)
-scale = Vector2(4.57, 4.57)
+position = Vector2(16808.002, 480.99997)
+scale = Vector2(2.496719, 2.9086108)
 texture = ExtResource("12_2khag")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="KreskaArt20261216230716V1_6_96" unique_id=359120969]
+position = Vector2(-217.88672, -551.12225)
+scale = Vector2(0.7029226, 0.60338086)
+stream = ExtResource("11_gehhn")
+volume_db = -2.201
+autoplay = true
+max_distance = 20000.0
+attenuation = 2.8284276
+
+[node name="BushObstacle" type="StaticBody2D" parent="." unique_id=807806783]
+scale = Vector2(0.52, 0.52)
+
+[node name="BushDaisy" type="Sprite2D" parent="BushObstacle" unique_id=1070659918]
+position = Vector2(21857.695, 3582.692)
+scale = Vector2(4.820889, 7.130758)
+texture = ExtResource("6_7670n")
+
+[node name="shape" type="CollisionPolygon2D" parent="BushObstacle" unique_id=1554004223]
+position = Vector2(9719.23, 1388.4614)
+polygon = PackedVector2Array(11308, 2005, 11022, 1966, 11091, 1739, 11357, 1769, 11574, 1404, 11997, 1523, 12106, 1129, 12519, 1060, 12884, 1365, 12923, 1848, 13228, 1936, 13475, 2429, 13534, 2646, 13780, 3089, 13544, 3365, 11199, 3197, 10756, 2764, 10920, 2071)
+
+[node name="Area2D" type="Area2D" parent="BushObstacle" unique_id=232951253]
+disable_mode = 2
+script = ExtResource("12_d37fq")
+
+[node name="BUSHenter2" type="CollisionPolygon2D" parent="BushObstacle/Area2D" unique_id=1204305900]
+position = Vector2(9476.924, 1675)
+polygon = PackedVector2Array(11552.23, 1747.3075, 11266.23, 1708.3075, 11335.23, 1481.3075, 11601.23, 1511.3075, 11818.23, 1146.3075, 12241.23, 1265.3075, 12350.23, 871.3075, 12763.23, 802.3075, 13128.23, 1107.3075, 13167.23, 1590.3075, 13472.23, 1678.3075, 13719.23, 2171.3074, 13778.23, 2388.3074, 14024.23, 2831.3074, 13788.23, 3107.3074, 11443.23, 2939.3074, 11000.23, 2506.3074, 11164.23, 1813.3075)
+
+[node name="EntryArea" parent="." unique_id=160488140 instance=ExtResource("14_k6dl5")]
+position = Vector2(16264, -1122)
+scale = Vector2(1.755, 1.755)
+isExit = false
+area = "uid://cku4i5ht3xt26"
+areaName = "the PIT"
+
+[node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("15_u6hfv")]
+position = Vector2(17055, -754.0001)
+scale = Vector2(3.62, 4.054)
+id = 6
+
+[node name="Soulless Blargh" parent="." unique_id=2017245619 instance=ExtResource("16_gehhn")]
+position = Vector2(-2864, -2984)
+
+[node name="Soulless Blargh2" parent="." unique_id=1972644517 instance=ExtResource("16_gehhn")]
+position = Vector2(-4064, 4842)
+
+[node name="Soulless Blargh6" parent="." unique_id=243821284 instance=ExtResource("16_gehhn")]
+position = Vector2(7223, -2938)
+
+[node name="Soulless Blargh7" parent="." unique_id=892808808 instance=ExtResource("16_gehhn")]
+position = Vector2(2648, 5516)
+
+[node name="Soulless Blargh8" parent="." unique_id=1843383876 instance=ExtResource("16_gehhn")]
+position = Vector2(18371, -3170)
+
+[node name="Soulless Blargh9" parent="." unique_id=485307047 instance=ExtResource("16_gehhn")]
+position = Vector2(21785, -1149)
+
+[node name="Soulless Blargh10" parent="." unique_id=1623919544 instance=ExtResource("16_gehhn")]
+position = Vector2(17651, 4913)
+
+[node name="Soulless Blargh5" parent="." unique_id=369722408 instance=ExtResource("16_gehhn")]
+position = Vector2(-10009, -848)
+
+[node name="Soulless Blargh3" parent="." unique_id=1942786882 instance=ExtResource("16_gehhn")]
+position = Vector2(1981, -3950)
+
+[node name="Soulless Blargh4" parent="." unique_id=1213085330 instance=ExtResource("16_gehhn")]
+position = Vector2(1981, -3950)
+
+[node name="BlueAndWhiteModernTechnologyArticleA4Document" type="Sprite2D" parent="." unique_id=1586422296]
+position = Vector2(17417, -814.9999)
+scale = Vector2(0.17857097, 0.17824998)
+texture = ExtResource("16_12unl")
+
+[connection signal="area_entered" from="BushObstacle/Area2D" to="BushObstacle/Area2D" method="_on_area_entered"]

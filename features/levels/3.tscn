@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://bn4s8ex36nibx" path="res://assets/terra_assets/sprites/level/Well.webp" id="17_o6iyt"]
 [ext_resource type="Script" uid="uid://dfumdxucpv5ja" path="res://features/levels/book.gd" id="18_xvju0"]
 [ext_resource type="Texture2D" uid="uid://ce1art3xcoxba" path="res://assets/custom/grimoire_temp.png" id="19_x8ykp"]
+[ext_resource type="PackedScene" uid="uid://cv3sgxweoch0i" path="res://features/interactables/collectable_template.tscn" id="20_bwm3t"]
+[ext_resource type="Texture2D" uid="uid://dmfh87prby8cx" path="res://assets/custom/913padSawdL._SL1500_.jpg" id="21_n7ipw"]
 
 [sub_resource type="Animation" id="Animation_tnwdq"]
 resource_name = "new_animation"
@@ -717,6 +719,7 @@ scale = Vector2(2.8897338, 2.8897338)
 [node name="Backgrouond" type="CanvasLayer" parent="." unique_id=778351033]
 
 [node name="ColorRect" type="ColorRect" parent="Backgrouond" unique_id=1212018365]
+visible = false
 offset_left = -5906.0
 offset_top = -4880.0
 offset_right = 12217.0
@@ -939,6 +942,17 @@ text = "Read the book? . DO NOT. nonononoyoushouldnot"
 label_settings = SubResource("LabelSettings_7jwkm")
 horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="913PadSawdL_Sl1500" type="Sprite2D" parent="." unique_id=1968808396]
+position = Vector2(-3208.3489, -736.29956)
+scale = Vector2(0.2736394, 0.22053)
+texture = ExtResource("21_n7ipw")
+
+[node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("20_bwm3t")]
+position = Vector2(-3566, -673.00006)
+scale = Vector2(3.667, 4.104)
+constant_linear_velocity = Vector2(0.05, 0)
+id = 4
 
 [connection signal="finished" from="Backgrouond/ColorRect/AudioStreamPlayer" to="IntroDialogue" method="_on_audio_stream_player_finished"]
 [connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]

@@ -1,10 +1,11 @@
 extends Control
 
-@export var bypass_level_lock : bool = true
+@export var bypass_level_lock : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for idx: int in range(Global.levels.size()):
+		print(Global.levels)
 		var level: Dictionary = Global.levels[idx]
 		var b: Button = Button.new()
 		b.connect("pressed", func() -> void: _load_level(idx, level.path as String))

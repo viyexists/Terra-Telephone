@@ -1,0 +1,743 @@
+[gd_scene format=3 uid="uid://cku4i5ht3xt26"]
+
+[ext_resource type="Script" uid="uid://cp0bugx5amlf0" path="res://features/levels/subareas/subarea.gd" id="1_wwp2j"]
+[ext_resource type="Texture2D" uid="uid://bjvxlcss7amtu" path="res://assets/custom/LAB (floor).png" id="2_w3wuk"]
+[ext_resource type="Texture2D" uid="uid://4r6ijil4rges" path="res://assets/custom/LAB (wall).png" id="3_lh0vr"]
+[ext_resource type="Texture2D" uid="uid://c1ssdovrwmv42" path="res://assets/custom/kreska_art_20261220_193421_v1.6.96.png" id="4_8350k"]
+[ext_resource type="PackedScene" uid="uid://chfgf0hbq3770" path="res://features/interactables/coin.tscn" id="4_sqhbv"]
+[ext_resource type="PackedScene" uid="uid://cykmspb7scy53" path="res://features/levels/subareas/EntryArea.tscn" id="4_yx63j"]
+[ext_resource type="Texture2D" uid="uid://cp5ntqrcomrrm" path="res://assets/custom/kreska_art_20261220_193443_v1.6.96.png" id="5_c718c"]
+[ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="5_kqkqi"]
+[ext_resource type="Texture2D" uid="uid://bwdbmsp4t33r4" path="res://assets/custom/kreska_art_20261220_193843_v1.6.96.png" id="6_bo4ku"]
+[ext_resource type="PackedScene" uid="uid://y8rgrh1ermx4" path="res://features/interactables/grimoire.tscn" id="7_3d6jn"]
+[ext_resource type="PackedScene" uid="uid://6n3uj5vy3p2e" path="res://features/interactables/table.tscn" id="7_86xki"]
+[ext_resource type="Texture2D" uid="uid://b8paq173h6qtj" path="res://assets/custom/kreska_art_20261220_194010_v1.6.96.png" id="7_lc0dc"]
+[ext_resource type="Texture2D" uid="uid://nhddcrp1uimt" path="res://assets/custom/kreska_art_20261220_195512_v1.6.96.png" id="8_eia1a"]
+[ext_resource type="Texture2D" uid="uid://5wyr317q7huq" path="res://assets/custom/kreska_art_20261220_194748_v1.6.96.png" id="9_xa8vl"]
+[ext_resource type="Texture2D" uid="uid://bu6of438mgqu0" path="res://assets/custom/kreska_art_20261220_200801_v1.6.96.png" id="10_eia1a"]
+[ext_resource type="PackedScene" uid="uid://cgaeexhp5jl2b" path="res://features/interactables/trapped_seed_3.tscn" id="10_qkhu5"]
+[ext_resource type="Texture2D" uid="uid://dmv2s3bc0o2wj" path="res://assets/custom/kreska_art_20261220_194101_v1.6.96.png" id="10_vob4g"]
+[ext_resource type="Texture2D" uid="uid://cx7pm22nm31vg" path="res://assets/terra_modified/CideryGlassClean.png" id="10_yae0j"]
+[ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="11_qkhu5"]
+[ext_resource type="Texture2D" uid="uid://b6cbnpr7at0bx" path="res://assets/custom/kreska_art_20261220_201202_v1.6.96.png" id="11_xa8vl"]
+[ext_resource type="Texture2D" uid="uid://cgh0cqil6cyc7" path="res://assets/custom/kreska_art_20261220_200838_v1.6.96.png" id="12_vob4g"]
+[ext_resource type="Texture2D" uid="uid://c72y6qqdvk56i" path="res://assets/custom/kreska_art_20261220_200926_v1.6.96.png" id="13_jsj3t"]
+[ext_resource type="Texture2D" uid="uid://hvr33rqmbvj3" path="res://assets/custom/Envelope.png" id="14_1yyto"]
+[ext_resource type="PackedScene" uid="uid://cv3sgxweoch0i" path="res://features/interactables/collectable_template.tscn" id="16_wwp2j"]
+[ext_resource type="Script" uid="uid://c6o8rxqayy2y0" path="res://features/interactables/fake-seed.gd" id="22_xa8vl"]
+[ext_resource type="Texture2D" uid="uid://dg7xnj2sm264" path="res://assets/custom/image (3).png" id="24_sqhbv"]
+[ext_resource type="Texture2D" uid="uid://co3dyxvc466ht" path="res://assets/custom/image (2).png" id="25_gov4e"]
+[ext_resource type="Texture2D" uid="uid://drjstfg6lb7o3" path="res://assets/custom/image (1).png" id="26_wwp2j"]
+[ext_resource type="Texture2D" uid="uid://caok2kbs1r72d" path="res://assets/custom/kreska_art_20261221_213732_v1.6.96.png" id="29_j1yqm"]
+
+[node name="4LabArea" type="Node2D" unique_id=21969175 node_paths=PackedStringArray("player")]
+script = ExtResource("1_wwp2j")
+player = NodePath("Player")
+metadata/_custom_type_script = "uid://cp0bugx5amlf0"
+
+[node name="Lab(floor)" type="Sprite2D" parent="." unique_id=2000866307]
+position = Vector2(720, 907.99994)
+scale = Vector2(1.9968752, 2.3680556)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(wall)2" type="Sprite2D" parent="Lab(floor)" unique_id=1216472999]
+position = Vector2(-0.50079346, -644.8329)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)4" type="Sprite2D" parent="Lab(floor)" unique_id=2013868556]
+position = Vector2(-1184.4341, -274.06445)
+rotation = 1.5707964
+scale = Vector2(1.0001426, 1.5602596)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)3" type="Sprite2D" parent="Lab(floor)" unique_id=2120163345]
+position = Vector2(1276.4945, -645.25507)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)" unique_id=2113132456]
+position = Vector2(1277.9967, 2.0980835e-05)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)3" type="Sprite2D" parent="." unique_id=1667981010]
+position = Vector2(720, 907.99994)
+scale = Vector2(1.9968752, 2.3680556)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(wall)2" type="Sprite2D" parent="Lab(floor)3" unique_id=954344943]
+position = Vector2(-0.50079346, -644.8329)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)4" type="Sprite2D" parent="Lab(floor)3" unique_id=1202155800]
+position = Vector2(-1184.4341, -274.06445)
+rotation = 1.5707964
+scale = Vector2(1.0001426, 1.5602596)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)3" type="Sprite2D" parent="Lab(floor)3" unique_id=159345466]
+position = Vector2(1276.4945, -645.25507)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)3" unique_id=1021892794]
+position = Vector2(2.5039196, 654.1232)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2" unique_id=1645498420]
+position = Vector2(2.5039196, 654.1232)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=58584808]
+position = Vector2(1278.4976, -654.12317)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)2" unique_id=1247474508]
+position = Vector2(1278.4976, -654.12317)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=1847732214]
+position = Vector2(9090.703, -578.53375)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)4" unique_id=1070068237]
+position = Vector2(-3665.2266, 648.84454)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)5" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=1211173978]
+position = Vector2(9088.7, 83.61282)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)5" unique_id=1713451671]
+position = Vector2(-3665.2266, 648.84454)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)6" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=2063824270]
+position = Vector2(9088.7, 738.5807)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6" unique_id=1486126058]
+position = Vector2(-3665.2263, 667.214)
+scale = Vector2(1, 1.0432552)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)6" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6" unique_id=324354201]
+position = Vector2(-3667.2295, 1969.7594)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6/Lab(floor)6" unique_id=1886540913]
+position = Vector2(2035.1798, -9974.217)
+rotation = 6.2831855
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)7" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6" unique_id=1797700900]
+position = Vector2(-3667.2295, 1979.4719)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6/Lab(floor)7" unique_id=539586032]
+position = Vector2(1272.989, -1310.1462)
+rotation = 6.2831855
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6/Lab(floor)7/Lab(floor)4" unique_id=1724302569]
+position = Vector2(1117.7463, -1337.8065)
+rotation = 6.2831855
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)5" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6/Lab(floor)7" unique_id=1464521997]
+position = Vector2(2543.9749, -1310.1462)
+rotation = 6.2831855
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6/Lab(floor)7/Lab(floor)5" unique_id=712861658]
+position = Vector2(22125.068, -1342.4556)
+rotation = 6.2831855
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)6" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6/Lab(floor)7" unique_id=2072805889]
+position = Vector2(867.35486, -10128.353)
+rotation = 6.2831855
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)6/Lab(floor)7/Lab(floor)6" unique_id=1944054992]
+position = Vector2(9090.703, -578.53375)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)7" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=403107329]
+position = Vector2(9088.7, 1418.8857)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)7" unique_id=2102226170]
+position = Vector2(-3665.2266, 648.84454)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)6" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)7" unique_id=1078966484]
+position = Vector2(-3667.2295, 1969.7594)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)7/Lab(floor)6" unique_id=1003985938]
+position = Vector2(1355.1172, -11080.609)
+rotation = 6.2831855
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)7" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)7" unique_id=1926832519]
+position = Vector2(-3667.2295, 1979.4719)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)7/Lab(floor)7" unique_id=38539210]
+position = Vector2(-1276.9954, -2003.1204)
+rotation = 6.2831855
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)6" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)7/Lab(floor)7" unique_id=1674101465]
+position = Vector2(1450.2656, -7055.577)
+rotation = 6.2831855
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)7/Lab(floor)7/Lab(floor)6" unique_id=1582133849]
+position = Vector2(9090.703, -578.53375)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)3" type="Sprite2D" parent="Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=1769017519]
+position = Vector2(1280, -1.6891575)
+texture = ExtResource("2_w3wuk")
+
+[node name="EntryArea2" parent="." unique_id=670394929 instance=ExtResource("4_yx63j")]
+z_index = 4
+position = Vector2(-5052, -5816)
+scale = Vector2(6.945, 6.945)
+
+[node name="Lab(floor)2" type="Sprite2D" parent="." unique_id=106828210]
+position = Vector2(5819, 907)
+scale = Vector2(1.9968752, 2.3680556)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(wall)2" type="Sprite2D" parent="Lab(floor)2" unique_id=1375836379]
+position = Vector2(0.20471501, -641.4545)
+scale = Vector2(1.0043749, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)4" type="Sprite2D" parent="Lab(floor)2" unique_id=644003739]
+z_index = -5
+position = Vector2(-802.75433, 2599.601)
+rotation = 1.5707964
+scale = Vector2(10.366351, 58.942955)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)3" type="Sprite2D" parent="Lab(floor)2" unique_id=724559601]
+position = Vector2(1278.9983, -641.0322)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)5" type="Sprite2D" parent="Lab(floor)2" unique_id=151189349]
+position = Vector2(1278.9983, -641.0322)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)6" type="Sprite2D" parent="Lab(floor)2" unique_id=1234030101]
+position = Vector2(5104.4756, -633.8534)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)6" type="Sprite2D" parent="Lab(floor)2/Lab(wall)6" unique_id=1075828479]
+position = Vector2(29848.389, 2564.8462)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)9" type="Sprite2D" parent="Lab(floor)2" unique_id=102099713]
+position = Vector2(6381.9717, -635.5425)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)6" type="Sprite2D" parent="Lab(floor)2/Lab(wall)9" unique_id=857171006]
+position = Vector2(18252.922, 677.38513)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)10" type="Sprite2D" parent="Lab(floor)2" unique_id=1101749104]
+position = Vector2(11700.281, -1938.2991)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)6" type="Sprite2D" parent="Lab(floor)2/Lab(wall)10" unique_id=794948156]
+position = Vector2(19695.97, 3594.3218)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)11" type="Sprite2D" parent="Lab(floor)2" unique_id=926196862]
+position = Vector2(8665.54, -2857.1963)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)6" type="Sprite2D" parent="Lab(floor)2/Lab(wall)11" unique_id=1016538134]
+position = Vector2(5309.0396, -1151.662)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)7" type="Sprite2D" parent="Lab(floor)2" unique_id=1573960364]
+position = Vector2(3829.483, -638.92084)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(wall)8" type="Sprite2D" parent="Lab(floor)2" unique_id=1594158742]
+position = Vector2(2555.4927, -639.7654)
+scale = Vector2(1.0001426, 0.78798777)
+texture = ExtResource("3_lh0vr")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2" unique_id=924393577]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2" unique_id=542692538]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)2" unique_id=1097939588]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2" unique_id=916326126]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2" unique_id=991857605]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2" unique_id=2035264124]
+position = Vector2(4288.2, -1873.2668)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2" unique_id=1970951618]
+position = Vector2(629.4836, -2353.4075)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)3" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2" unique_id=698543450]
+position = Vector2(-1273.9904, 653.27856)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3" unique_id=1945381954]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2" unique_id=1001014297]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=146310481]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)2" unique_id=57905392]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2" unique_id=2132281214]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2/Lab(floor)2" unique_id=1041606813]
+position = Vector2(1276.4945, 1.6891447)
+texture = ExtResource("2_w3wuk")
+
+[node name="Coin" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=2052972169 instance=ExtResource("4_sqhbv")]
+position = Vector2(-4487.0107, -786.29913)
+
+[node name="Coin2" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=627175561 instance=ExtResource("4_sqhbv")]
+position = Vector2(-4635.242, -438.33435)
+
+[node name="Coin3" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=1352015249 instance=ExtResource("4_sqhbv")]
+position = Vector2(-3895.086, 256.75073)
+
+[node name="Coin4" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=1279513947 instance=ExtResource("4_sqhbv")]
+position = Vector2(-1420.72, 149.91199)
+
+[node name="Coin5" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=1391268307 instance=ExtResource("4_sqhbv")]
+position = Vector2(-786.2285, 105.149536)
+
+[node name="Coin6" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=734850409 instance=ExtResource("4_sqhbv")]
+position = Vector2(598.93555, 1068.3871)
+
+[node name="Coin7" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=460679062 instance=ExtResource("4_sqhbv")]
+position = Vector2(5515.617, 2172.6685)
+
+[node name="Coin8" parent="Lab(floor)2/Lab(floor)2/Lab(floor)3/Lab(floor)2/Lab(floor)2" unique_id=1086753654 instance=ExtResource("4_sqhbv")]
+position = Vector2(6026.416, 1856.7975)
+
+[node name="KreskaArt20261220193421V1_6_96" type="Sprite2D" parent="Lab(floor)2" unique_id=1503437562]
+position = Vector2(-580.1565, -722.956)
+scale = Vector2(0.7679966, 0.59472144)
+texture = ExtResource("4_8350k")
+
+[node name="KreskaArt20261220193443V1_6_96" type="Sprite2D" parent="Lab(floor)2" unique_id=1770402005]
+position = Vector2(10668.168, 1.3724136)
+scale = Vector2(0.9397507, 0.86480933)
+texture = ExtResource("5_c718c")
+
+[node name="KreskaArt20261220193843V1_6_96" type="Sprite2D" parent="Lab(floor)2" unique_id=1794967827]
+position = Vector2(3121.8774, 3635.4722)
+texture = ExtResource("6_bo4ku")
+
+[node name="KreskaArt20261220194010V1_6_96" type="Sprite2D" parent="Lab(floor)2" unique_id=2118658752]
+position = Vector2(3684.757, 1360.1876)
+scale = Vector2(1.6815335, 1.6131965)
+texture = ExtResource("7_lc0dc")
+
+[node name="KreskaArt20261220195512V1_6_96" type="Sprite2D" parent="Lab(floor)2" unique_id=1043245659]
+z_index = 1
+position = Vector2(9098.716, 1992.3518)
+texture = ExtResource("8_eia1a")
+
+[node name="KreskaArt20261220194748V1_6_96" type="Sprite2D" parent="Lab(floor)2" unique_id=37713644]
+position = Vector2(4190.047, -107.26099)
+scale = Vector2(1.1928798, 1.2089441)
+texture = ExtResource("9_xa8vl")
+
+[node name="KreskaArt20261220194748V1_6_97" type="Sprite2D" parent="Lab(floor)2" unique_id=861577195]
+position = Vector2(-2706.2283, 1391.4369)
+scale = Vector2(0.7185056, 0.74582094)
+texture = ExtResource("9_xa8vl")
+
+[node name="KreskaArt20261220200801V1_6_96" type="Sprite2D" parent="Lab(floor)2" unique_id=1298834425]
+position = Vector2(-471.23633, -8.129028)
+scale = Vector2(0.26212844, 0.27478006)
+texture = ExtResource("10_eia1a")
+
+[node name="KreskaArt20261220200801V1_6_100" type="Sprite2D" parent="Lab(floor)2" unique_id=822476976]
+position = Vector2(-1026.1033, 206.49854)
+scale = Vector2(0.26212844, 0.27478006)
+texture = ExtResource("10_eia1a")
+
+[node name="KreskaArt20261220200801V1_6_101" type="Sprite2D" parent="Lab(floor)2" unique_id=1514302306]
+position = Vector2(-655.0234, 422.28738)
+scale = Vector2(0.26212844, 0.27478006)
+texture = ExtResource("10_eia1a")
+
+[node name="KreskaArt20261220200801V1_6_102" type="Sprite2D" parent="Lab(floor)2" unique_id=1884336509]
+position = Vector2(-130.70416, 271.10852)
+scale = Vector2(0.26212844, 0.27478006)
+texture = ExtResource("10_eia1a")
+
+[node name="KreskaArt20261220200801V1_6_103" type="Sprite2D" parent="Lab(floor)2" unique_id=1811981952]
+position = Vector2(-130.70416, 271.10852)
+scale = Vector2(0.26212844, 0.27478006)
+texture = ExtResource("10_eia1a")
+
+[node name="KreskaArt20261220200801V1_6_97" type="Sprite2D" parent="Lab(floor)2" unique_id=1344167517]
+position = Vector2(270.42242, 573.04395)
+scale = Vector2(0.26212844, 0.27478006)
+texture = ExtResource("10_eia1a")
+
+[node name="KreskaArt20261220200801V1_6_98" type="Sprite2D" parent="Lab(floor)2" unique_id=1189771889]
+position = Vector2(270.42242, 573.04395)
+scale = Vector2(0.26212844, 0.27478006)
+texture = ExtResource("10_eia1a")
+
+[node name="KreskaArt20261220200801V1_6_99" type="Sprite2D" parent="Lab(floor)2" unique_id=329269490]
+position = Vector2(-1338.0908, 633.85333)
+scale = Vector2(0.26212844, 0.27478006)
+texture = ExtResource("10_eia1a")
+
+[node name="KreskaArt20261220201202V1_6_96" type="Sprite2D" parent="Lab(floor)2" unique_id=756221251]
+position = Vector2(6539.2173, -924.8094)
+texture = ExtResource("11_xa8vl")
+
+[node name="KreskaArt20261220200926V1_6_96" type="Sprite2D" parent="Lab(floor)2" unique_id=1517984264]
+position = Vector2(3601.6274, 3686.5696)
+scale = Vector2(2.2137616, 1.9635979)
+texture = ExtResource("13_jsj3t")
+
+[node name="Seed" parent="Lab(floor)2" unique_id=1413849496 instance=ExtResource("11_qkhu5")]
+z_index = 2
+position = Vector2(7618.9043, 2592)
+
+[node name="Envelope" type="Sprite2D" parent="Lab(floor)2" unique_id=995747458]
+position = Vector2(4264.663, 130.48679)
+scale = Vector2(0.23092757, 0.20030703)
+texture = ExtResource("14_1yyto")
+
+[node name="Envelope2" type="Sprite2D" parent="Lab(floor)2" unique_id=335210557]
+position = Vector2(3969.202, -166.38123)
+scale = Vector2(0.23092757, 0.20030703)
+texture = ExtResource("14_1yyto")
+
+[node name="Coin" parent="Lab(floor)2" unique_id=214465992 instance=ExtResource("4_sqhbv")]
+position = Vector2(7992.4883, 2719.953)
+
+[node name="Coin2" parent="Lab(floor)2" unique_id=1281906055 instance=ExtResource("4_sqhbv")]
+position = Vector2(3718.8103, 2542.5923)
+
+[node name="Coin3" parent="Lab(floor)2" unique_id=2036047319 instance=ExtResource("4_sqhbv")]
+position = Vector2(5760.501, 2741.9119)
+
+[node name="Coin4" parent="Lab(floor)2" unique_id=482408444 instance=ExtResource("4_sqhbv")]
+position = Vector2(4854.585, 2553.5718)
+
+[node name="Coin5" parent="Lab(floor)2" unique_id=133821039 instance=ExtResource("4_sqhbv")]
+position = Vector2(4191.549, 2907.8708)
+
+[node name="Coin6" parent="Lab(floor)2" unique_id=1660459643 instance=ExtResource("4_sqhbv")]
+position = Vector2(5130.0156, 2896.8914)
+
+[node name="Coin7" parent="Lab(floor)2" unique_id=1165240618 instance=ExtResource("4_sqhbv")]
+position = Vector2(4722.879, -249.14955)
+
+[node name="Coin8" parent="Lab(floor)2" unique_id=1357122816 instance=ExtResource("4_sqhbv")]
+position = Vector2(4851.079, 31.67154)
+
+[node name="Coin9" parent="Lab(floor)2" unique_id=201669676 instance=ExtResource("4_sqhbv")]
+position = Vector2(7601.878, 509.27856)
+
+[node name="Coin10" parent="Lab(floor)2" unique_id=2131713637 instance=ExtResource("4_sqhbv")]
+position = Vector2(2902.034, 4810.6978)
+
+[node name="Coin11" parent="Lab(floor)2" unique_id=163155013 instance=ExtResource("4_sqhbv")]
+position = Vector2(2603.0671, 4600.3984)
+
+[node name="Coin12" parent="Lab(floor)2" unique_id=1963209706 instance=ExtResource("4_sqhbv")]
+position = Vector2(3357.2454, 4573.372)
+
+[node name="Coin13" parent="Lab(floor)2" unique_id=890383009 instance=ExtResource("4_sqhbv")]
+position = Vector2(2743.7869, 4354.205)
+
+[node name="Coin14" parent="Lab(floor)2" unique_id=1516180587 instance=ExtResource("4_sqhbv")]
+position = Vector2(3169.953, 4299.3076)
+
+[node name="Coin15" parent="Lab(floor)2" unique_id=1796502172 instance=ExtResource("4_sqhbv")]
+position = Vector2(2368.2, 4073.8062)
+
+[node name="Coin16" parent="Lab(floor)2" unique_id=1430473015 instance=ExtResource("4_sqhbv")]
+position = Vector2(3249.0764, 3970.3457)
+
+[node name="Coin17" parent="Lab(floor)2" unique_id=1304969853 instance=ExtResource("4_sqhbv")]
+position = Vector2(3373.2703, 4852.082)
+
+[node name="Coin18" parent="Lab(floor)2" unique_id=379427943 instance=ExtResource("4_sqhbv")]
+position = Vector2(2993.1765, 4555.214)
+
+[node name="Coin19" parent="Lab(floor)2" unique_id=233254961 instance=ExtResource("4_sqhbv")]
+position = Vector2(2444.319, 4958.9204)
+
+[node name="WallBoundary" type="StaticBody2D" parent="." unique_id=570452151]
+position = Vector2(153, -6)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WallBoundary" unique_id=1647680428]
+position = Vector2(3532, -48)
+scale = Vector2(2.2248278, 1)
+polygon = PackedVector2Array(-15, -821, -290, -607, -547, -1298, 4499, -1389, 9784.962, -1279, 9779.567, -254, 6252.2964, -283.5902, 4653.778, -297, 4535, -295, -2810.1707, -298, -2784.101, -1257, -541, -1316)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="WallBoundary" unique_id=1913053913]
+position = Vector2(18807, 9476)
+scale = Vector2(2.2248278, 1)
+polygon = PackedVector2Array(-15, -821, -290, -607, -547, -1298, 2814.1504, -1292, 9784.962, -1279, 9779.567, -254, 5979.1143, -285.88208, 4653.778, -297, 4535, -295, -2778.642, 3521, -2782.7266, 351.84424, -2783.586, -315, -2774.147, -1279, -2488.9338, -1283.7246, -541, -1316)
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="WallBoundary" unique_id=1215329821]
+position = Vector2(221, 295)
+polygon = PackedVector2Array(-2998, 4783, -3064, -1446, -546, -1247, -632, 4814, 4366, 4823, 4366, 3244, 4830.3745, 3240.4077, 4919.6436, 3239.717, 10183, 3199, 10181.771, 3609.1853, 10180.821, 3926.3152, 10179.914, 4229.0234, 10173.791, 6272.242, 10173, 6536, 7618, 6526, 7612, 7890, 7594, 8140, 10120, 8108, 10119.031, 9130.531, 10118, 10219, 10166, 10625, 10143, 12975, 9659, 12735, -3196, 12867)
+
+[node name="CollisionPolygon2D4" type="CollisionPolygon2D" parent="WallBoundary" unique_id=1384636715]
+polygon = PackedVector2Array(12665, 3300, 14899, 3275, 14913, 5035, 17460, 5038, 17451, 6470, 17435, 6577, 12645, 6570)
+
+[node name="CollisionPolygon2D5" type="CollisionPolygon2D" parent="WallBoundary" unique_id=1283293528]
+polygon = PackedVector2Array(19992, 3349, 19934, 6609, 22555, 6553, 22555, 4987, 25047, 4993, 25068, 8203, 32811, 8248, 32834, -648, 19458, -315, 19585, 1731, 29885, 1745, 29885, 3440)
+
+[node name="Lab(floor)2" type="Sprite2D" parent="WallBoundary" unique_id=1318292388]
+position = Vector2(23523, 2482)
+scale = Vector2(1.9968752, 2.3680556)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)3" type="Sprite2D" parent="WallBoundary" unique_id=669979428]
+position = Vector2(26072, 2476.9998)
+scale = Vector2(1.9968752, 2.3680556)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)4" type="Sprite2D" parent="WallBoundary" unique_id=567055655]
+position = Vector2(28630, 2481)
+scale = Vector2(1.9968752, 2.3680556)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)5" type="Sprite2D" parent="WallBoundary" unique_id=1901744826]
+position = Vector2(21280, 7374)
+scale = Vector2(1.9968752, 2.3680556)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)6" type="Sprite2D" parent="WallBoundary" unique_id=1031838137]
+position = Vector2(23829, 7378)
+scale = Vector2(1.9968752, 2.3680556)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)7" type="Sprite2D" parent="WallBoundary" unique_id=1362180388]
+position = Vector2(23830, 5821)
+scale = Vector2(1.9968752, 2.3680556)
+texture = ExtResource("2_w3wuk")
+
+[node name="CollisionPolygon2D6" type="CollisionPolygon2D" parent="WallBoundary" unique_id=2014146721]
+polygon = PackedVector2Array(9786, 12846, 12684, 12862, 13107, 13587, 9639, 13595)
+
+[node name="KreskaArt20261220194101V1_6_96" type="Sprite2D" parent="WallBoundary" unique_id=362618049]
+position = Vector2(1216, -536)
+scale = Vector2(2.0382812, 2.0305555)
+texture = ExtResource("10_vob4g")
+
+[node name="KreskaArt20261220200838V1_6_98" type="Sprite2D" parent="WallBoundary" unique_id=284076900]
+position = Vector2(8733, 8883.001)
+scale = Vector2(2.105859, 2.3038197)
+texture = ExtResource("12_vob4g")
+
+[node name="KreskaArt20261220200838V1_6_100" type="Sprite2D" parent="WallBoundary" unique_id=1123330151]
+position = Vector2(8743.999, 10324)
+scale = Vector2(2.105859, 2.3038197)
+texture = ExtResource("12_vob4g")
+
+[node name="KreskaArt20261220200838V1_6_102" type="Sprite2D" parent="WallBoundary" unique_id=2051944910]
+position = Vector2(8743.999, 10324)
+scale = Vector2(2.105859, 2.3038197)
+texture = ExtResource("12_vob4g")
+
+[node name="KreskaArt20261220200838V1_6_101" type="Sprite2D" parent="WallBoundary" unique_id=534767353]
+position = Vector2(8747.999, 11841.001)
+scale = Vector2(2.105859, 2.3038197)
+texture = ExtResource("12_vob4g")
+
+[node name="KreskaArt20261220200838V1_6_103" type="Sprite2D" parent="WallBoundary" unique_id=1202868991]
+position = Vector2(8747.999, 11841.001)
+scale = Vector2(2.105859, 2.3038197)
+texture = ExtResource("12_vob4g")
+
+[node name="KreskaArt20261220200838V1_6_104" type="Sprite2D" parent="WallBoundary" unique_id=459713465]
+position = Vector2(12836, 11911.001)
+scale = Vector2(2.105859, 2.3038197)
+texture = ExtResource("12_vob4g")
+
+[node name="Player" parent="." unique_id=1646932784 instance=ExtResource("5_kqkqi")]
+position = Vector2(4, 65)
+
+[node name="Grimoire" parent="." unique_id=1292788300 instance=ExtResource("7_3d6jn")]
+position = Vector2(3994, -2640)
+
+[node name="Table" parent="." unique_id=1205842009 instance=ExtResource("7_86xki")]
+
+[node name="Lab(floor)4" type="Sprite2D" parent="." unique_id=243620816]
+position = Vector2(-20068, 3991)
+texture = ExtResource("2_w3wuk")
+
+[node name="Lab(floor)2" type="Sprite2D" parent="Lab(floor)4" unique_id=1466931877]
+position = Vector2(73519, 9622)
+scale = Vector2(1.9835937, 2.3472223)
+texture = ExtResource("2_w3wuk")
+
+[node name="TrappedSeed" type="StaticBody2D" parent="." unique_id=1785031429]
+position = Vector2(220, 4242)
+scale = Vector2(0.56755376, 0.49345183)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="TrappedSeed" unique_id=645303053]
+position = Vector2(-8231.819, -4879.909)
+polygon = PackedVector2Array(-484.53558, -376.93652, -303.055, 462.05078, -35.238953, 522.84766, 299.53107, 445.83887, 452.82056, -308.03418, 292.48334, -484.34326, -169.14697, -539.06006)
+
+[node name="CideryGlassClean" type="Sprite2D" parent="TrappedSeed" unique_id=1121122731]
+position = Vector2(-8765.689, -2717.5906)
+texture = ExtResource("10_yae0j")
+
+[node name="Seed" parent="TrappedSeed" unique_id=315870098 instance=ExtResource("11_qkhu5")]
+position = Vector2(-9655.473, -3582.9229)
+scale = Vector2(1.7619476, 2.0265403)
+
+[node name="Table2" parent="." unique_id=1832083655 instance=ExtResource("7_86xki")]
+position = Vector2(3268, 4535)
+
+[node name="Table3" parent="." unique_id=1710512219 instance=ExtResource("7_86xki")]
+position = Vector2(7988, -7)
+
+[node name="Table4" parent="." unique_id=1991667028 instance=ExtResource("7_86xki")]
+position = Vector2(15313, 4723)
+
+[node name="Table5" parent="." unique_id=427128859 instance=ExtResource("7_86xki")]
+position = Vector2(18430, 194)
+
+[node name="Table6" parent="." unique_id=1410184542 instance=ExtResource("7_86xki")]
+position = Vector2(8389, 7536)
+
+[node name="Table7" parent="." unique_id=1207789354 instance=ExtResource("7_86xki")]
+position = Vector2(28266, 1972)
+
+[node name="TrappedSeed3" parent="." unique_id=1449542152 instance=ExtResource("10_qkhu5")]
+position = Vector2(18956, 566.00006)
+seedLoreNum = 4
+
+[node name="TrappedSeed4" parent="." unique_id=1086028383 instance=ExtResource("10_qkhu5")]
+position = Vector2(15715, 3703)
+seedLoreNum = 5
+
+[node name="TrappedSeed5" parent="." unique_id=592763126 instance=ExtResource("10_qkhu5")]
+position = Vector2(8560, 631)
+seedLoreNum = 3
+
+[node name="TrappedSeed6" parent="." unique_id=1385031517 instance=ExtResource("10_qkhu5")]
+position = Vector2(9705, 6825.0005)
+seedLoreNum = 6
+
+[node name="TrappedSeed7" parent="." unique_id=2126371934 instance=ExtResource("10_qkhu5")]
+position = Vector2(29608, 2066)
+seedLoreNum = 7
+
+[node name="TrappedSeed1" parent="." unique_id=838510980 instance=ExtResource("10_qkhu5")]
+position = Vector2(2598, 4374)
+seedLoreNum = 2
+
+[node name="TrappedSeed0" parent="." unique_id=1713973197 instance=ExtResource("10_qkhu5")]
+position = Vector2(1219, 178)
+seedLoreNum = 1
+
+[node name="Seed" parent="." unique_id=871416399 instance=ExtResource("11_qkhu5")]
+position = Vector2(22382, 7109)
+script = ExtResource("22_xa8vl")
+
+[node name="Seed2" parent="." unique_id=2053210028 instance=ExtResource("11_qkhu5")]
+position = Vector2(23896, 6947)
+script = ExtResource("22_xa8vl")
+
+[node name="Seed3" parent="." unique_id=1553669965 instance=ExtResource("11_qkhu5")]
+position = Vector2(23196, 7655)
+script = ExtResource("22_xa8vl")
+
+[node name="Seed4" parent="." unique_id=1036141459 instance=ExtResource("11_qkhu5")]
+position = Vector2(24824, 7639)
+script = ExtResource("22_xa8vl")
+
+[node name="Image(3)" type="Sprite2D" parent="." unique_id=18171019]
+position = Vector2(9787, -862)
+texture = ExtResource("24_sqhbv")
+
+[node name="Image(3)2" type="Sprite2D" parent="." unique_id=1566007860]
+position = Vector2(22176, 848)
+texture = ExtResource("24_sqhbv")
+
+[node name="Image(2)" type="Sprite2D" parent="." unique_id=66791052]
+position = Vector2(23711, 814)
+texture = ExtResource("25_gov4e")
+
+[node name="Image(1)" type="Sprite2D" parent="." unique_id=1541307510]
+position = Vector2(20938, 5895)
+texture = ExtResource("26_wwp2j")
+
+[node name="Image(1)2" type="Sprite2D" parent="." unique_id=1000386854]
+position = Vector2(11116, 1538.9998)
+rotation = -0.8813913
+scale = Vector2(1.2920594, 1.0384213)
+texture = ExtResource("26_wwp2j")
+
+[node name="Coin" parent="." unique_id=811145582 instance=ExtResource("4_sqhbv")]
+position = Vector2(21347, 2670)
+
+[node name="KreskaArt20261221213732V1_6_96" type="Sprite2D" parent="." unique_id=917114055]
+position = Vector2(11273, 12570)
+scale = Vector2(0.48788965, 0.54652953)
+texture = ExtResource("29_j1yqm")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=298669649]
+
+[node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("16_wwp2j")]
+position = Vector2(10928, 12607.001)
+scale = Vector2(3.318, 3.714)
+id = 7

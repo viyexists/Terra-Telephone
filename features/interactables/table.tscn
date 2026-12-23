@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://6n3uj5vy3p2e"]
+
+[ext_resource type="Texture2D" uid="uid://cfvbdkgu02r5e" path="res://assets/custom/kreska_art_20261219_233351_v1.6.96.png" id="1_02e1v"]
+[ext_resource type="Script" uid="uid://dll53vuvcebov" path="res://features/levels/labReport.gd" id="2_e0ewx"]
+[ext_resource type="Texture2D" uid="uid://bm6eb8xripx78" path="res://assets/custom/kreska_art_20261220_000253_v1.6.96.png" id="3_3rgej"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jc57h"]
+size = Vector2(9.618281, 12.4296465)
+
+[sub_resource type="LabelSettings" id="LabelSettings_86xki"]
+font_size = 59
+outline_size = 1
+outline_color = Color(1, 0.23137255, 1, 1)
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Table" type="StaticBody2D" unique_id=1205842009]
+
+[node name="TableSprite" type="Sprite2D" parent="." unique_id=1785808040]
+position = Vector2(1767, -575.99994)
+scale = Vector2(12.361915, 11.21028)
+texture = ExtResource("1_02e1v")
+
+[node name="LabReportThing" type="Node2D" parent="." unique_id=1723014590]
+script = ExtResource("2_e0ewx")
+
+[node name="LabReportSprite" type="Sprite2D" parent="LabReportThing" unique_id=488112177]
+visibility_layer = 773
+position = Vector2(521, -470)
+scale = Vector2(0.5742183, 0.57128906)
+texture = ExtResource("3_3rgej")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="LabReportThing" unique_id=507543705]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="LabReportThing/StaticBody2D" unique_id=655538231]
+position = Vector2(45, 26)
+polygon = PackedVector2Array(350, -521, 495, -613, 701, -493, 731, -415, 896, -307, 889, -48, 193, 4, 156, -315, 219, -493)
+
+[node name="interac" type="Area2D" parent="LabReportThing" unique_id=46394252]
+rotation = -0.5908197
+scale = Vector2(80.59395, 49.91223)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LabReportThing/interac" unique_id=1451887726]
+position = Vector2(8.108367, 2.04946)
+rotation = -0.8045968
+scale = Vector2(1, 0.9999998)
+shape = SubResource("RectangleShape2D_jc57h")
+
+[node name="Label" type="Label" parent="LabReportThing" unique_id=1977100107]
+visible = false
+offset_left = -549.313
+offset_top = 434.95856
+offset_right = 484.687
+offset_bottom = 505.95856
+rotation = -0.40636116
+scale = Vector2(1.3971946, 1.7523478)
+text = "Read the book? . DO NOT. nonononoyoushouldnot"
+label_settings = SubResource("LabelSettings_86xki")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=36540693]
+position = Vector2(125100.88, 18093.43)
+scale = Vector2(12.361915, 11.21028)
+polygon = PackedVector2Array(-10101.904, -1656.6426, -10101.58, -1619.4446, -10098.587, -1618.0173, -10051.831, -1617.7498, -10050.051, -1623.0128, -10051.103, -1651.558, -10057.979, -1657.4454, -10103.926, -1656.1074)
+
+[connection signal="body_entered" from="LabReportThing/interac" to="LabReportThing" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="LabReportThing/interac" to="LabReportThing" method="_on_area_2d_body_exited"]

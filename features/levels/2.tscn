@@ -23,6 +23,8 @@
 [ext_resource type="Script" uid="uid://dyk6a3hrom0cm" path="res://features/levels/rubble.gd" id="21_ay4ih"]
 [ext_resource type="Texture2D" uid="uid://d3lg5fwwfedst" path="res://assets/custom/rubble.png" id="22_gxrny"]
 [ext_resource type="Shader" uid="uid://c05psaq7ve2cp" path="res://features/levels/subareas/smoke_uv.gdshader" id="23_qs7ju"]
+[ext_resource type="Texture2D" uid="uid://b3r0sthpxck2g" path="res://assets/custom/image (4).png" id="24_ms4uq"]
+[ext_resource type="PackedScene" uid="uid://cv3sgxweoch0i" path="res://features/interactables/collectable_template.tscn" id="25_a1q47"]
 
 [sub_resource type="Gradient" id="Gradient_lh4k5"]
 colors = PackedColorArray(0.3647059, 0.3647059, 0.3647059, 0.6117647, 0.6784314, 0.6784314, 0.6784314, 0.49019608)
@@ -977,3 +979,13 @@ offset_top = -8724.0
 offset_right = 14389.0
 offset_bottom = 8920.0
 texture = SubResource("NoiseTexture2D_fy3ty")
+
+[node name="Image(4)" type="Sprite2D" parent="." unique_id=35492200]
+position = Vector2(3800.0005, 2281)
+scale = Vector2(0.16855738, 0.15073237)
+texture = ExtResource("24_ms4uq")
+
+[node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("25_a1q47")]
+position = Vector2(3429, 2337)
+scale = Vector2(3.912, 4.379)
+id = 5
