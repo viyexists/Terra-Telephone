@@ -117,6 +117,10 @@ For particularly complicated systems please refer to the `./docs`
 - Documented the collectables system (docs/collectables.md)
 - Expanded the lore book (docs/lorebook.md)
 - The Hand that Feeds You level (my level!)
+
+### Week 7 Features (Mildly Intelligent (aka Maya))
+
+- Change sprite when collecting seeds
   
 ### What's next?
 
@@ -140,4 +144,4 @@ For particularly complicated systems please refer to the `./docs`
 - [ ] add some tidbits of lore here and there in every level via dialogue manager :D
 - [ ] Notifications system
 - [ ] Downloadable game savefiles
-- [ ] Level "dreams" wall or something to keep players from just getting out
+- [x] Level "dreams" wall or something to keep players from just getting out

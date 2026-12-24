@@ -65,8 +65,13 @@ func create_walls() -> void:
 			$Border.free()
 		var border = StaticBody2D.new()
 		var border_collision = CollisionPolygon2D.new()
-		border_collision.polygon.append_array(points)
-		border_collision.build_mode =CollisionPolygon2D.BUILD_SEGMENTS
+		border_collision.polygon = self.points
+		#for point in self.points:
+			#print(point)
+			#border_collision.polygon.append(point)
+		print(border_collision.polygon)
+		#border_collision.polygon.append_array(points)
+		border_collision.build_mode= CollisionPolygon2D.BUILD_SEGMENTS
 		add_child(border)
 		border.owner = get_tree().edited_scene_root
 
