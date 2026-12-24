@@ -55,6 +55,7 @@ func _ready() -> void:
 			"slowness": speed /= 2
 			"super speed": speed *= 2
 			"inverted controls": is_controls_inverted = true
+			"increase max mana": Magic.update_max_mana(Magic.maxMana + 25)
 	
 	# Subarea handling
 	if Global.pending_spawn != null:

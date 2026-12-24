@@ -43,6 +43,8 @@ var levels: Dictionary[String, Dictionary] = {
 	"The Hand That Feeds You":	{ "path": "res://features/levels/4.tscn", "seeds": 3, "unlocked": true },
 	# Feel free to move the Kiev Oblast level further down, it's a little bit long
 }
+func get_level(id: int) -> Dictionary:
+	return levels[levels.keys()[id]]
 
 var collectables:  Array[Dictionary] = [
 	{"name": "Yaoi Simulation", "icon": "uid://ub6e0k7wd2nf", "unlocked": false, "id": 1},
@@ -76,6 +78,7 @@ func _ready() -> void:
 	# Set the background to green (so that green doesn't flash on startup)
 	RenderingServer.set_default_clear_color(Color.from_rgba8(0x4c, 0x82, 0x33))
 	
+	return
 	# Load previous session
 	var config: ConfigFile = ConfigFile.new()
 	if config.load("user://game_save.cfg") == OK:

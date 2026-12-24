@@ -32,24 +32,24 @@ corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 corner_detail = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bi6es"]
-content_margin_left = 2.0
-content_margin_top = 2.0
-content_margin_right = 2.0
-content_margin_bottom = 2.0
-bg_color = Color(0.51136726, 0.72962105, 0, 1)
-corner_radius_top_left = 6
-corner_radius_top_right = 6
-corner_radius_bottom_right = 6
-corner_radius_bottom_left = 6
-corner_detail = 6
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k6e2d"]
 content_margin_left = 2.0
 content_margin_top = 2.0
 content_margin_right = 2.0
 content_margin_bottom = 2.0
 bg_color = Color(2.9841065e-06, 0.7404797, 0.7411756, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bi6es"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.51136726, 0.72962105, 0, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -152,19 +152,57 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 4.0
-offset_top = -98.0
+offset_top = -101.0
 offset_right = 126.0
+offset_bottom = -3.0
 grow_vertical = 0
+pivot_offset = Vector2(0, 98)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="BottomLeftUI" unique_id=344304786]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -95.0
 offset_right = 40.0
-offset_bottom = 40.0
+grow_vertical = 0
+pivot_offset = Vector2(0, 95)
+
+[node name="Mana" type="ProgressBar" parent="BottomLeftUI/HBoxContainer" unique_id=220838891]
+custom_minimum_size = Vector2(12, 95)
+layout_mode = 2
+size_flags_vertical = 8
+tooltip_text = "Mana"
+theme_override_styles/background = SubResource("StyleBoxFlat_y6vuv")
+theme_override_styles/fill = SubResource("StyleBoxFlat_k6e2d")
+value = 100.0
+fill_mode = 3
+show_percentage = false
+
+[node name="Label" type="Label" parent="BottomLeftUI/HBoxContainer/Mana" unique_id=1684727163]
+custom_maximum_size = Vector2(12.33, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0, 95)
+theme_override_constants/line_spacing = -6
+theme_override_font_sizes/font_size = 12
+text = "M
+A
+N
+A"
+horizontal_alignment = 1
+vertical_alignment = 2
+autowrap_mode = 1
 
 [node name="Radiation" type="ProgressBar" parent="BottomLeftUI/HBoxContainer" unique_id=37605847]
 visible = false
-custom_minimum_size = Vector2(12, 94)
+custom_minimum_size = Vector2(12, 95)
 layout_mode = 2
+size_flags_vertical = 8
 tooltip_text = "Radiation"
 theme_override_styles/background = SubResource("StyleBoxFlat_y6vuv")
 theme_override_styles/fill = SubResource("StyleBoxFlat_bi6es")
@@ -195,34 +233,6 @@ horizontal_alignment = 1
 vertical_alignment = 2
 autowrap_mode = 1
 
-[node name="Mana" type="ProgressBar" parent="BottomLeftUI/HBoxContainer" unique_id=220838891]
-custom_minimum_size = Vector2(12, 94)
-layout_mode = 2
-tooltip_text = "Mana"
-theme_override_styles/background = SubResource("StyleBoxFlat_y6vuv")
-theme_override_styles/fill = SubResource("StyleBoxFlat_k6e2d")
-value = 100.0
-fill_mode = 3
-show_percentage = false
-
-[node name="Label" type="Label" parent="BottomLeftUI/HBoxContainer/Mana" unique_id=1684727163]
-custom_maximum_size = Vector2(12.33, -1)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/line_spacing = -6
-theme_override_font_sizes/font_size = 12
-text = "M
-A
-N
-A"
-horizontal_alignment = 1
-vertical_alignment = 2
-autowrap_mode = 1
-
 [node name="Magic" type="Control" parent="BottomLeftUI/HBoxContainer" unique_id=1493371692]
 layout_mode = 2
 
@@ -231,14 +241,11 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = -10.0
-offset_top = -54.0
-offset_right = 50.0
-offset_bottom = 6.0
+offset_top = -94.0
+offset_right = 60.0
+offset_bottom = -34.0
 grow_vertical = 0
-pivot_offset = Vector2(70, 20)
 offset_transform_enabled = true
-offset_transform_position = Vector2(10, -40)
 theme_override_styles/panel = SubResource("StyleBoxFlat_jq3q8")
 
 [node name="icon" type="TextureRect" parent="BottomLeftUI/HBoxContainer/Magic/Magic2" unique_id=1561379208]
@@ -260,17 +267,15 @@ offset_transform_position = Vector2(-0.473, -0.75)
 
 [node name="Magic1" type="Panel" parent="BottomLeftUI/HBoxContainer/Magic" unique_id=1051626810]
 layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.975
-anchor_bottom = 0.975
-offset_left = -10.0
-offset_top = -51.65
-offset_right = 50.0
-offset_bottom = 8.349998
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -65.00001
+offset_right = 90.0
+offset_bottom = -5.0
 grow_vertical = 0
-pivot_offset = Vector2(40, -10)
 offset_transform_enabled = true
-offset_transform_position = Vector2(40, -10)
 theme_override_styles/panel = SubResource("StyleBoxFlat_itajw")
 
 [node name="icon" type="TextureRect" parent="BottomLeftUI/HBoxContainer/Magic/Magic1" unique_id=754602174]
@@ -415,3 +420,6 @@ offset_top = 32.0
 offset_right = 164.0
 offset_bottom = 54.0
 text = "Shoot a tomato"
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1055564279]
+position = Vector2(36, 551)

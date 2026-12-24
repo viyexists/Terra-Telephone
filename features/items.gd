@@ -14,13 +14,15 @@ var all_items: Array[Array] = [
 	[1, "Clover", 200, "res://assets/terra_assets/sprites/level/PlantClover2.webp", "less tax"],
 	[2, "Mushroom", 300, "res://assets/terra_assets/sprites/level/Mushroom1.webp", "nothing"],
 	[3, "Shiny Tablet", 900, "res://assets/custom/ButtonBattery.png", "super speed"],
-	[4, "Puffball Mushroom", 650, "res://assets/terra_assets/sprites/level/Mushroom7.webp", "inverted controls"]
+	[4, "Puffball Mushroom", 650, "res://assets/terra_assets/sprites/level/Mushroom7.webp", "inverted controls"],
+	[5, "Bluebell", 850, "res://assets/terra_assets/sprites/level/Bluebell.webp", "increase max mana"],
 ]
 
 var bought_items: Array[int]
 
 ## Attempt to buy an item. True is successful, False otherwise
 func buy(item_id: int, free: bool = false) -> bool:
+	print(item_id)
 	var item: Array = all_items[item_id]
 	if item[COST] <= Global.coins or free:
 		if not free: Global.coins -= item[COST]

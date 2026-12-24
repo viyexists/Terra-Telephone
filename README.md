@@ -121,6 +121,7 @@ For particularly complicated systems please refer to the `./docs`
 ### Week 7 Features (Mildly Intelligent (aka Maya))
 
 - Change sprite when collecting seeds
+- Fix bug in wall creator and fix borders in *Dreams*
   
 ### What's next?
 

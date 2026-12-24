@@ -27,7 +27,7 @@ func _ready() -> void:
 		# If there is a next stage, otherwise load the main menu
 		if Global.current_stage + 1 < Global.levels.size():
 			Global.current_stage = Global.next_stage()
-			Global.load_new_scene(Global.levels[Global.current_stage].path, self)
+			Global.load_new_scene(Global.get_level(Global.current_stage).path, self)
 		else:
 			Global.current_stage = 0
 			Global.load_new_scene("res://features/menus/main_menu.tscn", self)
@@ -49,7 +49,8 @@ func option_chosen(cur_option: ShopOption) -> void:
 ## Reroll shop items
 func _randomise_shop_items() -> void:
 	for option: ShopOption in options_container.get_children():
-		var random_item: Array = Items.all_items.pick_random()
+		#var random_item: Array = Items.all_items.pick_random()
+		var random_item: Array = Items.all_items[5]
 		option.title = random_item[Items.NAME]
 		option.cost = random_item[Items.COST]
 		option.image = load(random_item[Items.IMAGE_PATH])

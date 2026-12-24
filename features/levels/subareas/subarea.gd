@@ -12,7 +12,7 @@ func _ready() -> void:
 	player.connect('end_stage', _on_player_end_stage)
 	if Global.seeds_this_stage == 0 and stage_index >= 0:
 		Global.current_stage = stage_index
-		Global.seeds_this_stage = Global.levels[stage_index].seeds
+		Global.seeds_this_stage = Global.get_level(stage_index).seeds
 
 func _unhandled_input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("pause"):

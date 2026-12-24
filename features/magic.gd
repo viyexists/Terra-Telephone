@@ -1,6 +1,9 @@
+## Container for magic stuff
 extends Node
+
 signal magic_update
 signal mana_update
+signal max_mana_update
 # TODO: Menu to switch magic between slots
 # TODO: UI to indicate to the player a grimoire has been picked up 
 # TODO: MAYBE adding spells into heidi's shop
@@ -121,3 +124,11 @@ func get_nearest_in_group_from_player(group: String) -> Array:
 				shortest_distance = dist
 				nearest_node = node
 	return [nearest_node, shortest_distance]
+
+## Increases max mana
+func update_max_mana(max: int) -> void:
+	print("in Magic: max=", max)
+	maxMana = max
+	mana = maxMana
+	mana_update.emit()
+	max_mana_update.emit()

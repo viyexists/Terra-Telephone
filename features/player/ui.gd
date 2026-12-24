@@ -13,6 +13,7 @@ func _ready() -> void:
 	Items.item_bought.connect(_add_item_to_inventory)
 	
 	Magic.magic_update.connect(update_magic_icons)
+	Magic.max_mana_update.connect(update_max_mana)
 	Magic.mana_update.connect(func(): $BottomLeftUI/HBoxContainer/Mana.value = Magic.mana)
 	if Magic.unlocked:
 		update_magic_icons()
@@ -92,3 +93,10 @@ func show_advancement(title: String, description: String) -> void:
 	print("Showing advancement")
 	
 	advancement_delete_timer.start(3.0)
+
+func update_max_mana() -> void:
+	var max_mana = Magic.maxMana
+	print("in Ui: max=", max)
+	$BottomLeftUI/HBoxContainer/Mana.max_value = max_mana
+	@warning_ignore("narrowing_conversion")
+	$BottomLeftUI/HBoxContainer/Mana.custom_minimum_size.y = (94./100.) * float(max_mana)
