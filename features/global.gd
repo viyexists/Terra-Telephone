@@ -17,7 +17,6 @@ var current_stage_node: Node
 var pending_spawn: Variant = null
 
 func next_stage() -> int:
-	# that's how we're doing that?
 	return (current_stage + 1) % len(levels)
 
 # Is player in dialogue?
@@ -33,18 +32,18 @@ var return_position: Array[Dictionary] = []
 ## All the achievements the player gets
 var achievements: Array[Dictionary]
 
+# TODO: Maybe format this into a Dictionary[String, Dictionary] so like "Tutorial": {"path":"res://features/levels/tutorial_stage.tscn", "seeds": 3, "unlocked": true} so that the level name would be the key
 ## level/stage array. Stores the available levels and their status
 ## A locked stage needs its previous stages completed first.
-var levels: Dictionary[String, Dictionary] = {
-	"Tutorial":					{ "path": "res://features/levels/tutorial_stage.tscn", "seeds": 3, "unlocked": true },
-	"Arrival":					{ "path": "res://features/levels/1.tscn", "seeds": 3, "unlocked": true },
-	"Kiev Oblast":				{ "path": "res://features/levels/2.tscn", "seeds": 3, "unlocked": true },
-	"Dreams..":					{ "path": "res://features/levels/3.tscn", "seeds": 3, "unlocked": true },
-	"The Hand That Feeds You":	{ "path": "res://features/levels/4.tscn", "seeds": 3, "unlocked": true },
+var levels: Array[Dictionary] = [
+	{"name": "Tutorial", "path": "res://features/levels/tutorial_stage.tscn", "seeds": 3, "unlocked": true},
+	{"name": "Arrival", "path": "res://features/levels/1.tscn", "seeds": 3, "unlocked": true},
+	{"name": "Kiev Oblast", "path": "res://features/levels/2.tscn", "seeds": 5, "unlocked": false},
+	{"name": "Dreams..", "path": "res://features/levels/3.tscn", "seeds": 0, "unlocked": false},
+	{"name": "The Hand That Feeds You", "path": "res://features/levels/4.tscn", "seeds": 7, "unlocked": false}
+	
 	# Feel free to move the Kiev Oblast level further down, it's a little bit long
-}
-func get_level(id: int) -> Dictionary:
-	return levels[levels.keys()[id]]
+]
 
 var collectables:  Array[Dictionary] = [
 	{"name": "Yaoi Simulation", "icon": "uid://ub6e0k7wd2nf", "unlocked": false, "id": 1},
@@ -86,9 +85,9 @@ func _ready() -> void:
 		var unlocked_stages = config.get_value("", "unlocked_stages")
 		if unlocked_stages != null:
 			for entry in (unlocked_stages as Dictionary[String, bool]):
-				for level_name in levels.keys():
-					if level_name == entry:
-						levels[level_name].set("unlocked", unlocked_stages[entry])
+				for level in levels:
+					if level.get("name") == entry:
+						level.set("unlocked", unlocked_stages[entry])
 		coins = config.get_value("", "coins", 0)
 		achievements = config.get_value("", "achievements", [] as Array[Dictionary])
 		collectables = config.get_value("", "collectables", collectables)
@@ -128,9 +127,8 @@ func award_achievement(title: String, description: String) -> void:
 func save_game() -> void:
 	var config: ConfigFile = ConfigFile.new()
 	var unlocked_stages: Dictionary[String, bool] = {}
-	for level_name in levels:
-		var level = levels[level_name]
-		unlocked_stages.set(level_name, level.get("unlocked"))
+	for level in levels:
+		unlocked_stages.set(level.get("name"), level.get("unlocked"))
 	config.set_value("", "unlocked_stages", unlocked_stages)
 	config.set_value("", "coins", coins)
 	config.set_value("" ,"achievements", achievements)

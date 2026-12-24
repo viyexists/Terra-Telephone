@@ -125,8 +125,8 @@ For particularly complicated systems please refer to the `./docs`
   
 ### What's next?
 
-#### Broken things
-- [x] Camera shake, located in the `player_camera.gd` script. It does actually work, but for some reason the offset is really large and the camera ends up teleporting everywhere instead of a nice shake.~~ FIXED 👍
+Broken things
+- ~~Camera shake, located in the `player_camera.gd` script. It does actually work, but for some reason the offset is really large and the camera ends up teleporting everywhere instead of a nice shake.~~ FIXED 👍
 
 #### Here's some ideas that could be added next (these do not have to be added if you don't want to!)
 - [ ] Diverse enemy types with abilities
