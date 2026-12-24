@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://e0lvshv46ea0" path="res://assets/terra-derived/ui/primarystitchedninebox.png" id="6_bi6es"]
 [ext_resource type="Texture2D" uid="uid://c045v4cyyogtv" path="res://assets/terra-derived/ui/stitchedninebox.png" id="7_7cbvk"]
 [ext_resource type="Theme" uid="uid://bslva4sc3tbty" path="res://features/main_theme.tres" id="7_k6e2d"]
+[ext_resource type="PackedScene" uid="uid://cnmj7v5rihkvk" path="res://features/menus/debug.tscn" id="8_bi6es"]
 
 [sub_resource type="Gradient" id="Gradient_7guks"]
 interpolation_mode = 2
@@ -421,5 +422,5 @@ offset_right = 164.0
 offset_bottom = 54.0
 text = "Shoot a tomato"
 
-[node name="Marker2D" type="Marker2D" parent="." unique_id=1055564279]
-position = Vector2(36, 551)
+[node name="Debug" parent="." unique_id=701533747 instance=ExtResource("8_bi6es")]
+visible = false

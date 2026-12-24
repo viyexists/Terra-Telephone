@@ -1,5 +1,6 @@
 ## This script is used in the _editor only_ to create walls quicker.
 
+# TODO: update this howto
 # How To Use
 # Arrange the line so each point is where you want a wall to be.
 # Then, tick the boolean "Activate Wall Creator" and "Confirm Modification" in the inspector

@@ -70,6 +70,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("show_items"):
 		# Toggle inventory visibility
 		inventory.visible = not inventory.visible
+	if event.is_action_pressed("show_debug"):
+		$Debug.visible = not $Debug.visible
 
 func _add_item_to_inventory(id: int) -> void:
 	var cnode = inventory_items.get_node_or_null(Items.all_items[id][Items.NAME])

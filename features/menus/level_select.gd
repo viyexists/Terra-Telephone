@@ -10,7 +10,7 @@ func _ready() -> void:
 		var b: Button = Button.new()
 		b.connect("pressed", func() -> void: _load_level(idx, level.path as String))
 		b.custom_minimum_size = Vector2(80,80)
-		b.text = '%s - %s' % [idx + 1, level.name]
+		b.text = '%s - %s' % [idx, level.name]
 		b.disabled = not level.unlocked and not (bypass_level_lock and OS.is_debug_build())
 		%ButtonContainer.add_child(b)
 
