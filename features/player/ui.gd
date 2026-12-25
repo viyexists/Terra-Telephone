@@ -55,7 +55,7 @@ func update_magic_icons() -> void:
 		Magic2.texture = load(Magic.spells[Slot2].icon)
 
 func _process(_delta: float) -> void:
-	coins_label.text = "Coins: " + Items.stringify_price(Global.coins, false)
+	coins_label.text = "Coins: " + Items.stringify_coins(Global.coins)
 	seeds_label.text = "Seeds: %d / %d" % [Global.seeds_collected, Global.seeds_this_stage]
 	$HealthBar.value = (Global.player.health / Global.player.max_health) * 100
 	if Global.seeds_collected >= Global.seeds_this_stage:
@@ -98,7 +98,8 @@ func show_advancement(title: String, description: String) -> void:
 
 func update_max_mana() -> void:
 	var max_mana = Magic.maxMana
-	print("in Ui: max=", max)
+	# I accedentally managed to hide the mana bar when infinite, neat
+	if Magic.infinite_mana: max_mana = 99999999999
 	$BottomLeftUI/HBoxContainer/Mana.max_value = max_mana
 	@warning_ignore("narrowing_conversion")
 	$BottomLeftUI/HBoxContainer/Mana.custom_minimum_size.y = (94./100.) * float(max_mana)

@@ -7,11 +7,14 @@ extends CanvasLayer
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Global.current_stage + 1 < Global.levels.size():
-		Global.get_level(Global.current_stage + 1).unlocked = true # unlock next scene
+		Global.levels[Global.current_stage + 1].unlocked = true # unlock next scene
 		Global.save_game()
 	
 	var tax: float = round(Global.coins / 2.0)
 	var did_item_reduce_tax: bool = false
+	if Global.infinite_coins:
+		tax = 0
+		did_item_reduce_tax = true
 	for item: int in Items.bought_items:
 		var current_item: Array = Items.all_items[int(item)]
 		

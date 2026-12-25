@@ -28,6 +28,7 @@ var spells: Dictionary[String, Variant] = {
 
 var mana: float = 100.0
 var maxMana: float = 100.0
+var infinite_mana: bool = false
 var experience: float = 0.0 # Invisible to the player, used with stuff like items
 							# The more experience, the less mana the player spends on spells
 
@@ -79,7 +80,7 @@ func TurnOrangeTreesIntoAppleTrees() -> void:
 		add_child(timer)
 		spells["Turn Oranges into Apples"]["cooldownTimer"] = timer
 	if spells["Turn Oranges into Apples"]["cooldownTimer"].is_stopped():
-		if mana < spells["Turn Oranges into Apples"].mana: return
+		if mana < spells["Turn Oranges into Apples"].mana and not infinite_mana: return
 		var nearest: Array = get_nearest_in_group_from_player("orange_tree")
 		var orange_tree: Node2D = nearest[0] # node
 		var closest_distance: float = nearest[1] # distance
@@ -130,5 +131,7 @@ func update_max_mana(max: int) -> void:
 	print("in Magic: max=", max)
 	maxMana = max
 	mana = maxMana
+	if infinite_mana: mana = 99999999999
+	else: mana = maxMana
 	mana_update.emit()
 	max_mana_update.emit()

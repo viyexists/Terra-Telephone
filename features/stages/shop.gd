@@ -27,24 +27,25 @@ func _ready() -> void:
 		# If there is a next stage, otherwise load the main menu
 		if Global.current_stage + 1 < Global.levels.size():
 			Global.current_stage = Global.next_stage()
-			Global.load_new_scene(Global.get_level(Global.current_stage).path, self)
+			Global.load_new_scene(Global.levels[Global.current_stage].path, self)
 		else:
 			Global.current_stage = 0
 			Global.load_new_scene("res://features/menus/main_menu.tscn", self)
 		self.queue_free()
 	)
 	Global.coins += 1000
-	$UI/CoinLabel.text = "Coins: " + Items.stringify_price(Global.coins, false)
+	$UI/CoinLabel.text = "Coins: " + Items.stringify_coins(Global.coins)
 
 ## Buy a item specified by the option element
 func option_chosen(cur_option: ShopOption) -> void:
-	if Items.buy(cur_option.id):
+	if Items.buy(cur_option.id, Global.infinite_coins):
 		cur_option.disabled = true
-		$UI/CoinLabel.text = "Coins: " + Items.stringify_price(Global.coins, false)
+		$UI/CoinLabel.text = "Coins: " + Items.stringify_coins(Global.coins)
 	else:
 		$SpeechEngine.say("You don't have enough coins to buy this :<", true)
 		print("Not enough coins to buy this ")
 	cur_option.hide_popup()
+	
 
 ## Reroll shop items
 func _randomise_shop_items() -> void:

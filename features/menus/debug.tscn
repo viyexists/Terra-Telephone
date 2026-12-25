@@ -90,18 +90,17 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nkgxa")
 
 [node name="GotoLevel" type="Button" parent="MenuBackground2/DashedBorder/Contents" unique_id=728660912]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
 offset_left = 20.0
 offset_top = 12.0
-offset_right = 81.0
+offset_right = 102.0
 offset_bottom = 52.0
 theme = ExtResource("3_nkgxa")
 text = "Go to level"
 
 [node name="LevelSelectPanel" type="PanelContainer" parent="MenuBackground2/DashedBorder/Contents/GotoLevel" unique_id=2082638548]
 unique_name_in_owner = true
+visible = false
 layout_mode = 0
 offset_top = 45.0
 offset_right = 40.0
@@ -115,6 +114,47 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme = ExtResource("3_nkgxa")
+
+[node name="EnterShop" type="Button" parent="MenuBackground2/DashedBorder/Contents" unique_id=1985770258]
+layout_mode = 0
+offset_left = 112.0
+offset_top = 12.0
+offset_right = 204.0
+offset_bottom = 52.0
+theme = ExtResource("3_nkgxa")
+text = "Enter shop"
+
+[node name="InfinityMoney" type="CheckBox" parent="MenuBackground2/DashedBorder/Contents" unique_id=426862287]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 62.0
+offset_right = 128.0
+offset_bottom = 86.0
+text = "Infinity Money "
+
+[node name="InfinityMana" type="CheckBox" parent="MenuBackground2/DashedBorder/Contents" unique_id=1540979367]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 90.0
+offset_right = 128.0
+offset_bottom = 114.0
+text = "Infinity Mana "
+
+[node name="GodMode" type="CheckBox" parent="MenuBackground2/DashedBorder/Contents" unique_id=916134444]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 121.0
+offset_right = 36.0
+offset_bottom = 145.0
+text = "God Mode "
+
+[node name="EndLevel" type="Button" parent="MenuBackground2/DashedBorder/Contents" unique_id=975900052]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 13.0
+offset_right = 290.0
+offset_bottom = 53.0
+text = "End Level"
 
 [node name="TitleBar" type="NinePatchRect" parent="MenuBackground2/DashedBorder" unique_id=1931978284]
 custom_minimum_size = Vector2(0, 80)
@@ -145,3 +185,8 @@ text = "Debug menu"
 vertical_alignment = 1
 
 [connection signal="pressed" from="MenuBackground2/DashedBorder/Contents/GotoLevel" to="." method="_on_gotolevel_pressed"]
+[connection signal="pressed" from="MenuBackground2/DashedBorder/Contents/EnterShop" to="." method="_on_enter_shop_pressed"]
+[connection signal="pressed" from="MenuBackground2/DashedBorder/Contents/InfinityMoney" to="." method="_on_infinity_money_pressed"]
+[connection signal="pressed" from="MenuBackground2/DashedBorder/Contents/InfinityMana" to="." method="_on_infinite_mana_pressed"]
+[connection signal="pressed" from="MenuBackground2/DashedBorder/Contents/GodMode" to="." method="_on_god_mode_pressed"]
+[connection signal="pressed" from="MenuBackground2/DashedBorder/Contents/EndLevel" to="." method="_on_end_level_pressed"]

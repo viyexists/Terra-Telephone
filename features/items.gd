@@ -38,5 +38,9 @@ func stringifyCost(cost: int) -> String:
 
 ## Returns the price as a nicely formatted string
 func stringify_price(price: int, include_measure_word: bool = true) -> String:
+	return stringify_coins(price, true, include_measure_word)
+
+func stringify_coins(price: int, is_price: bool = false, include_measure_word: bool = false) -> String:
+	if (not is_price) and Global.infinite_coins: return "∞%s" % ("coins" if include_measure_word else "")
 	@warning_ignore("integer_division")
 	return "%d.%s%s" % [price / 100, str(price % 100).pad_zeros(2), (" coin" if abs(price) == 1.0 else " coins") if include_measure_word else ""]

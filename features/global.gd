@@ -56,10 +56,12 @@ var collectables:  Array[Dictionary] = [
 ]
 ## How many coins the player owns, stored as a int with the two decimal places moved up (100 is 1.00 and 1099 is 10.99)
 var coins: int = 0
+var infinite_coins: bool = false
 
 ## Seeds collected on the current stage
 var seeds_collected: int = 0
 var fake_seeds_collected: int = 0
+## Seeds needed to end the level
 var seeds_this_stage: int = 0
 
 @onready var screen_size: Vector2 = get_viewport().get_visible_rect().size
@@ -163,6 +165,7 @@ func load_new_scene_reset_seeds(scene_to_load: String, scene_came_from: Node) ->
 # Loads a new scene without resetting current seed and level seed count
 # Used for subareas
 func load_new_scene(scene_to_load: String, scene_came_from: Node) -> void:
+	print(coins)
 	_drop_parked()
 	var loading_screen: CanvasLayer = menus["loading_screen"].instantiate()
 	loading_screen.scene_to_change_to = scene_to_load
