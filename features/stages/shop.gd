@@ -50,10 +50,9 @@ func option_chosen(cur_option: ShopOption) -> void:
 ## Reroll shop items
 func _randomise_shop_items() -> void:
 	for option: ShopOption in options_container.get_children():
-		#var random_item: Array = Items.all_items.pick_random()
-		var random_item: Array = Items.all_items[5]
-		option.title = random_item[Items.NAME]
-		option.cost = random_item[Items.COST]
-		option.image = load(random_item[Items.IMAGE_PATH])
-		option.id = random_item[Items.ID]
+		var random_item: Array = Items.all_items.pick_random()
+		#option.title = random_item[Items.NAME]
+		#option.cost = random_item[Items.COST]
+		#option.image = load(random_item[Items.IMAGE_PATH])
+		option.id = range(len(Items.all_items)).pick_random()
 		option.update_option()

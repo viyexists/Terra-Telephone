@@ -1,6 +1,6 @@
 extends Node
 
-var player: CharacterBody2D
+var player: Player
 
 ## Is the player immune to damage? Used when the level ends so the player doesn't die when they finish.
 var player_immune: bool = false

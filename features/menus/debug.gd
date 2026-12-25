@@ -10,7 +10,24 @@ func _ready() -> void:
 		b.custom_minimum_size = Vector2(10,10)
 		b.text = '%s - %s' % [idx, level.name]
 		%LevelSelect.add_child(b)
+	for id: int in range(len(Items.all_items)):
+		var item: Array = Items.all_items[id]
+		print(item)
+		var b: Button = Button.new()
+		var i = TextureRect.new()
+		i.texture = load(Items.all_items[id][Items.IMAGE_PATH])
+		i.custom_maximum_size = Vector2(35, 35)
+		i.offset_transform_enabled = true
+		i.offset_transform_position = Vector2(2.5, 2.5)
+		b.custom_minimum_size = Vector2(40, 40)
+		b.connect("pressed", func() -> void: give_item(id))
+		b.add_child(i)
+		%Items.add_child(b)
 
+func give_item(id: int) -> void:
+	Items.buy(id, true)
+	Global.player.use_items()
+	print(id)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -22,8 +39,9 @@ func _load_level(level_idx: int, level_path: String)->void:
 	Global.current_stage = level_idx
 
 
-func _on_gotolevel_pressed() -> void:
-	%LevelSelectPanel.visible = not %LevelSelectPanel.visible
+#func _on_gotolevel_pressed() -> void:
+	##%LevelSelectPanel.visible = not %LevelSelectPanel.visible
+	#%GotoLevel.folded = not %GotoLevel.folded
 
 func _on_enter_shop_pressed() -> void:
 	Global.load_new_scene("res://features/stages/shop.tscn", self)

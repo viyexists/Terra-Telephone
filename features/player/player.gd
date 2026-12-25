@@ -49,13 +49,7 @@ func _ready() -> void:
 	$ArrowToBase.hide()
 	$SeedLabel.hide()
 	
-	# Applying the shop item effects
-	for item: int in Items.bought_items:
-		match Items.all_items[item][Items.ITEM_EFFECT]:
-			"slowness": speed /= 2
-			"super speed": speed *= 2
-			"inverted controls": is_controls_inverted = true
-			"increase max mana": Magic.update_max_mana(Magic.maxMana + 25)
+	use_items()
 	
 	# Subarea handling
 	if Global.pending_spawn != null:
@@ -237,3 +231,18 @@ func respawn() -> void:
 	$Sprite.position = Vector2.ZERO
 	$Sprite.rotation = 0
 	self.show()
+
+func clear_item_effects() -> void:
+	speed = 5.5
+	is_controls_inverted = 0
+	Magic.maxMana = 100
+
+func use_items() -> void:
+	clear_item_effects()
+	# Applying the shop item effects
+	for item: int in Items.bought_items:
+		match Items.all_items[item][Items.ITEM_EFFECT]:
+			"slowness": speed /= 2
+			"super speed": speed *= 2
+			"inverted controls": is_controls_inverted = true
+			"increase max mana": Magic.update_max_mana(Magic.maxMana + 25)

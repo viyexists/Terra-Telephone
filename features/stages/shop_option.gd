@@ -2,9 +2,9 @@ extends Control
 class_name ShopOption
 
 ## Cost of option in coins
-@export var cost: int
-@export var title: String
-@export var image: Texture2D
+#@export var cost: int
+#@export var title: String
+#@export var image: Texture2D
 @export var id: int
 @export var disabled: bool = false
 @onready var buy_button: Button = $Popup/Organizer/ButtonMargin/ButtonRow/Buy
@@ -22,13 +22,14 @@ func _ready() -> void:
 
 ## Updates the displayed state with its variables
 func update_option() -> void:
+	var item = Items.all_items[id]
 	# Set popup stuff
-	$Popup/Organizer/InfoList/Cost.text = "Cost: " + Items.stringifyCost(cost)
-	$Popup/Organizer/InfoList/Title.text = title
+	$Popup/Organizer/InfoList/Cost.text = "Cost: " + Items.stringifyCost(item[Items.COST])
+	$Popup/Organizer/InfoList/Title.text = item[Items.NAME]
 	$Popup/Organizer/InfoList/Effects.text = "Effect: " + Items.all_items[id][Items.ITEM_EFFECT]
 	
 	# Set main stuff
-	$Label.text = title
-	$ImageDisplay.texture = image
+	$Label.text = item[Items.NAME]
+	$ImageDisplay.texture = load(item[Items.IMAGE_PATH])
 	$Button.disabled = disabled
 	mouse_filter = Control.MOUSE_FILTER_STOP
