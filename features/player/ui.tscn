@@ -81,6 +81,19 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_myvbj"]
+bg_color = Color(0, 0, 0, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qvjvm"]
+bg_color = Color(0.95686275, 0.7921569, 0.58431375, 0.3647059)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 0)
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x1ru0"]
 bg_color = Color(0.95686275, 0.7921569, 0.58431375, 1)
 border_width_left = 3
@@ -295,6 +308,21 @@ grow_horizontal = 2
 grow_vertical = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(-0.473, -0.75)
+
+[node name="MagicCooldown" type="ProgressBar" parent="BottomLeftUI/HBoxContainer/Magic/Magic1" unique_id=280499086]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_myvbj")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qvjvm")
+max_value = 1.0
+step = 0.001
+fill_mode = 3
+show_percentage = false
 
 [node name="SwitchInstructions" type="TextureRect" parent="BottomLeftUI/HBoxContainer/Magic" unique_id=603195022]
 custom_maximum_size = Vector2(90, 100)

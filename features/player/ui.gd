@@ -36,9 +36,9 @@ func _ready() -> void:
 	add_child(advancement_delete_timer)
 
 func update_magic_icons() -> void:
-	print("updating")
 	# Set up the two icons for magic
 	if not Magic.unlocked: return
+	$BottomLeftUI/HBoxContainer/Magic.visible = true
 	var Magic1: TextureRect = $BottomLeftUI/HBoxContainer/Magic/Magic1/icon
 	var Magic2: TextureRect = $BottomLeftUI/HBoxContainer/Magic/Magic2/icon
 	Magic1.texture = null
@@ -58,8 +58,10 @@ func _process(_delta: float) -> void:
 		Global.player.toggle_base_arrow(true)
 
 	# TODO: This is unnecessary repetition every tick
-	$BottomLeftUI/HBoxContainer/Magic.visible = Magic.unlocked
+	#$BottomLeftUI/HBoxContainer/Magic.visible = Magic.unlocked
 	$BottomLeftUI/HBoxContainer/Radiation.value = Global.player_radiation
+	
+	%MagicCooldown.value = Magic.spell_in_slot(1)._cooldownTimer.time_left / Magic.spell_in_slot(1).cooldown
 	
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("show_items"):
