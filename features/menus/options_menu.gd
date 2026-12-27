@@ -5,6 +5,20 @@ var config: ConfigFile = ConfigFile.new()
 @onready var volume_label: Label = $MenuBackground/DashedBorder/SettingsBackground/GeneralPage/SettingKeys/Volume
 @onready var volume_slider: HSlider = $MenuBackground/DashedBorder/SettingsBackground/GeneralPage/SettingValues/Volume
 
+enum Pages {
+	General,
+	Controls,
+}
+@onready var SECTION_BUTTONS: Dictionary[Pages, Button] = {
+	Pages.General: $General,
+	Pages.Controls: $Controls,
+}
+@onready var SECTION_PAGES: Dictionary[Pages, HBoxContainer] = {
+	Pages.General: %GeneralPage,
+	Pages.Controls: %ControlsPage,
+}
+var current_page: Pages
+
 # Settings
 var MASTER_VOLUME_BUS_INDEX: int = AudioServer.get_bus_index("Master")
 var MASTER_VOLUME: float = db_to_linear(AudioServer.get_bus_volume_db(MASTER_VOLUME_BUS_INDEX)) * 100
@@ -15,6 +29,8 @@ func _ready() -> void:
 	volume_slider.value = MASTER_VOLUME
 	for button in get_tree().get_nodes_in_group("BindButtons"):
 		button.connect("bind_changed", _on_bind_changed)
+	
+	set_page(Pages.General)
 
 func _on_close_button_pressed() -> void:
 	self.queue_free()
@@ -58,18 +74,29 @@ func load_settings() -> void:
 	# TODO: Load controls
 
 
+func unset_page(page: Pages) -> void:
+	SECTION_PAGES[page].visible = false
+	SECTION_BUTTONS[page].button_pressed = false
+	SECTION_BUTTONS[page].position.y = 49
+
+func set_page(page: Pages) -> void:
+	current_page = page
+	
+	SECTION_PAGES[page].visible = true
+	SECTION_BUTTONS[page].button_pressed = true
+	SECTION_BUTTONS[page].position.y += 10
+
+func goto_page(page: Pages) -> void:
+	if current_page == page:
+		return
+	unset_page(current_page)
+	set_page(page)
+
 func _on_general_button_pressed() -> void:
-	get_tree().set_group("Pages", "visible", false)
-	get_tree().set_group("PageButtons", "button_pressed", false)
-	%GeneralPage.visible = true
-	$General.button_pressed = true
+	goto_page(Pages.General)
 
 func _on_controls_button_pressed() -> void:
-	get_tree().set_group("Pages", "visible", false)
-	get_tree().set_group("PageButtons", "button_pressed", false)
-	%ControlsPage.visible = true
-	$Controls.button_pressed = true
-
+	goto_page(Pages.Controls)
 
 func _on_bind_changed() -> void:
 	save_settings()
