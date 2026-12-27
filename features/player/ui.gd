@@ -36,23 +36,18 @@ func _ready() -> void:
 	add_child(advancement_delete_timer)
 
 func update_magic_icons() -> void:
+	print("updating")
 	# Set up the two icons for magic
 	if not Magic.unlocked: return
 	var Magic1: TextureRect = $BottomLeftUI/HBoxContainer/Magic/Magic1/icon
 	var Magic2: TextureRect = $BottomLeftUI/HBoxContainer/Magic/Magic2/icon
 	Magic1.texture = null
 	Magic2.texture = null
-	var Slot1: String = ""
-	var Slot2: String = ""
-	for spell: String in Magic.spells:
-		if Magic.spells[spell].slot == 1:
-			Slot1 = spell
-		elif Magic.spells[spell].slot == 2:
-			Slot2 = spell
-	if not Slot1.is_empty():
-		Magic1.texture = load(Magic.spells[Slot1].icon)
-	if not Slot2.is_empty():
-		Magic2.texture = load(Magic.spells[Slot2].icon)
+	for spell: Magic.Spell in Magic.spells.values():
+		if spell.slot == 1:
+			Magic1.texture = load(spell.icon)
+		elif spell.slot == 2:
+			Magic2.texture = load(spell.icon)
 
 func _process(_delta: float) -> void:
 	coins_label.text = "Coins: " + Items.stringify_coins(Global.coins)

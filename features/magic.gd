@@ -10,21 +10,55 @@ signal max_mana_update
 # These TODOs are listed within `docs/Magic.md` as well,
 # If you've completed any of them, please update the TODO items accordingly
 
-# "NAME": {"icon": path, "cooldown": float, "unlocked": bool, "slot": int}
+class Spell:
+	var icon: String
+	var function: Callable
+	var mana: int
+	## In seconds
+	var cooldown: float
+	var check_castable: Callable
+	var unlocked: bool
+	var slot: int
+	
+	var _cooldownTimer: Timer = Timer.new()
+	
+	func _init(_icon: String, _function: Callable, _mana: int, _cooldown: float, _check_castable: Callable = func():return true, _unlocked: bool = false, _slot: int = 0) -> void:
+		self.icon = _icon
+		self.function = _function
+		self.mana = _mana
+		self.cooldown = _cooldown
+		self.check_castable = _check_castable
+		self.unlocked = _unlocked
+		self.slot = _slot
+		
+		self._cooldownTimer.wait_time = self.cooldown
+		self._cooldownTimer.one_shot = true
+
+func new_spell(_icon: String, _function: Callable, _mana: int, _cooldown: float, _check_castable: Callable = func():return true, _unlocked: bool = false, _slot: int = 0) -> Spell:
+	var spell = Spell.new(_icon, _function, _mana, _cooldown, _check_castable, _unlocked, _slot)
+	add_child(spell._cooldownTimer)
+	return spell
+
+
 # Slots which are not [1, 2] aren't usable in game
 # Players can only hold two spells at once
 # Other spells are just...in inventory i guess
-# Please put the slot as 0 initially, otherwise it will probably break grimoire collection
-var spells: Dictionary[String, Variant] = {
-	"Turn Oranges into Apples": {
-		"icon": "res://assets/custom/orangetoappleicon.png",
-		"cooldown": 2.0, # seconds
-		"unlocked": false,
-		"slot": 0,
-		"function": TurnOrangeTreesIntoAppleTrees,
-		"mana": 5
-	}
+# Don't modify the slot field as it can mess up grimoir collection
+var spells: Dictionary[String, Spell] = {
+	"Turn Oranges into Apples": new_spell(
+		"res://assets/custom/orangetoappleicon.png",
+		TurnOrangeTreesIntoAppleTrees,
+		5,
+		2.0,
+		TurnOrangeTreesIntoAppleTreesCheck
+	),
 }
+
+## Returns the spell in a given slot
+func spell_in_slot(slot: int):
+	for spell: Spell in spells.values():
+		if spell.slot == slot:
+			return spell
 
 var mana: float = 100.0
 var maxMana: float = 100.0
@@ -37,24 +71,28 @@ var unlocked: bool = false
 
 # Literally just unlocks it in there this did not need a separate function
 # But conventions from `coin.gd` made me do it
-func collect_grimoire(spell: String) -> void:
-	if spells[spell].unlocked: return
+func collect_grimoire(spell_name: String) -> void:
+	var spell: Spell = spells[spell_name]
+	if spell.unlocked: return
 	var highestSlot: int = -INF
-	for spellf in spells.values(): # spell was already used so i just labeled it spellf
+	for spellf: Spell in spells.values(): # spell was already used so i just labeled it spellf
 		if spellf.slot > highestSlot:
 			highestSlot = spellf.slot
 	highestSlot += 1
-	spells[spell].unlocked = true
-	spells[spell].slot = highestSlot
+	spell.unlocked = true
+	spell.slot = highestSlot
 	unlocked = true
 	magic_update.emit()
 
 # Actions for magic
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("activate_magic"):
-		for spell: String in spells:
-			if spells[spell].slot == 1 and spells[spell].unlocked:
-				spells[spell].function.call()
+		var spell = spell_in_slot(1)
+		if spell.unlocked:
+			cast_spell(spell)
+		#for spell: String in spells:
+			#if spells[spell].slot == 1 and spells[spell].unlocked:
+				#cast_spell(spell)
 	
 	if event.is_action_pressed("switch_magic"):
 		print("switched")
@@ -70,26 +108,39 @@ func _process(dt: float) -> void:
 	mana = min(mana + 0.5 * (1.0 + experience) * dt, maxMana)
 	mana_update.emit()
 
-# Spell that turns the nearest orange tree into an apple tree
-func TurnOrangeTreesIntoAppleTrees() -> void:
-	if not spells["Turn Oranges into Apples"].unlocked: return
-	if not is_instance_valid(spells["Turn Oranges into Apples"].get("cooldownTimer")):
-		var timer: Timer = Timer.new()
-		timer.wait_time = spells["Turn Oranges into Apples"]["cooldown"]
-		timer.one_shot = true
-		add_child(timer)
-		spells["Turn Oranges into Apples"]["cooldownTimer"] = timer
-	if spells["Turn Oranges into Apples"]["cooldownTimer"].is_stopped():
-		if mana < spells["Turn Oranges into Apples"].mana and not infinite_mana: return
+## Same as cast_spell but uses the name instead of the object
+func cast_spell_by_name(spell_name: String) -> void:
+	var spell = spells[spell_name]
+	cast_spell(spell)
+
+func cast_spell(spell: Spell) -> void:
+	if not spell.unlocked:
+		return
+	var not_on_cooldown = spell._cooldownTimer.is_stopped()
+	var enough_mana = mana >= spell.mana
+	var castable = spell.check_castable.call()
+	print(not_on_cooldown, spell._cooldownTimer.time_left, enough_mana, castable)
+	if not_on_cooldown and enough_mana and castable:
+		mana -= spell.mana * (1.0 - experience)
+		mana_update.emit()
+		spell._cooldownTimer.start()
+		
+		spell.function.call()
+
+func TurnOrangeTreesIntoAppleTreesCheck() -> bool:
 		var nearest: Array = get_nearest_in_group_from_player("orange_tree")
 		var orange_tree: Node2D = nearest[0] # node
 		var closest_distance: float = nearest[1] # distance
-		if orange_tree == null: return
-		if closest_distance > (400.0 * 400.0): return  # compensate for squared distance
+		if orange_tree == null: return false
+		if closest_distance > (400.0 * 400.0): return false # compensate for squared distance
+		
+		return true
+
+# Spell that turns the nearest orange tree into an apple tree
+func TurnOrangeTreesIntoAppleTrees() -> void:
+		var nearest: Array = get_nearest_in_group_from_player("orange_tree")
+		var orange_tree: Node2D = nearest[0] # node
 		orange_tree.add_to_group("changing")
-		mana -= spells["Turn Oranges into Apples"].mana * (1.0 - experience) # Subtract some mana
-		mana_update.emit()
-		spells["Turn Oranges into Apples"]["cooldownTimer"].start()
 
 		var initial_tree_position: Vector2 = orange_tree.global_position
 		var shake_duration: float = 3

@@ -47,18 +47,17 @@ func _on_enter_shop_pressed() -> void:
 	Global.load_new_scene("res://features/stages/shop.tscn", self)
 
 func _on_infinity_money_pressed() -> void:
-	Global.infinite_coins = $MenuBackground2/DashedBorder/Contents/InfinityMoney.button_pressed
+	Global.infinite_coins = $MenuBackground2/DashedBorder/Contents/HFlowContainer/VFlowContainer/InfinityMoney.button_pressed
 
 
 func _on_end_level_pressed() -> void:
 	Global.seeds_collected = Global.seeds_this_stage
 
-
 func _on_infinite_mana_pressed() -> void:
-	Magic.infinite_mana = $MenuBackground2/DashedBorder/Contents/InfinityMana.button_pressed
+	Magic.infinite_mana = $MenuBackground2/DashedBorder/Contents/HFlowContainer/VFlowContainer/InfinityMana.button_pressed
 	Magic.update_max_mana(Magic.maxMana)
 
 
 func _on_god_mode_pressed() -> void:
-	Global.player_immune = $MenuBackground2/DashedBorder/Contents/GodMode.button_pressed
+	Global.player_immune = $MenuBackground2/DashedBorder/Contents/HFlowContainer/VFlowContainer/GodMode.button_pressed
 	
