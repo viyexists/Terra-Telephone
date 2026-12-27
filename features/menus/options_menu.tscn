@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c045v4cyyogtv" path="res://assets/terra-derived/ui/stitchedninebox.png" id="2_2ium1"]
 [ext_resource type="Texture2D" uid="uid://e0lvshv46ea0" path="res://assets/terra-derived/ui/primarystitchedninebox.png" id="2_ibmnm"]
 [ext_resource type="Texture2D" uid="uid://b6wjxqfchcidy" path="res://assets/terra_assets/sprites/ui/exit.webp" id="3_ibmnm"]
+[ext_resource type="Script" uid="uid://ctolt62lbk822" path="res://features/menus/input_remap_button.gd" id="4_8o5lg"]
 [ext_resource type="Theme" uid="uid://cf7i3mwrbf3hp" path="res://features/terra_theme.tres" id="4_tqig7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r3ave"]
@@ -100,7 +101,8 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_tqig7")
 
-[node name="SettingsPage" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground" unique_id=1956764822]
+[node name="GeneralPage" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground" unique_id=1956764822 groups=["Pages"]]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,30 +115,304 @@ grow_horizontal = 2
 grow_vertical = 2
 alignment = 1
 
-[node name="SettingKeys" type="VBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/SettingsPage" unique_id=755156677]
+[node name="SettingKeys" type="VBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/GeneralPage" unique_id=755156677]
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 size_flags_horizontal = 10
 
-[node name="Volume" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/SettingsPage/SettingKeys" unique_id=406863688]
+[node name="Volume" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/GeneralPage/SettingKeys" unique_id=406863688]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
 text = "Volume"
 
-[node name="SettingValues" type="VBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/SettingsPage" unique_id=2141772046]
+[node name="SettingValues" type="VBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/GeneralPage" unique_id=2141772046]
 custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
 size_flags_horizontal = 2
 size_flags_vertical = 3
 
-[node name="Volume" type="HSlider" parent="MenuBackground/DashedBorder/SettingsBackground/SettingsPage/SettingValues" unique_id=473395866]
+[node name="Volume" type="HSlider" parent="MenuBackground/DashedBorder/SettingsBackground/GeneralPage/SettingValues" unique_id=473395866]
 layout_mode = 2
 size_flags_vertical = 1
 theme = ExtResource("4_tqig7")
 tick_count = 10
 ticks_on_borders = true
 ticks_position = 3
+
+[node name="ControlsPage" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground" unique_id=1735429111 groups=["Pages"]]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 10.0
+offset_top = 9.0
+offset_right = 714.0
+offset_bottom = 346.0
+alignment = 1
+
+[node name="SettingKeys" type="VBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage" unique_id=1654033231]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="MoveUp" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=195433766]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Move up"
+
+[node name="MoveDown" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=1323614602]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Move down"
+
+[node name="MoveLeft" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=228597533]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Move left"
+
+[node name="MoveRight" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=1555737634]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Move right"
+
+[node name="Pause" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=1891134424]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Pause"
+
+[node name="Attack" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=1112363998]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Attack"
+
+[node name="ShowInventory" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=1755758513]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Open inventory"
+
+[node name="UseMagic" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=348394415]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Use magic"
+
+[node name="SwitchMagic" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=1833723451]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Switch magic"
+
+[node name="Interact" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=759202925]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Interact"
+
+[node name="Sprint" type="Label" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingKeys" unique_id=1099446708]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5764706, 0.34509805, 0.17254902, 1)
+text = "Sprint"
+
+[node name="SettingValues" type="VBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage" unique_id=650259481]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 3
+
+[node name="MoveUp" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=1542191792]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/MoveUp" unique_id=137370203 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "up"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="InputRemapButton" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/MoveUp" unique_id=2129869840 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+script = ExtResource("4_8o5lg")
+action = "up"
+action_event_index = 1
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="MoveDown" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=1620042498]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/MoveDown" unique_id=896983881 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "down"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="InputRemapButton" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/MoveDown" unique_id=127836488 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+script = ExtResource("4_8o5lg")
+action = "down"
+action_event_index = 1
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="MoveLeft" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=657168888]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/MoveLeft" unique_id=1510468142 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "left"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="InputRemapButton" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/MoveLeft" unique_id=1310947407 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+script = ExtResource("4_8o5lg")
+action = "left"
+action_event_index = 1
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="MoveRight" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=1943039289]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/MoveRight" unique_id=1645392883 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "right"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="InputRemapButton" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/MoveRight" unique_id=337500912 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+script = ExtResource("4_8o5lg")
+action = "right"
+action_event_index = 1
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="Pause" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=987054605]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/Pause" unique_id=1513977287 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "pause"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="InputRemapButton" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/Pause" unique_id=1028833501 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+script = ExtResource("4_8o5lg")
+action = "pause"
+action_event_index = 1
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="Attack" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=1160809198]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/Attack" unique_id=1280475918 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "attack"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="OpenInventory" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=1575454592]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/OpenInventory" unique_id=1112757409 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "show_items"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="UseMagic" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=1407721201]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/UseMagic" unique_id=1350428834 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "activate_magic"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="InputRemapButton3" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/UseMagic" unique_id=1265783666 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "activate_magic"
+action_event_index = 1
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="SwitchMagic" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=377179211]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/SwitchMagic" unique_id=848391358 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "switch_magic"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="Interact" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=452159287]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/Interact" unique_id=2137012360 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "interact"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
+
+[node name="Sprint" type="HBoxContainer" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues" unique_id=1476172189]
+layout_mode = 2
+
+[node name="InputRemapButton2" type="Button" parent="MenuBackground/DashedBorder/SettingsBackground/ControlsPage/SettingValues/Sprint" unique_id=1876359167 groups=["BindButtons"]]
+custom_minimum_size = Vector2(40, 20)
+layout_mode = 2
+theme = ExtResource("4_tqig7")
+toggle_mode = true
+script = ExtResource("4_8o5lg")
+action = "sprint"
+metadata/_custom_type_script = "uid://ctolt62lbk822"
 
 [node name="TitleBar" type="NinePatchRect" parent="MenuBackground/DashedBorder" unique_id=456473353]
 custom_minimum_size = Vector2(0, 80)
@@ -181,5 +457,42 @@ icon = ExtResource("3_ibmnm")
 icon_alignment = 1
 expand_icon = true
 
-[connection signal="value_changed" from="MenuBackground/DashedBorder/SettingsBackground/SettingsPage/SettingValues/Volume" to="." method="_on_volume_slider_value_changed"]
+[node name="General" type="Button" parent="." unique_id=1917405749 groups=["PageButtons"]]
+layout_mode = 0
+offset_left = 237.0
+offset_top = 49.0
+offset_right = 343.0
+offset_bottom = 100.0
+theme_override_constants/icon_max_width = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_8o5lg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cq8b0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ibmnm")
+theme_override_styles/focus = SubResource("StyleBoxFlat_cq8b0")
+toggle_mode = true
+button_pressed = true
+text = "General"
+icon_alignment = 1
+expand_icon = true
+
+[node name="Controls" type="Button" parent="." unique_id=18811360 groups=["PageButtons"]]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 49.0
+offset_right = 464.0
+offset_bottom = 100.0
+theme_override_constants/icon_max_width = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_8o5lg")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_cq8b0")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ibmnm")
+theme_override_styles/focus = SubResource("StyleBoxFlat_cq8b0")
+toggle_mode = true
+text = "Controls"
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="value_changed" from="MenuBackground/DashedBorder/SettingsBackground/GeneralPage/SettingValues/Volume" to="." method="_on_volume_slider_value_changed"]
 [connection signal="pressed" from="CloseButton" to="." method="_on_close_button_pressed"]
+[connection signal="pressed" from="General" to="." method="_on_general_button_pressed"]
+[connection signal="pressed" from="Controls" to="." method="_on_controls_button_pressed"]

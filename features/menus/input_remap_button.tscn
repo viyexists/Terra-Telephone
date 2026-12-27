@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dlqn3cowewr66"]
+
+[ext_resource type="Script" uid="uid://ctolt62lbk822" path="res://features/menus/input_remap_button.gd" id="1_m3gct"]
+
+[node name="InputRemapButton" type="Button" unique_id=947500342]
+custom_minimum_size = Vector2(40, 20)
+offset_right = 40.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 20
+toggle_mode = true
+script = ExtResource("1_m3gct")
