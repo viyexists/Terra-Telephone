@@ -7,7 +7,11 @@ class_name UI
 # Inventory elements
 @onready var inventory: MarginContainer = $Inventory
 @onready var inventory_items: HBoxContainer = $Inventory/DashedBorder/Contents/Items
-var advancement_delete_timer: Timer
+#var advancement_delete_timer: Timer
+
+var notifications: Array[NotificationPopup.Notification] = []
+var notification_timer: Timer
+var notifier_busy = false
 
 func _ready() -> void:
 	Items.item_bought.connect(_add_item_to_inventory)
@@ -30,10 +34,10 @@ func _ready() -> void:
 		_add_item_to_inventory(item)
 	
 	# Advancements stuff
-	advancement_delete_timer = Timer.new()
-	advancement_delete_timer.one_shot = true
-	advancement_delete_timer.timeout.connect(func(): $Notifications/Achievements.visible = false)
-	add_child(advancement_delete_timer)
+	notification_timer = Timer.new()
+	notification_timer.one_shot = true
+	notification_timer.timeout.connect(hide_notification)
+	add_child(notification_timer)
 
 func update_magic_icons() -> void:
 	# Set up the two icons for magic
@@ -61,7 +65,9 @@ func _process(_delta: float) -> void:
 	#$BottomLeftUI/HBoxContainer/Magic.visible = Magic.unlocked
 	$BottomLeftUI/HBoxContainer/Radiation.value = Global.player_radiation
 	
-	%MagicCooldown.value = Magic.spell_in_slot(1)._cooldownTimer.time_left / Magic.spell_in_slot(1).cooldown
+	var active_spell = Magic.spell_in_slot(1)
+	if active_spell:
+		%MagicCooldown.value = active_spell._cooldownTimer.time_left / active_spell.cooldown
 	
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("show_items"):
@@ -84,14 +90,38 @@ func _create_inventory_item(id: int) -> void:
 	t.id = id
 	inventory_items.add_child(t)
 
-func show_advancement(title: String, description: String) -> void:
-	$Notifications/Achievements/Title.text = title
-	$Notifications/Achievements/Description.text = description
-	$Notifications/Achievements.visible = true
+func new_notification(title: String, description: String, icon: String = "") -> void:
+	notifications.push_back(NotificationPopup.Notification.new(title, description, icon))
+	if not notifier_busy:
+		show_notification()
+
+func show_notification() -> void:
+	notifier_busy = true
+	$Notifications.add_child(notifications[0].get_popup())
+	var tween = create_tween()
+	tween.tween_property($Notifications, "position", Vector2(0.0, 0.0), 0.5)
+	tween.tween_callback(notification_timer.start)
+func hide_notification() -> void:
+	var tween = create_tween()
+	tween.tween_property($Notifications, "position", Vector2(0.0, -100.0), 0.5)
+	tween.tween_callback(func():
+		$Notifications.remove_child($Notifications.get_child(0))
+		notifications.pop_front()
+		if notifications.is_empty():
+			notifier_busy = false
+		else:
+			show_notification()
+	)
 	
-	print("Showing advancement")
-	
-	advancement_delete_timer.start(3.0)
+
+#func show_advancement(title: String, description: String) -> void:
+	#$Notifications/Achievements/Title.text = title
+	#$Notifications/Achievements/Description.text = description
+	#$Notifications/Achievements.visible = true
+	#
+	#print("Showing advancement")
+	#
+	#advancement_delete_timer.start(3.0)
 
 func update_max_mana() -> void:
 	var max_mana = Magic.maxMana

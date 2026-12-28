@@ -139,7 +139,7 @@ Broken things
 - [ ] Balloon cutscene with ratticus and lore in between levels
 - [ ] Fix Z levels for mountains and enemies (see: [FORGETDONTREADME](FORGETDONTREADME.md))
 - [x] Collected seed sprite so the player knows which seeds are collected
-- [ ] ADDING JOHN INTO THE GAME >:(
+- [x] ADDING JOHN INTO THE GAME >:(
 - [ ] More sound effects specifically enemy, attack, envirnonmental
 - [ ] MORE MUSIC
 - [ ] add some tidbits of lore here and there in every level via dialogue manager :D

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://vlv7vlgnmik3"]
+
+[ext_resource type="Script" uid="uid://dlfw38n054c8q" path="res://features/player/notification.gd" id="1_v0qae"]
+[ext_resource type="Theme" uid="uid://bslva4sc3tbty" path="res://features/main_theme.tres" id="2_yuflq"]
+[ext_resource type="Texture2D" uid="uid://e0lvshv46ea0" path="res://assets/terra-derived/ui/primarystitchedninebox.png" id="3_wou4b"]
+[ext_resource type="Texture2D" uid="uid://l88as5yq73ko" path="res://assets/terra_assets/sprites/level/Daisy.webp" id="4_yuflq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wou4b"]
+
+[node name="PanelContainer" type="PanelContainer" unique_id=1768176124]
+custom_minimum_size = Vector2(500, 70)
+offset_right = 500.0
+offset_bottom = 70.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_wou4b")
+script = ExtResource("1_v0qae")
+
+[node name="Notification" type="NinePatchRect" parent="." unique_id=2124498338]
+layout_mode = 2
+theme = ExtResource("2_yuflq")
+texture = ExtResource("3_wou4b")
+patch_margin_left = 24
+patch_margin_top = 24
+patch_margin_right = 24
+patch_margin_bottom = 24
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Notification" unique_id=708574774]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 17.0
+offset_top = -28.0
+offset_right = 236.0
+offset_bottom = 26.0
+grow_vertical = 2
+theme_override_constants/separation = 9
+
+[node name="Icon" type="TextureRect" parent="Notification/HBoxContainer" unique_id=296399861]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 6)
+texture = ExtResource("4_yuflq")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Notification/HBoxContainer" unique_id=1376771196]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="Title" type="Label" parent="Notification/HBoxContainer/VBoxContainer" unique_id=1805030297]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Tomato Tomoto"
+
+[node name="Description" type="Label" parent="Notification/HBoxContainer/VBoxContainer" unique_id=291649478]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Shoot a tomato"

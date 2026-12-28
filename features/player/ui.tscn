@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://t81xvfhk5jop" path="res://assets/custom/switch.png" id="4_jq3q8"]
 [ext_resource type="Texture2D" uid="uid://e0lvshv46ea0" path="res://assets/terra-derived/ui/primarystitchedninebox.png" id="6_bi6es"]
 [ext_resource type="Texture2D" uid="uid://c045v4cyyogtv" path="res://assets/terra-derived/ui/stitchedninebox.png" id="7_7cbvk"]
-[ext_resource type="Theme" uid="uid://bslva4sc3tbty" path="res://features/main_theme.tres" id="7_k6e2d"]
 [ext_resource type="PackedScene" uid="uid://cnmj7v5rihkvk" path="res://features/menus/debug.tscn" id="8_bi6es"]
 
 [sub_resource type="Gradient" id="Gradient_7guks"]
@@ -424,31 +423,8 @@ offset_right = 719.0
 offset_bottom = 351.0
 
 [node name="Notifications" type="CenterContainer" parent="." unique_id=2100254487]
+offset_top = -100.0
 offset_right = 1152.0
-offset_bottom = 100.0
-
-[node name="Achievements" type="Panel" parent="Notifications" unique_id=928448490]
-visible = false
-custom_minimum_size = Vector2(500, 70)
-layout_mode = 2
-theme = ExtResource("7_k6e2d")
-
-[node name="Title" type="Label" parent="Notifications/Achievements" unique_id=794192473]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 1.0
-offset_right = 173.0
-offset_bottom = 35.0
-theme_override_font_sizes/font_size = 28
-text = "Tomato Tomoto"
-
-[node name="Description" type="Label" parent="Notifications/Achievements" unique_id=248131532]
-layout_mode = 0
-offset_left = 9.0
-offset_top = 32.0
-offset_right = 164.0
-offset_bottom = 54.0
-text = "Shoot a tomato"
 
 [node name="Debug" parent="." unique_id=701533747 instance=ExtResource("8_bi6es")]
 visible = false

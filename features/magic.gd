@@ -81,6 +81,9 @@ func collect_grimoire(spell_name: String) -> void:
 	spell.slot = highestSlot
 	unlocked = true
 	magic_update.emit()
+	
+	var ui: UI = Global.player.get_node("UI")
+	ui.new_notification("New spell unlocked!", spell_name, "res://assets/custom/grimoire_temp.png")
 
 # Actions for magic
 func _input(event: InputEvent) -> void:

@@ -21,7 +21,6 @@ func _ready() -> void:
 	base.connect('end_stage', _on_base_end_stage)
 	Global.player_radiation = 0.0
 	Global.seeds_collected = 0
-	Magic.collect_grimoire("Turn Oranges into Apples")
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

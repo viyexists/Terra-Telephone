@@ -111,7 +111,7 @@ func trigger_achievement(title: String, description: String) -> void:
 	var current = get_tree().current_scene
 	if player:
 		var ui = player.get_node("UI")
-		ui.show_advancement(title, description)
+		ui.new_notification("ACHEIVEMENT!! " + title, description)
 
 ## Checks whether or not this achievement has already been awarded
 func has_achievement(title: String, description: String) -> bool:
