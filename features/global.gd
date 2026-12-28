@@ -55,7 +55,7 @@ var levels: Array[Dictionary] = [
 	# Feel free to move the Kiev Oblast level further down, it's a little bit long
 ]
 
-var collectables:  Array[Dictionary] = [
+var collectables: Array[Dictionary] = [
 	{"name": "Yaoi Simulation", "icon": "uid://ub6e0k7wd2nf", "unlocked": false},
 	{"name": "Lemion Industries Subsidiary Poster", "icon": "uid://do7evm8rt3rpo", "unlocked": false},
 	{"name": "Niko Owl", "icon": "uid://d3y27cbbfsif8", "unlocked": false},
