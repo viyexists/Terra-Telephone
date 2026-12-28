@@ -855,6 +855,7 @@ flip_h = true
 polygon = PackedVector2Array(2713.7322, -3805.064, 2814.649, -4206.2383, 2909.5544, -4678.545, 2859.7588, -5090.798, 2529.679, -5454.369, 2209.087, -6131.8755, 2015.1212, -6657.119, 2017.9484, -6956.714, 2104.5273, -6956.9453, 2213.0178, -6476.6343, 2377.167, -6087.625, 2562.4106, -5653.95, 2955.7097, -5084.9326, 3092.77, -4546.023, 2846.4963, -3724.5674, 2678.4106, -3494.0632, 2546.9126, -3550.2617)
 
 [node name="Screenshot20261221204505" type="Sprite2D" parent="." unique_id=999798885]
+visible = false
 position = Vector2(3126.5005, -2187.6006)
 scale = Vector2(0.531472, 0.58764046)
 texture = ExtResource("20_yeyp3")
@@ -862,12 +863,9 @@ texture = ExtResource("20_yeyp3")
 [node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("20_1kicc")]
 position = Vector2(2715, -2172)
 scale = Vector2(3.974, 4.91)
-id = 2
 
-[node name="collectable_template2" parent="." unique_id=1660361764 instance=ExtResource("20_1kicc")]
-position = Vector2(2715, -2172)
-scale = Vector2(3.974, 4.91)
-id = 2
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collectable_template" unique_id=539100505]
+polygon = PackedVector2Array(-20.634094, -23.625275, 36.99048, -21.792267, 51.585327, 0.81466675, 26.170166, 21.99591, -28.183167, 25.050903, -51.08203, 5.7026367, -44.53949, -17.718964)
 
 [connection signal="end_stage" from="Base" to="." method="_on_base_end_stage"]
 [connection signal="end_stage" from="Player" to="." method="_on_player_end_stage"]

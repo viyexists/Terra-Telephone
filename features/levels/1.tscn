@@ -17,8 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://chfgf0hbq3770" path="res://features/interactables/coin.tscn" id="13_s6eo5"]
 [ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="14_0irvv"]
 [ext_resource type="Texture2D" uid="uid://bs4wahqotuhr" path="res://assets/terra_assets/sprites/level/Rock1.webp" id="17_rkrpj"]
-[ext_resource type="Script" uid="uid://bm2bf8uut8gn5" path="res://features/levels/collectable_template.gd" id="18_skc0g"]
-[ext_resource type="Texture2D" uid="uid://d3y27cbbfsif8" path="res://assets/custom/E09V59WQY1E-U0A0HQ4TYJX-d92c1c5b1aeb-512.jpg" id="19_rkrpj"]
+[ext_resource type="PackedScene" uid="uid://cv3sgxweoch0i" path="res://features/interactables/collectable_template.tscn" id="18_uml5t"]
 
 [node name="1" type="Node2D" unique_id=296359183 node_paths=PackedStringArray("player", "base")]
 y_sort_enabled = true
@@ -715,22 +714,11 @@ position = Vector2(3433, -3255.0005)
 scale = Vector2(2.076842, 2.3235295)
 texture = ExtResource("17_rkrpj")
 
-[node name="collectable_template" type="StaticBody2D" parent="." unique_id=452527927]
-position = Vector2(3433, -3255.0005)
-scale = Vector2(2.076842, 2.3235295)
-script = ExtResource("18_skc0g")
-id = 3
+[node name="collectable_template2" parent="." unique_id=1154128681 instance=ExtResource("18_uml5t")]
+position = Vector2(3574.9998, -3972.9998)
+id = 2
 
-[node name="Area2D" type="Area2D" parent="collectable_template" unique_id=606533904]
-scale = Vector2(0.9999998, 0.9999999)
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collectable_template/Area2D" unique_id=1181651141]
-scale = Vector2(1.0000002, 1.0000001)
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collectable_template2" unique_id=1181651141]
+position = Vector2(-68.372925, 309.01233)
+scale = Vector2(0.99999994, 0.99999994)
 polygon = PackedVector2Array(-112.67114, -404.55664, 161.30249, -398.53137, 183.45154, -265.97437, 66.44702, -246.177, -95.337036, -248.32886)
-
-[node name="E09v59wqy1eU0a0hq4tyjxD92c1c5b1Aeb512" type="Sprite2D" parent="collectable_template/Area2D" unique_id=1089839496]
-position = Vector2(26.96408, -328.37955)
-scale = Vector2(0.329782, 0.28565073)
-texture = ExtResource("19_rkrpj")
-
-[connection signal="body_entered" from="collectable_template/Area2D" to="collectable_template" method="_on_area_2d_body_entered"]

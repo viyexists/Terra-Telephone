@@ -730,14 +730,18 @@ texture = ExtResource("26_wwp2j")
 [node name="Coin" parent="." unique_id=811145582 instance=ExtResource("4_sqhbv")]
 position = Vector2(21347, 2670)
 
-[node name="KreskaArt20261221213732V1_6_96" type="Sprite2D" parent="." unique_id=917114055]
-position = Vector2(11273, 12570)
-scale = Vector2(0.48788965, 0.54652953)
-texture = ExtResource("29_j1yqm")
-
 [node name="Enemies" type="Node2D" parent="." unique_id=298669649]
 
 [node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("16_wwp2j")]
 position = Vector2(10928, 12607.001)
 scale = Vector2(3.318, 3.714)
-id = 7
+id = 6
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collectable_template" unique_id=315379974]
+polygon = PackedVector2Array(-57.86621, 16.424072, -57.56494, -33.926025, 121.15723, -30.425781, 100.36157, 44.156982)
+
+[node name="KreskaArt20261221213732V1_6_96" type="Sprite2D" parent="." unique_id=917114055]
+visible = false
+position = Vector2(11273, 12570)
+scale = Vector2(0.48788965, 0.54652953)
+texture = ExtResource("29_j1yqm")

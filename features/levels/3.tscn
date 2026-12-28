@@ -1064,15 +1064,18 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("20_bwm3t")]
-position = Vector2(-4181.9995, -624.00006)
+position = Vector2(-3730.0002, -629)
 scale = Vector2(3.667, 4.104)
-constant_linear_velocity = Vector2(0.05, 0)
-id = 4
+id = 3
 
 [node name="913PadSawdL_Sl1500" type="Sprite2D" parent="collectable_template" unique_id=1968808396]
-position = Vector2(98.44556, -11.208572)
+visible = false
+position = Vector2(0.5454941, 4.7683716e-06)
 scale = Vector2(0.07462214, 0.053735375)
 texture = ExtResource("21_n7ipw")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collectable_template" unique_id=1719190231]
+polygon = PackedVector2Array(-39.814514, -43.615982, 49.631897, -44.103317, 43.632446, 46.052628, -46.359314, 43.372314)
 
 [connection signal="finished" from="Backgrouond/ColorRect/AudioStreamPlayer" to="IntroDialogue" method="_on_audio_stream_player_finished"]
 [connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]

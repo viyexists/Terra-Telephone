@@ -297,9 +297,12 @@ area = "uid://cku4i5ht3xt26"
 areaName = "the PIT"
 
 [node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("15_u6hfv")]
-position = Vector2(17055, -754.0001)
+position = Vector2(17413, -812)
 scale = Vector2(3.62, 4.054)
-id = 6
+id = 5
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collectable_template" unique_id=2024174004]
+polygon = PackedVector2Array(-34.80664, 44.40059, -36.464355, -46.62062, 42.265137, -44.893936, 39.226074, 45.880615)
 
 [node name="Soulless Blargh" parent="." unique_id=2017245619 instance=ExtResource("16_gehhn")]
 position = Vector2(-2864, -2984)
@@ -332,8 +335,17 @@ position = Vector2(1981, -3950)
 position = Vector2(1981, -3950)
 
 [node name="BlueAndWhiteModernTechnologyArticleA4Document" type="Sprite2D" parent="." unique_id=1586422296]
+visible = false
 position = Vector2(17417, -814.9999)
 scale = Vector2(0.17857097, 0.17824998)
 texture = ExtResource("16_12unl")
+
+[node name="Label" type="Label" parent="." unique_id=723588388]
+offset_left = 46531.945
+offset_top = 6254.035
+offset_right = 46591.945
+offset_bottom = 6274.035
+theme_override_font_sizes/font_size = 180
+text = "why is this here"
 
 [connection signal="area_entered" from="BushObstacle/Area2D" to="BushObstacle/Area2D" method="_on_area_entered"]

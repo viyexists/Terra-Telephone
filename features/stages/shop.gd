@@ -56,3 +56,7 @@ func _randomise_shop_items() -> void:
 		#option.image = load(random_item[Items.IMAGE_PATH])
 		option.id = range(len(Items.all_items)).pick_random()
 		option.update_option()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("show_debug"):
+		$Debug.visible = not $Debug.visible

@@ -70,3 +70,7 @@ func _process(delta: float) -> void:
 		if button.has_meta("gone") and button.position.x > get_viewport_rect().size.x:
 			buttons.erase(button)
 			button.queue_free()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("show_debug"):
+		$Debug.visible = not $Debug.visible

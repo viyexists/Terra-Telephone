@@ -122,6 +122,10 @@ For particularly complicated systems please refer to the `./docs`
 
 - Change sprite when collecting seeds
 - Fix bug in wall creator and fix borders in *Dreams*
+- Add debug menu
+- Fix notifications to be better
+- New options in settings
+- Reworked magic system
   
 ### What's next?
 
@@ -143,6 +147,6 @@ Broken things
 - [ ] More sound effects specifically enemy, attack, envirnonmental
 - [ ] MORE MUSIC
 - [ ] add some tidbits of lore here and there in every level via dialogue manager :D
-- [ ] Notifications system
+- [x] Notifications system
 - [ ] Downloadable game savefiles
 - [x] Level "dreams" wall or something to keep players from just getting out

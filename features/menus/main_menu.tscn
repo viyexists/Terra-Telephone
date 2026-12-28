@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://cf7i3mwrbf3hp" path="res://features/terra_theme.tres" id="1_82xxc"]
 [ext_resource type="Script" uid="uid://boyk1ggruugu2" path="res://features/menus/main_menu.gd" id="1_ilxdq"]
 [ext_resource type="Texture2D" uid="uid://gwvtmumck33u" path="res://assets/terrafried_logo/Terrrafried_Logo.png" id="2_ilxdq"]
+[ext_resource type="PackedScene" uid="uid://cnmj7v5rihkvk" path="res://features/menus/debug.tscn" id="4_82xxc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhdvr"]
 
@@ -32,3 +33,7 @@ pivot_offset = Vector2(584, 0)
 texture = ExtResource("2_ilxdq")
 expand_mode = 2
 stretch_mode = 6
+
+[node name="Debug" parent="." unique_id=701533747 instance=ExtResource("4_82xxc")]
+visible = false
+layout_mode = 1

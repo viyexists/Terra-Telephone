@@ -11,6 +11,8 @@ var moving_to_balloon: bool = false
 var target: Vector2
 var levelBalloon: Base
 
+@onready var ui: UI = $UI
+
 # Debug
 @export var vignette_enabled: bool = true:
 	set(v):
@@ -162,11 +164,12 @@ func show_seed_collected() -> void:
 	await get_tree().create_timer(2).timeout
 	$SeedLabel.hide()
 
-func show_collectable_collected(name):
-	$CollectLabel.text = "You collected a " + name + " collectable!"
-	$CollectLabel.show()
-	await get_tree().create_timer(4).timeout
-	$CollectLabel.hide()
+func show_collectable_collected(id: int):
+	ui.new_notification("Collectable found!", Global.collectables[id].name)
+	#$CollectLabel.text = "You collected a " + name + " collectable!"
+	#$CollectLabel.show()
+	#await get_tree().create_timer(4).timeout
+	#$CollectLabel.hide()
 	
 func show_fake_seed_collected() -> void:
 	$FakeSeedLabel.show()

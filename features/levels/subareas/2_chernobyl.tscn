@@ -378,14 +378,18 @@ position = Vector2(5.000001, 215.00002)
 scale = Vector2(1, 0.107186675)
 
 [node name="Image(5)" type="Sprite2D" parent="." unique_id=2015730383]
+visible = false
 position = Vector2(10458, -2866)
 scale = Vector2(0.20773888, 0.18259564)
 texture = ExtResource("12_6w1km")
 
 [node name="collectable_template" parent="." unique_id=1154128681 instance=ExtResource("13_ond5j")]
-position = Vector2(10189.001, -2814)
+position = Vector2(10454, -2849)
 scale = Vector2(2.839, 3.184)
-id = 2
+id = 1
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="collectable_template" unique_id=1133206745]
+polygon = PackedVector2Array(-39.45044, 36.43219, -39.802734, -51.19342, 44.029785, -51.821594, 41.211914, 38.630676)
 
 [editable path="Enemies/Blargh"]
 [editable path="Enemies/Blargh2"]

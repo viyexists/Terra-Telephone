@@ -46,13 +46,14 @@ var levels: Array[Dictionary] = [
 ]
 
 var collectables:  Array[Dictionary] = [
-	{"name": "Yaoi Simulation", "icon": "uid://ub6e0k7wd2nf", "unlocked": false, "id": 1},
-	{"name": "Lemion Industries Subsidiary Poster", "icon": "uid://do7evm8rt3rpo", "unlocked": false, "id": 2},
-	{"name": "Niko Owl", "icon": "uid://d3y27cbbfsif8", "unlocked": false, "id": 3},
-	{"name": "Dewn", "icon": "uid://dmfh87prby8cx", "unlocked": false, "id": 4},
-	{"name": "Random Poster", "icon": "uid://b3r0sthpxck2g", "unlocked": false, "id": 5},
-	{"name": "Lemion Industries AI Pitch", "icon": "uid://b36bw0gjvt2rc", "unlocked": false, "id": 6},
-	{"name": "Re's Employee ID Card", "icon": "uid://caok2kbs1r72d", "unlocked": false, "id": 7}
+	{"name": "Yaoi Simulation", "icon": "uid://ub6e0k7wd2nf", "unlocked": false},
+	{"name": "Lemion Industries Subsidiary Poster", "icon": "uid://do7evm8rt3rpo", "unlocked": false},
+	{"name": "Niko Owl", "icon": "uid://d3y27cbbfsif8", "unlocked": false},
+	{"name": "Dewn", "icon": "uid://dmfh87prby8cx", "unlocked": false},
+	{"name": "Random Poster", "icon": "uid://b3r0sthpxck2g", "unlocked": false},
+	{"name": "Lemion Industries AI Pitch", "icon": "uid://b36bw0gjvt2rc", "unlocked": false},
+	{"name": "Re's Employee ID Card", "icon": "uid://caok2kbs1r72d", "unlocked": false},
+	{"name": "Polish cow", "icon": "uid://cj5hvxvufmvsv", "unlocked": false}
 ]
 ## How many coins the player owns, stored as a int with the two decimal places moved up (100 is 1.00 and 1099 is 10.99)
 var coins: int = 0
@@ -110,8 +111,7 @@ func trigger_achievement(title: String, description: String) -> void:
 	
 	var current = get_tree().current_scene
 	if player:
-		var ui = player.get_node("UI")
-		ui.new_notification("ACHEIVEMENT!! " + title, description)
+		player.ui.new_notification("ACHEIVEMENT!! " + title, description)
 
 ## Checks whether or not this achievement has already been awarded
 func has_achievement(title: String, description: String) -> bool:
@@ -155,6 +155,11 @@ func fake_seed_collected() -> void:
 	fake_seeds_collected += 1
 	print(Global.fake_seeds_collected)
 	player.show_fake_seed_collected()
+
+func collectable_collected(id: int) -> void:
+	trigger_safe_achievement("Shiny!", "Find a collectable")
+	collectables[id].unlocked = true
+	player.show_collectable_collected(id)
 
 # Load new scene resetting current seed and level seed count
 # Used for going into new levels
