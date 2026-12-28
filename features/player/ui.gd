@@ -9,7 +9,6 @@ class_name UI
 @onready var inventory_items: HBoxContainer = $Inventory/DashedBorder/Contents/Items
 #var advancement_delete_timer: Timer
 
-var notifications: Array[NotificationPopup.Notification] = []
 var notification_timer: Timer
 var notifier_busy = false
 
@@ -38,6 +37,9 @@ func _ready() -> void:
 	notification_timer.one_shot = true
 	notification_timer.timeout.connect(hide_notification)
 	add_child(notification_timer)
+	if not Global.notifications.is_empty:
+		show_notification()
+	Global.notification_received.connect(try_show_notification)
 
 func update_magic_icons() -> void:
 	# Set up the two icons for magic
@@ -73,8 +75,6 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("show_items"):
 		# Toggle inventory visibility
 		inventory.visible = not inventory.visible
-	if event.is_action_pressed("show_debug"):
-		$Debug.visible = not $Debug.visible
 
 func _add_item_to_inventory(id: int) -> void:
 	var cnode = inventory_items.get_node_or_null(Items.all_items[id][Items.NAME])
@@ -90,14 +90,13 @@ func _create_inventory_item(id: int) -> void:
 	t.id = id
 	inventory_items.add_child(t)
 
-func new_notification(title: String, description: String, icon: String = "") -> void:
-	notifications.push_back(NotificationPopup.Notification.new(title, description, icon))
+func try_show_notification() -> void:
 	if not notifier_busy:
 		show_notification()
 
 func show_notification() -> void:
 	notifier_busy = true
-	$Notifications.add_child(notifications[0].get_popup())
+	$Notifications.add_child(Global.notifications[0].get_popup())
 	var tween = create_tween()
 	tween.tween_property($Notifications, "position", Vector2(0.0, 0.0), 0.5)
 	tween.tween_callback(notification_timer.start)
@@ -106,8 +105,8 @@ func hide_notification() -> void:
 	tween.tween_property($Notifications, "position", Vector2(0.0, -100.0), 0.5)
 	tween.tween_callback(func():
 		$Notifications.remove_child($Notifications.get_child(0))
-		notifications.pop_front()
-		if notifications.is_empty():
+		Global.notifications.pop_front()
+		if Global.notifications.is_empty():
 			notifier_busy = false
 		else:
 			show_notification()

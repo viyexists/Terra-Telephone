@@ -283,7 +283,7 @@ animations = [{
 "speed": 16.0
 }]
 
-[node name="Player" type="CharacterBody2D" unique_id=1646932784 groups=["enemies", "player"]]
+[node name="Player" type="CharacterBody2D" unique_id=1646932784 groups=["player"]]
 z_index = 1
 script = ExtResource("1_yse43")
 

@@ -1,5 +1,8 @@
 extends Node
 
+## Set to true to enable pressing ` to have a debug screen
+const debug: bool = false
+
 var player: Player
 
 ## Is the player immune to damage? Used when the level ends so the player doesn't die when they finish.
@@ -31,6 +34,13 @@ var return_position: Array[Dictionary] = []
 
 ## All the achievements the player gets
 var achievements: Array[Dictionary]
+
+## Queue of notifications to display
+var notifications: Array[NotificationPopup.Notification] = []
+signal notification_received
+func new_notification(title: String, description: String, icon: String = "") -> void:
+	notifications.push_back(NotificationPopup.Notification.new(title, description, icon))
+	notification_received.emit()
 
 # ~~TODO: Maybe format this into a Dictionary[String, Dictionary] so like "Tutorial": {"path":"res://features/levels/tutorial_stage.tscn", "seeds": 3, "unlocked": true} so that the level name would be the key~~
 ## level/stage array. Stores the available levels and their status
@@ -110,8 +120,7 @@ func trigger_achievement(title: String, description: String) -> void:
 	award_achievement(title, description)
 	
 	var current = get_tree().current_scene
-	if player:
-		player.ui.new_notification("ACHEIVEMENT!! " + title, description)
+	new_notification("ACHEIVEMENT!! " + title, description)
 
 ## Checks whether or not this achievement has already been awarded
 func has_achievement(title: String, description: String) -> bool:

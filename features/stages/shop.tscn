@@ -169,5 +169,17 @@ layout_mode = 2
 [node name="ShopOption3" parent="UI/OptionsContainer" unique_id=222653423 instance=ExtResource("7_5pagp")]
 layout_mode = 2
 
+[node name="Reroll" type="Button" parent="UI" unique_id=1787960404]
+layout_mode = 0
+offset_left = 626.0
+offset_top = 593.0
+offset_right = 851.0
+offset_bottom = 638.0
+theme = ExtResource("6_04lra")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+text = "Reroll (4.0 coins)"
+
 [node name="Debug" parent="." unique_id=701533747 instance=ExtResource("8_04lra")]
-visible = false
+
+[connection signal="pressed" from="UI/Reroll" to="." method="_on_reroll_pressed"]

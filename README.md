@@ -126,6 +126,8 @@ For particularly complicated systems please refer to the `./docs`
 - Fix notifications to be better
 - New options in settings
 - Reworked magic system
+- Added new "Shove" spell
+- Sorry I didn't make a level
   
 ### What's next?
 

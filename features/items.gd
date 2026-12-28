@@ -3,20 +3,25 @@ extends Node
 signal item_bought(item_id: int)
 
 enum {
-	ID, NAME, COST, IMAGE_PATH, ITEM_EFFECT
+	ID, FOR_SALE, NAME, COST, IMAGE_PATH, ITEM_EFFECT
 }
 
 # Note on cost: Its stored as a int so 100 means $1.00 and 4199 means 41.99 and so on
 
 var all_items: Array[Array] = [
-	# ID: int, Name: String, cost: int, sprite: String, item effect: String
-	[0, "Egg", 500, "res://assets/terra_assets/sprites/level/Egg.webp", "slowness"],
-	[1, "Clover", 200, "res://assets/terra_assets/sprites/level/PlantClover2.webp", "less tax"],
-	[2, "Mushroom", 300, "res://assets/terra_assets/sprites/level/Mushroom1.webp", "nothing"],
-	[3, "Shiny Tablet", 900, "res://assets/custom/ButtonBattery.png", "super speed"],
-	[4, "Puffball Mushroom", 650, "res://assets/terra_assets/sprites/level/Mushroom7.webp", "inverted controls"],
-	[5, "Bluebell", 850, "res://assets/terra_assets/sprites/level/Bluebell.webp", "increase max mana"],
+	# ID: int, for_sale: bool, Name: String, cost: int, sprite: String, item effect: String
+	[0, true, "Egg", 500, "res://assets/terra_assets/sprites/level/Egg.webp", "slowness"],
+	[1, true, "Clover", 200, "res://assets/terra_assets/sprites/level/PlantClover2.webp", "less tax"],
+	[2, true, "Mushroom", 300, "res://assets/terra_assets/sprites/level/Mushroom1.webp", "nothing"],
+	[3, true, "Shiny Tablet", 900, "res://assets/custom/ButtonBattery.png", "super speed"],
+	[4, true, "Puffball Mushroom", 650, "res://assets/terra_assets/sprites/level/Mushroom7.webp", "inverted controls"],
+	[5, true, "Bluebell", 850, "res://assets/terra_assets/sprites/level/Bluebell.webp", "increase max mana"],
+	[6, false,"Grimoire", 1500, "res://assets/custom/grimoire_temp.png", "give random spell"]
 ]
+
+## Returns a list of just the items that are for sale
+func items_for_sale() -> Array:
+	return all_items.filter(func(a): return a[FOR_SALE])
 
 var bought_items: Array[int]
 

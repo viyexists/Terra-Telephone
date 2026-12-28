@@ -249,3 +249,4 @@ func use_items() -> void:
 			"super speed": speed *= 2
 			"inverted controls": is_controls_inverted = true
 			"increase max mana": Magic.update_max_mana(Magic.maxMana + 25)
+			"give random spell": Magic.collect_grimoire(["Shove"].pick_random())

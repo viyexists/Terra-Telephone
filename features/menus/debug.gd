@@ -61,3 +61,6 @@ func _on_infinite_mana_pressed() -> void:
 func _on_god_mode_pressed() -> void:
 	Global.player_immune = $MenuBackground2/DashedBorder/Contents/HFlowContainer/VFlowContainer/GodMode.button_pressed
 	
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("show_debug"):
+		visible = (not visible) and Global.debug

@@ -247,6 +247,7 @@ vertical_alignment = 2
 autowrap_mode = 1
 
 [node name="Magic" type="Control" parent="BottomLeftUI/HBoxContainer" unique_id=1493371692]
+visible = false
 layout_mode = 2
 
 [node name="Magic2" type="Panel" parent="BottomLeftUI/HBoxContainer/Magic" unique_id=680151938]
@@ -427,4 +428,3 @@ offset_top = -100.0
 offset_right = 1152.0
 
 [node name="Debug" parent="." unique_id=701533747 instance=ExtResource("8_bi6es")]
-visible = false

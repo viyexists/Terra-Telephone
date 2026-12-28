@@ -41,22 +41,32 @@ func option_chosen(cur_option: ShopOption) -> void:
 	if Items.buy(cur_option.id, Global.infinite_coins):
 		cur_option.disabled = true
 		$UI/CoinLabel.text = "Coins: " + Items.stringify_coins(Global.coins)
+		cur_option.disabled = true
+		cur_option.update_option()
 	else:
 		$SpeechEngine.say("You don't have enough coins to buy this :<", true)
 		print("Not enough coins to buy this ")
 	cur_option.hide_popup()
+	Global.trigger_safe_achievement("Capitalism!", "Buy an item from the shop")
 	
 
 ## Reroll shop items
 func _randomise_shop_items() -> void:
 	for option: ShopOption in options_container.get_children():
-		var random_item: Array = Items.all_items.pick_random()
+		print(Items.items_for_sale())
+		var random_item: Array = Items.items_for_sale().pick_random()
 		#option.title = random_item[Items.NAME]
 		#option.cost = random_item[Items.COST]
 		#option.image = load(random_item[Items.IMAGE_PATH])
-		option.id = range(len(Items.all_items)).pick_random()
+		option.id = random_item[Items.ID]
+		option.disabled = false
 		option.update_option()
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed("show_debug"):
-		$Debug.visible = not $Debug.visible
+func _on_reroll_pressed() -> void:
+	if 400 <= Global.coins or Global.infinite_coins:
+		if not Global.infinite_coins:
+			Global.coins -= 400
+		_randomise_shop_items()
+		$UI/CoinLabel.text = "Coins: " + Items.stringify_coins(Global.coins)
+	else:
+		$SpeechEngine.say("You don't have enough coins to reroll :<", true)

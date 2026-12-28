@@ -22,6 +22,12 @@ var spells: Dictionary[String, Spell] = {
 		2.0,
 		TurnOrangeTreesIntoAppleTreesCheck
 	),
+	"Shove": new_spell(
+		"res://assets/terra_assets/sprites/environment/cloud3.webp",
+		Shove,
+		15,
+		7.5
+	)
 }
 
 class Spell:
@@ -71,6 +77,8 @@ var unlocked: bool = false
 # But conventions from `coin.gd` made me do it
 func collect_grimoire(spell_name: String) -> void:
 	var spell: Spell = spells[spell_name]
+
+	Items.all_items[6][Items.FOR_SALE] = true # Grimoires for sale
 	if spell.unlocked: return
 	var highestSlot: int = -INF
 	for spellf: Spell in spells.values(): # spell was already used so i just labeled it spellf
@@ -82,7 +90,7 @@ func collect_grimoire(spell_name: String) -> void:
 	unlocked = true
 	magic_update.emit()
 	
-	Global.player.ui.new_notification("New spell unlocked!", spell_name, "res://assets/custom/grimoire_temp.png")
+	Global.new_notification("New spell unlocked!", spell_name, "res://assets/custom/grimoire_temp.png")
 
 # Actions for magic
 func _input(event: InputEvent) -> void:
@@ -176,6 +184,12 @@ func get_nearest_in_group_from_player(group: String) -> Array:
 				shortest_distance = dist
 				nearest_node = node
 	return [nearest_node, shortest_distance]
+
+func Shove() -> void:
+	print(Global.current_stage_node.get_tree().get_nodes_in_group("enemies"))
+	for enemy: Enemy in Global.current_stage_node.get_tree().get_nodes_in_group("enemies"):
+		var knockback: Vector2 = Global.player.global_position.direction_to(enemy.global_position) * 25.
+		enemy._knockback += knockback
 
 ## Increases max mana
 func update_max_mana(max: int) -> void:

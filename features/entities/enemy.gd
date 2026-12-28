@@ -10,7 +10,7 @@ class_name Enemy
 var _player_in_area: int = 0
 
 # internal knockback tracker
-var _knockback = Vector2.ZERO
+var _knockback: Vector2 = Vector2.ZERO
 
 ## How quickly the enemy recovers from knockback
 @export var knockback_resistance = 1
