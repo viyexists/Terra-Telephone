@@ -10,6 +10,20 @@ signal max_mana_update
 # These TODOs are listed within `docs/Magic.md` as well,
 # If you've completed any of them, please update the TODO items accordingly
 
+# Slots which are not [1, 2] aren't usable in game
+# Players can only hold two spells at once
+# Other spells are just...in inventory i guess
+# Don't modify the slot field as it can mess up grimoir collection
+var spells: Dictionary[String, Spell] = {
+	"Turn Oranges into Apples": new_spell(
+		"res://assets/custom/orangetoappleicon.png",
+		TurnOrangeTreesIntoAppleTrees,
+		5,
+		2.0,
+		TurnOrangeTreesIntoAppleTreesCheck
+	),
+}
+
 class Spell:
 	var icon: String
 	var function: Callable
@@ -33,26 +47,10 @@ class Spell:
 		
 		self._cooldownTimer.wait_time = self.cooldown
 		self._cooldownTimer.one_shot = true
-
 func new_spell(_icon: String, _function: Callable, _mana: int, _cooldown: float, _check_castable: Callable = func():return true, _unlocked: bool = false, _slot: int = 0) -> Spell:
 	var spell = Spell.new(_icon, _function, _mana, _cooldown, _check_castable, _unlocked, _slot)
 	add_child(spell._cooldownTimer)
 	return spell
-
-
-# Slots which are not [1, 2] aren't usable in game
-# Players can only hold two spells at once
-# Other spells are just...in inventory i guess
-# Don't modify the slot field as it can mess up grimoir collection
-var spells: Dictionary[String, Spell] = {
-	"Turn Oranges into Apples": new_spell(
-		"res://assets/custom/orangetoappleicon.png",
-		TurnOrangeTreesIntoAppleTrees,
-		5,
-		2.0,
-		TurnOrangeTreesIntoAppleTreesCheck
-	),
-}
 
 ## Returns the spell in a given slot
 func spell_in_slot(slot: int):
