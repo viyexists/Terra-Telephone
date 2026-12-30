@@ -27,7 +27,11 @@ func _input(event: InputEvent) -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	var charge_bar: ProgressBar = Global.player.find_child("ChargeBar")	
 	if holding_attack: holding_attack_length += delta
+
+	charge_bar.value = holding_attack_length
+	charge_bar.visible = holding_attack_length > 0.0
 	current_cooldown -= delta
 
 func attack(_a, powered: bool = false) -> void:
