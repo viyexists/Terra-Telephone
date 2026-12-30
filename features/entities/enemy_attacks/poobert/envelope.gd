@@ -3,7 +3,7 @@ extends Area2D
 @export var speed = 5.0
 @export var knockback_modifier = 10
 
-var damage = 5.0
+var damage = 5.0 + randf_range(-0.25, 0.25)
 
 var source: Vector2
 var target: Vector2
@@ -21,7 +21,7 @@ func _process(delta:float) -> void:
 	$Sprite2D.rotate(12*delta)
 	
 func _physics_process(delta: float) -> void:
-	position += transform.x * speed * delta * 400
+	position += transform.x * (speed + randf_range(-2, 2)) * delta * 400
 
 func _on_body_entered(body: Node2D) -> void:
 	if body == Global.player:
@@ -42,4 +42,3 @@ func _start_break()->void:
 
 func _on_cpu_particles_2d_finished() -> void:
 	queue_free()
-	

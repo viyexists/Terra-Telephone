@@ -12,7 +12,7 @@ var holding_attack = 0.0
 # Player literally spawns tomatoes out of thin air so I decided to have it use mana
 # Also made it fire faster (1.0 -> 0.35)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# Handles holding attack or just tapping it
 func _input(event: InputEvent) -> void:
 	if current_cooldown <= 0.0 and Global.player_attack == true:
 		if event.is_action_pressed("attack"):
@@ -25,13 +25,14 @@ func _input(event: InputEvent) -> void:
 				attack(current_attack, true)
 			holding_attack_length = 0.0
 
+# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if holding_attack: holding_attack_length += delta
 	current_cooldown -= delta
 
 func attack(_a, powered: bool = false) -> void:
 	var current_mana_cost = mana_cost
-	if powered: current_mana_cost *= 2
+	if powered: current_mana_cost *= 3
 	if Magic.mana < mana_cost: return
 	var t = tomato.instantiate()
 	t.global_position = self.global_position

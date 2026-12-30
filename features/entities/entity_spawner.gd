@@ -74,6 +74,7 @@ func spawn_entity() -> bool:
 				var spawned = 0
 				while spawned < amount and len(get_children()) < max_entities:
 					var e: Node = entity.instantiate()
+					e.scale *= 1 + randf_range(-0.2, 0.2)
 					add_child(e)
 					total_spawns += 1
 				return spawned != 0

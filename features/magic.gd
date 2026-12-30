@@ -192,9 +192,9 @@ func Shove() -> void:
 		enemy._knockback += knockback
 
 ## Increases max mana
-func update_max_mana(max: int) -> void:
-	print("in Magic: max=", max)
-	maxMana = max
+func update_max_mana(max_mana: int) -> void:
+	print("in Magic: max=", max_mana)
+	maxMana = max_mana
 	mana = maxMana
 	if infinite_mana: mana = 99999999999
 	else: mana = maxMana
