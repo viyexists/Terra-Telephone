@@ -165,7 +165,7 @@ func show_seed_collected() -> void:
 	$SeedLabel.hide()
 
 func show_collectable_collected(id: int):
-	ui.new_notification("Collectable found!", Global.collectables[id].name)
+	Global.new_notification("Collectable found!", Global.collectables[id].name)
 	#$CollectLabel.text = "You collected a " + name + " collectable!"
 	#$CollectLabel.show()
 	#await get_tree().create_timer(4).timeout

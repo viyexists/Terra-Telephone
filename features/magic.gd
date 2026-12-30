@@ -96,7 +96,7 @@ func collect_grimoire(spell_name: String) -> void:
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("activate_magic"):
 		var spell = spell_in_slot(1)
-		if spell.unlocked:
+		if spell != null and spell.unlocked:
 			cast_spell(spell)
 		#for spell: String in spells:
 			#if spells[spell].slot == 1 and spells[spell].unlocked:
