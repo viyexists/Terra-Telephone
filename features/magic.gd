@@ -5,7 +5,6 @@ signal magic_update
 signal mana_update
 signal max_mana_update
 # TODO: Menu to switch magic between slots
-# TODO: UI to indicate to the player a grimoire has been picked up 
 # TODO: MAYBE adding spells into heidi's shop
 # These TODOs are listed within `docs/Magic.md` as well,
 # If you've completed any of them, please update the TODO items accordingly
@@ -27,6 +26,12 @@ var spells: Dictionary[String, Spell] = {
 		Shove,
 		15,
 		7.5
+	),
+	"Ghost Mode": new_spell(
+		"res://assets/custom/orangetoappleicon.png", #placeholder
+		GhostMode,
+		20,
+		10.0,
 	)
 }
 
@@ -190,6 +195,19 @@ func Shove() -> void:
 	for enemy: Enemy in Global.current_stage_node.get_tree().get_nodes_in_group("enemies"):
 		var knockback: Vector2 = Global.player.global_position.direction_to(enemy.global_position) * 25.
 		enemy._knockback += knockback
+
+func GhostMode() -> void:
+	var player: Player = Global.player
+	var collision_box: CollisionShape2D = player.find_child("CollisionShape2D")
+	var hitbox_collision_box: CollisionShape2D = player.find_child("Hitbox").find_child("CollisionShape2D")
+
+	player.modulate = Color.from_rgba8(255, 255, 255, 100)
+	collision_box.disabled = true
+	hitbox_collision_box.disabled = true
+	await get_tree().create_timer(4).timeout
+	collision_box.disabled = false
+	hitbox_collision_box.disabled = false
+	player.modulate = Color.from_rgba8(255, 255, 255, 255)
 
 ## Increases max mana
 func update_max_mana(max_mana: int) -> void:

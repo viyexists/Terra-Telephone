@@ -35,3 +35,4 @@ metadata/_custom_type_script = "uid://cxgiurreftj86"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyAttack" unique_id=2125391100]
 shape = SubResource("CapsuleShape2D_ambiy")
+debug_color = Color(0.7971346, 0.36863405, 0.55160517, 0.41960785)
