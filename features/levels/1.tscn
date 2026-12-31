@@ -560,6 +560,11 @@ z_index = -100
 position = Vector2(1604, -3053)
 spell = "Turn Oranges into Apples"
 
+[node name="Grimoire2" parent="." unique_id=525231491 instance=ExtResource("11_jwvnq")]
+z_index = -100
+position = Vector2(828, 449)
+spell = "Dice"
+
 [node name="Seeds" type="Node2D" parent="." unique_id=272689731]
 y_sort_enabled = true
 

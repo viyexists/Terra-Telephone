@@ -32,6 +32,12 @@ var spells: Dictionary[String, Spell] = {
 		GhostMode,
 		20,
 		10.0,
+	),
+	"Dice": new_spell(
+		"res://assets/custom/orangetoappleicon.png", #placeholder
+		Dice,
+		10,
+		5.0,
 	)
 }
 
@@ -209,8 +215,34 @@ func GhostMode() -> void:
 	hitbox_collision_box.disabled = false
 	player.modulate = Color.from_rgba8(255, 255, 255, 255)
 
+func Dice() -> void:
+	var spell_entity: Spell = spell_in_slot(0)
+	var random_number = randi_range(1, 6)
+
+	match random_number:
+		1:
+			Global.new_notification("Dice Spell", "1: Random mana!")
+			mana = randf_range(0.0, maxMana)
+		2:
+			Global.new_notification("Dice Spell", "2: Halved HP..")
+			Global.player.health /= 2.0
+		3:
+			Global.new_notification("Dice Spell", "3: Ghost Mode")
+			GhostMode()
+		4:
+			Global.new_notification("Dice Spell", "4: Evaporation")
+			spell_entity.free()
+		5:
+			Global.new_notification("Dice Spell", "5: Teleportation")
+			var tree_pool = get_tree().get_nodes_in_group("apple_tree") + get_tree().get_nodes_in_group("orange_tree")
+			var random_tree = tree_pool.pick_random()
+			Global.player.global_position = random_tree.global_position + 100
+		6:
+			Global.new_notification("Dice Spell", "6: Reroll")
+			spell_entity._cooldownTimer.stop()
+
 ## Increases max mana
-func update_max_mana(max_mana: int) -> void:
+func update_max_mana(max_mana: float) -> void:
 	print("in Magic: max=", max_mana)
 	maxMana = max_mana
 	mana = maxMana
