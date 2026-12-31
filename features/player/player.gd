@@ -178,7 +178,7 @@ func show_fake_seed_collected() -> void:
 
 # Set target for moving to the balloon
 # Actually moves in _process
-func go_to_balloon(balloon: Base) -> void:
+func go_to_balloon(balloon: Base) -> Vector2:
 	levelBalloon = balloon
 	
 	for point: int in [1, 2]:
@@ -202,6 +202,7 @@ func go_to_balloon(balloon: Base) -> void:
 		# moving to balloon isnt set to false to prevent player inputs
 		# this should've been called from base.gd as part of the finishing animation stuff
 		play_animation(AnimationType.IDLE)
+	return target
 
 # This function was written by john
 func walk_path(points: Array[Vector2], z_during: int = -1, z_after: int = -1, z_path: Array[int] = []) -> void:
