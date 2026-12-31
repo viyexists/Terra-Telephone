@@ -82,10 +82,10 @@ func _physics_process(delta: float) -> void:
 	if sprint:
 		speed = 7.5
 		Global.trigger_safe_achievement("Sprint", "Use sprint")
+	else:
+		speed = 5.5
 	
 	velocity = input_direction * speed * delta * 1e4
-	
-	if sprint: speed = 5.5
 	
 	if input_direction.x > 0:
 		flip_sprite(false)
@@ -139,8 +139,7 @@ func take_damage(damage_taken: float) -> void:
 	$Camera2D.add_trauma(10)
 	
 	health -= damage_taken
-	if health <= 0:
-		die()
+	if health <= 0: die()
 
 func die() -> void:
 	if is_dead:

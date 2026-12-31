@@ -21,7 +21,7 @@ func _ready() -> void:
 	if Magic.unlocked:
 		update_magic_icons()
 	
-	if Global.current_stage_node.get("supports_radiation") == true:
+	if Global.current_stage_node != null and Global.current_stage_node.get("supports_radiation") == true:
 		$BottomLeftUI/HBoxContainer/Radiation.visible = true
 
 	# Inventory setup

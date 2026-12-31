@@ -119,7 +119,7 @@ func trigger_achievement(title: String, description: String) -> void:
 	
 	award_achievement(title, description)
 	
-	var current = get_tree().current_scene
+	#var current = get_tree().current_scene
 	new_notification("ACHEIVEMENT!! " + title, description)
 
 ## Checks whether or not this achievement has already been awarded
@@ -158,7 +158,6 @@ func seed_collected() -> void:
 	player.show_seed_collected()
 
 # for lore reasons this is a function to collect fake seeds, and bc I'm lazy and this seemed the easist way to do it...
-# 
 func fake_seed_collected() -> void:
 	trigger_safe_achievement("Tricked!", "Collect a FAKE seed")
 	fake_seeds_collected += 1
