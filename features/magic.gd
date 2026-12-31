@@ -28,16 +28,22 @@ var spells: Dictionary[String, Spell] = {
 		7.5
 	),
 	"Ghost Mode": new_spell(
-		"res://assets/custom/orangetoappleicon.png", #placeholder
+		"res://assets/custom/Ghost.png", #placeholder
 		GhostMode,
 		20,
 		10.0,
 	),
 	"Dice": new_spell(
-		"res://assets/custom/orangetoappleicon.png", #placeholder
+		"res://assets/custom/Dice.png", #placeholder
 		Dice,
 		10,
 		5.0,
+	),
+	"TP To Base": new_spell(
+		"res://assets/custom/Teleport.png", #placeholder
+		BaseTP,
+		5,
+		20.0,
 	)
 }
 
@@ -240,6 +246,9 @@ func Dice() -> void:
 		6:
 			Global.new_notification("Dice Spell", "6: Reroll")
 			spell_entity._cooldownTimer.stop()
+
+func BaseTP():
+	Global.player.global_position = Global.base_position + Vector2(0, 100)
 
 ## Increases max mana
 func update_max_mana(max_mana: float) -> void:

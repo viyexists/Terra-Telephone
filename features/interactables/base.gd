@@ -35,7 +35,7 @@ func _process(_delta: float) -> void:
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
 	if body == Global.player:
-		if (Global.seeds_collected >= Global.seeds_this_stage and not ended_stage) || true:
+		if (Global.seeds_collected >= Global.seeds_this_stage and not ended_stage):
 			ended_stage = true
 			var player_target = await Global.player.go_to_balloon(self)
 			$SpeechEngine.say("FINALLY, YOU GOT THE SEEDS. LET'S LEAVE, QUICK", true)
