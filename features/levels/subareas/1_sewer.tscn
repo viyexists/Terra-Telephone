@@ -101,6 +101,8 @@ texture = ExtResource("1_ohhc4")
 
 [node name="Player" parent="." unique_id=1646932784 instance=ExtResource("1_pkxxy")]
 position = Vector2(750, 2370)
+walk_speed = null
+sprint_speed = null
 
 [node name="Pipe1" type="TextureRect" parent="." unique_id=1191361015]
 offset_left = 1029.0
@@ -357,5 +359,29 @@ y_sort_enabled = true
 position = Vector2(23063, 2115)
 
 [node name="EntitySpawner" parent="Enemies" unique_id=35382311 instance=ExtResource("7_inbh0")]
-position = Vector2(-20163, 141.99873)
+position = Vector2(-19405, 207.99878)
+entity = ExtResource("8_hwqvy")
+
+[node name="EntitySpawner2" parent="Enemies" unique_id=966508029 instance=ExtResource("7_inbh0")]
+position = Vector2(-16509, 237.99896)
+entity = ExtResource("8_hwqvy")
+
+[node name="EntitySpawner3" parent="Enemies" unique_id=505217893 instance=ExtResource("7_inbh0")]
+position = Vector2(-12981, 212.99919)
+entity = ExtResource("8_hwqvy")
+
+[node name="EntitySpawner4" parent="Enemies" unique_id=561594738 instance=ExtResource("7_inbh0")]
+position = Vector2(-9180, 202.99944)
+entity = ExtResource("8_hwqvy")
+
+[node name="EntitySpawner5" parent="Enemies" unique_id=175845307 instance=ExtResource("7_inbh0")]
+position = Vector2(-6734, -1546.0005)
+entity = ExtResource("8_hwqvy")
+
+[node name="EntitySpawner6" parent="Enemies" unique_id=949541651 instance=ExtResource("7_inbh0")]
+position = Vector2(-5895, -667.0004)
+entity = ExtResource("8_hwqvy")
+
+[node name="EntitySpawner7" parent="Enemies" unique_id=613504130 instance=ExtResource("7_inbh0")]
+position = Vector2(-669, 227.99988)
 entity = ExtResource("8_hwqvy")
