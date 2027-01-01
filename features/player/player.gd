@@ -22,7 +22,8 @@ var levelBalloon: Base
 		$UI/TextureRect.visible = vignette_enabled
 
 ## How fast the player walks. This is occasionally modified by external sources.
-@export var speed: float = 5.5
+@export var walk_speed: float = 800.0
+@export var sprint_speed: float = 1020.0
 @export var health: float
 @export var camera_y_offset: float = 0.0
 
@@ -36,8 +37,8 @@ var levelBalloon: Base
 
 ## If the controls are inverted, up is down, right is left, etc.
 ## This is caused when you obtain a certain item.
+var speed: float = 0.0
 var is_controls_inverted: bool = false
-
 var is_dead: bool = false
 
 func _ready() -> void:
@@ -66,7 +67,7 @@ func _physics_process(delta: float) -> void:
 	if Engine.is_editor_hint(): return
 	if moving_to_balloon:
 		play_animation(AnimationType.WALK)
-		global_position = global_position.move_toward(target, speed * 100 * delta)
+		global_position = global_position.move_toward(target, speed)
 		
 		if global_position.distance_to(target) < 2.0:
 			global_position = target
@@ -80,12 +81,12 @@ func _physics_process(delta: float) -> void:
 	
 	var sprint: bool = Input.is_action_pressed("sprint")
 	if sprint:
-		speed = 7.5
+		speed = sprint_speed
 		Global.trigger_safe_achievement("Sprint", "Use sprint")
 	else:
-		speed = 5.5
+		speed = walk_speed
 	
-	velocity = input_direction * speed * delta * 1e4
+	velocity = input_direction * speed
 	
 	if input_direction.x > 0:
 		flip_sprite(false)

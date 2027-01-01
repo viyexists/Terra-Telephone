@@ -4,9 +4,11 @@ class_name Enemy
 ## The type of enemy
 @export var type:String = 'blargh'
 ## Speed of the enemy, player default is 5.5
-@export var speed: float = 10000.0
-@export var acceleration: float = 100.0
-@export var friction: float = 1200.0
+@export var speed: float = 1000.0
+
+## Spam these 2 values with 9's for the old linear movement
+@export var acceleration: float = 99999.0
+@export var friction: float = 99999.0
 
 ## internal: The number of areas the player is in
 var _player_in_area: int = 0

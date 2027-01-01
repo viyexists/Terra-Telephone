@@ -17,12 +17,7 @@ scale = Vector2(0.25, 0.25)
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_5pga5")
-type = null
-speed = null
-friction = 0.1
-knockback_resistance = null
 attack_list = [NodePath("EnemyAttack")]
-attack_cooldown = null
 
 [node name="Sprite" type="Node2D" parent="." unique_id=1511392565]
 
