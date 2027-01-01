@@ -4,7 +4,9 @@ class_name Enemy
 ## The type of enemy
 @export var type:String = 'blargh'
 ## Speed of the enemy, player default is 5.5
-@export var speed: float = 0.8
+@export var speed: float = 10000.0
+@export var acceleration: float = 100.0
+@export var friction: float = 1200.0
 
 ## internal: The number of areas the player is in
 var _player_in_area: int = 0
@@ -13,15 +15,15 @@ var _player_in_area: int = 0
 var _knockback: Vector2 = Vector2.ZERO
 
 ## How quickly the enemy recovers from knockback
-@export var knockback_resistance = 1
+@export var knockback_resistance: float = 1.0
 
 
 @export_category("Attacks")
 ## The list of attacks this enemy can make
 ## Attack nodes MUST be added for them to be registered
-@export var attack_list:Array[EnemyAttack]
+@export var attack_list: Array[EnemyAttack]
 ## Time in between attack attempts
-@export var attack_cooldown:float = 2.0
+@export var attack_cooldown: float = 0.5
 var current_cooldown = 0.0
 
 # Note that the shark has a z index of 60
@@ -32,20 +34,21 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if Global.player == null:
-		return
+	if Global.player == null: return
 	
 	# Movement
-	var player_relative_direction: Vector2 = (Global.player.global_position - self.global_position).normalized()
-	self.velocity = player_relative_direction * delta * speed
+	var player_relative_direction: Vector2 = (Global.player.global_position - global_position).normalized()
+	var rate: float = acceleration if player_relative_direction != Vector2.ZERO else friction
+	var base_velocity: Vector2 = (velocity - _knockback).move_toward(player_relative_direction * speed, rate * delta)
+	velocity = velocity.move_toward(player_relative_direction * speed, friction * delta)
 	
 	$Sprite.scale.x = 1 if velocity.x >= 0 else -1
 	
 	# Knockback
-	_knockback = _knockback.move_toward(Vector2.ZERO, knockback_resistance)
-	velocity += _knockback * delta
+	_knockback = _knockback.move_toward(Vector2.ZERO, knockback_resistance * delta)
+	velocity = base_velocity + _knockback
 
-	velocity *= 10000
+	print(Global.player.global_position, global_position)
 	move_and_slide()
 
 func _process(delta: float) -> void:
