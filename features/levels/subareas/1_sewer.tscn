@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://0ibgvp40pr7w"]
+
+[ext_resource type="Texture2D" uid="uid://cuk4a6i1ce5dg" path="res://assets/custom/World1-2.png" id="1_ohhc4"]
+[ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="1_pkxxy"]
+
+[node name="1_sewer" type="Node2D" unique_id=1204187883]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1931034465]
+offset_right = 23301.6
+offset_bottom = 2774.0
+texture = ExtResource("1_ohhc4")
+
+[node name="Player" parent="." unique_id=1646932784 instance=ExtResource("1_pkxxy")]
+position = Vector2(692, 2340)

@@ -44,8 +44,8 @@ func attack(_a, powered: bool = false) -> void:
 	t.target = get_global_mouse_position()
 	if powered:
 		t.speed = 2.0
-		t.knockback_modifier = 25
-		t.scale = t.scale * 3
-	Global.current_stage_node.add_child(t)
+		t.knockback_modifier = 30
+		t.scale = t.scale * 2.5
+	if Global.current_stage_node: Global.current_stage_node.add_child(t)
 	current_cooldown = tomato_cooldown if !powered else charged_tomato_cooldown
 	Magic.mana -= current_mana_cost
