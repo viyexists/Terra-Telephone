@@ -13,18 +13,22 @@ size = Vector2(700, 1300)
 size = Vector2(226.25, 2773.625)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m4y08"]
-size = Vector2(17758, 343)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_inbh0"]
-size = Vector2(4884, 343)
+size = Vector2(23325, 343)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwqvy"]
 size = Vector2(41, 2783.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_s01yb"]
-size = Vector2(21975, 214.8125)
+size = Vector2(23079, 214.8125)
 
 [node name="1_sewer" type="Node2D" unique_id=1204187883]
+
+[node name="Background" type="ColorRect" parent="." unique_id=1191386743]
+offset_left = -7128.0
+offset_top = -6004.0
+offset_right = 32051.0
+offset_bottom = 9339.0
+color = Color(0, 0, 0, 1)
 
 [node name="LevelImage" type="TextureRect" parent="." unique_id=1931034465]
 offset_right = 23301.6
@@ -32,7 +36,7 @@ offset_bottom = 2774.0
 texture = ExtResource("1_ohhc4")
 
 [node name="Player" parent="." unique_id=1646932784 instance=ExtResource("1_pkxxy")]
-position = Vector2(695, 1126)
+position = Vector2(750, 2370)
 
 [node name="Pipe1" type="TextureRect" parent="." unique_id=1191361015]
 offset_left = 1029.0
@@ -79,20 +83,18 @@ position = Vector2(-22608.875, -381.1875)
 shape = SubResource("RectangleShape2D_rq3qu")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=897904218]
-position = Vector2(-13843, 840.5)
+position = Vector2(-11059.5, 840.5)
 shape = SubResource("RectangleShape2D_m4y08")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1187432652]
-position = Vector2(-1865, 844)
-shape = SubResource("RectangleShape2D_inbh0")
 
 [node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=859669491]
 position = Vector2(581.5, -376.25)
 shape = SubResource("RectangleShape2D_hwqvy")
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1661395593]
-position = Vector2(-10408.5, -1662.4063)
+position = Vector2(-10960.5, -1662.4063)
 shape = SubResource("RectangleShape2D_s01yb")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=209446760]
 
 [node name="Coins" type="Node2D" parent="." unique_id=129160100]
 y_sort_enabled = true
