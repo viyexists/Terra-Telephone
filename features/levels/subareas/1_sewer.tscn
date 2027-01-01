@@ -2,13 +2,125 @@
 
 [ext_resource type="Texture2D" uid="uid://cuk4a6i1ce5dg" path="res://assets/custom/World1-2.png" id="1_ohhc4"]
 [ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="1_pkxxy"]
+[ext_resource type="Texture2D" uid="uid://bjta1yxkkb3ir" path="res://assets/custom/MarioPipe.png" id="3_cx8e8"]
+[ext_resource type="Script" uid="uid://2yhbs3qwprq8" path="res://features/levels/entryArea.gd" id="4_1lkdr"]
+[ext_resource type="PackedScene" uid="uid://chfgf0hbq3770" path="res://features/interactables/coin.tscn" id="5_hsfqg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hsfqg"]
+size = Vector2(700, 1300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rq3qu"]
+size = Vector2(226.25, 2773.625)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m4y08"]
+size = Vector2(17758, 343)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inbh0"]
+size = Vector2(4884, 343)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwqvy"]
+size = Vector2(41, 2783.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s01yb"]
+size = Vector2(21975, 214.8125)
 
 [node name="1_sewer" type="Node2D" unique_id=1204187883]
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1931034465]
+[node name="LevelImage" type="TextureRect" parent="." unique_id=1931034465]
 offset_right = 23301.6
 offset_bottom = 2774.0
 texture = ExtResource("1_ohhc4")
 
 [node name="Player" parent="." unique_id=1646932784 instance=ExtResource("1_pkxxy")]
-position = Vector2(692, 2340)
+position = Vector2(695, 1126)
+
+[node name="Pipe1" type="TextureRect" parent="." unique_id=1191361015]
+offset_left = 1029.0
+offset_top = 701.0
+offset_right = 1729.0
+offset_bottom = 1401.0
+rotation = 3.1415927
+texture = ExtResource("3_cx8e8")
+
+[node name="EntryArea" type="Area2D" parent="Pipe1" unique_id=1065380651]
+z_index = 1
+position = Vector2(327.00006, 796.00006)
+rotation = 3.1415925
+script = ExtResource("4_1lkdr")
+isExit = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe1/EntryArea" unique_id=1781847764]
+position = Vector2(-12.000027, 743.00006)
+shape = SubResource("RectangleShape2D_hsfqg")
+
+[node name="Pipe2" type="TextureRect" parent="." unique_id=2045277460]
+offset_left = 22722.0
+offset_top = 1767.0
+offset_right = 23422.0
+offset_bottom = 2467.0
+texture = ExtResource("3_cx8e8")
+
+[node name="EntryArea" type="Area2D" parent="Pipe2" unique_id=249445369]
+z_index = 1
+position = Vector2(327.00006, 796.00006)
+rotation = 3.1415925
+script = ExtResource("4_1lkdr")
+isExit = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe2/EntryArea" unique_id=903731481]
+position = Vector2(-12.000027, 743.00006)
+shape = SubResource("RectangleShape2D_hsfqg")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=940266890]
+position = Vector2(22722, 1767)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1409182587]
+position = Vector2(-22608.875, -381.1875)
+shape = SubResource("RectangleShape2D_rq3qu")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=897904218]
+position = Vector2(-13843, 840.5)
+shape = SubResource("RectangleShape2D_m4y08")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1187432652]
+position = Vector2(-1865, 844)
+shape = SubResource("RectangleShape2D_inbh0")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="StaticBody2D" unique_id=859669491]
+position = Vector2(581.5, -376.25)
+shape = SubResource("RectangleShape2D_hwqvy")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=1661395593]
+position = Vector2(-10408.5, -1662.4063)
+shape = SubResource("RectangleShape2D_s01yb")
+
+[node name="Coins" type="Node2D" parent="." unique_id=129160100]
+y_sort_enabled = true
+position = Vector2(22722, 1767)
+
+[node name="Collectable" parent="Coins" unique_id=2052972169 instance=ExtResource("5_hsfqg")]
+position = Vector2(-19960, -388)
+
+[node name="Collectable2" parent="Coins" unique_id=553075617 instance=ExtResource("5_hsfqg")]
+position = Vector2(-13744, -322)
+
+[node name="Collectable3" parent="Coins" unique_id=418604239 instance=ExtResource("5_hsfqg")]
+position = Vector2(-13188, -971)
+
+[node name="Collectable4" parent="Coins" unique_id=1948080155 instance=ExtResource("5_hsfqg")]
+position = Vector2(-12625, -322)
+
+[node name="Collectable5" parent="Coins" unique_id=566562580 instance=ExtResource("5_hsfqg")]
+position = Vector2(-9735, -315)
+
+[node name="Collectable6" parent="Coins" unique_id=707060928 instance=ExtResource("5_hsfqg")]
+position = Vector2(-9321, -305)
+
+[node name="Collectable7" parent="Coins" unique_id=128185920 instance=ExtResource("5_hsfqg")]
+position = Vector2(-7519, -322)
+
+[node name="Collectable8" parent="Coins" unique_id=659545530 instance=ExtResource("5_hsfqg")]
+position = Vector2(-3753, -978)
+
+[node name="Collectable9" parent="Coins" unique_id=1616091427 instance=ExtResource("5_hsfqg")]
+position = Vector2(-3073, -985)

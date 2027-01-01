@@ -18,6 +18,11 @@
 [ext_resource type="PackedScene" uid="uid://bfccrxeehyra2" path="res://features/interactables/seed.tscn" id="14_0irvv"]
 [ext_resource type="Texture2D" uid="uid://bs4wahqotuhr" path="res://assets/terra_assets/sprites/level/Rock1.webp" id="17_rkrpj"]
 [ext_resource type="PackedScene" uid="uid://cv3sgxweoch0i" path="res://features/interactables/collectable_template.tscn" id="18_uml5t"]
+[ext_resource type="Script" uid="uid://2yhbs3qwprq8" path="res://features/levels/entryArea.gd" id="19_rkrpj"]
+[ext_resource type="Texture2D" uid="uid://bjta1yxkkb3ir" path="res://assets/custom/MarioPipe.png" id="20_skc0g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rq3qu"]
+size = Vector2(400, 1000)
 
 [node name="1" type="Node2D" unique_id=296359183 node_paths=PackedStringArray("player", "base")]
 y_sort_enabled = true
@@ -560,11 +565,6 @@ z_index = -100
 position = Vector2(1604, -3053)
 spell = "Turn Oranges into Apples"
 
-[node name="Grimoire2" parent="." unique_id=525231491 instance=ExtResource("11_jwvnq")]
-z_index = -100
-position = Vector2(828, 449)
-spell = "TP To Base"
-
 [node name="Seeds" type="Node2D" parent="." unique_id=272689731]
 y_sort_enabled = true
 
@@ -727,3 +727,20 @@ id = 2
 position = Vector2(-68.372925, 309.01233)
 scale = Vector2(0.99999994, 0.99999994)
 polygon = PackedVector2Array(-112.67114, -404.55664, 161.30249, -398.53137, 183.45154, -265.97437, 66.44702, -246.177, -95.337036, -248.32886)
+
+[node name="Pipe" type="TextureRect" parent="." unique_id=825355972]
+offset_left = 1984.0
+offset_top = 1431.0
+offset_right = 2429.0
+offset_bottom = 1876.0
+texture = ExtResource("20_skc0g")
+
+[node name="EntryArea" type="Area2D" parent="Pipe" unique_id=1059223770]
+position = Vector2(227, -248)
+script = ExtResource("19_rkrpj")
+area = "uid://0ibgvp40pr7w"
+areaName = "Sewers"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pipe/EntryArea" unique_id=1687804378]
+position = Vector2(0, 392)
+shape = SubResource("RectangleShape2D_rq3qu")
