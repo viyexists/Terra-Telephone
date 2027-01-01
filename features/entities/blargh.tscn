@@ -16,6 +16,7 @@ height = 474.47
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_tkx1q")
+speed = 200.0
 
 [node name="Sprite" type="Node2D" parent="." unique_id=1511392565]
 

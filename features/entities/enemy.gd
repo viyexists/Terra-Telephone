@@ -3,8 +3,8 @@ class_name Enemy
 
 ## The type of enemy
 @export var type:String = 'blargh'
-## Speed of the enemy, player default is 5.5
-@export var speed: float = 1000.0
+## Speed of the enemy, player default is 800.0
+@export var speed: float = 600.0
 
 ## Spam these 2 values with 9's for the old linear movement
 @export var acceleration: float = 99999.0

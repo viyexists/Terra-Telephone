@@ -16,7 +16,7 @@ height = 474.47
 collision_layer = 2
 collision_mask = 2
 script = ExtResource("1_f2hhq")
-speed = 1.5
+speed = 250.0
 attack_list = [NodePath("EnemyAttack")]
 attack_cooldown = 1.5
 
