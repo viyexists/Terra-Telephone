@@ -46,6 +46,7 @@ func attack(_a, powered: bool = false) -> void:
 		t.speed = 2.0
 		t.knockback_modifier = 30
 		t.scale = t.scale * 2.5
+		t.charged = true
 	if Global.current_stage_node: Global.current_stage_node.add_child(t)
 	current_cooldown = tomato_cooldown if !powered else charged_tomato_cooldown
 	Magic.mana -= current_mana_cost

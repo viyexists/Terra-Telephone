@@ -33,7 +33,7 @@ var levelBalloon: Base
 @onready var player_clothes: AnimatedSprite2D = $Sprite/PlayerClothes
 
 ## Player sound effects 
-@onready var hit: AudioStreamPlayer = $hit
+@onready var audio_player: AudioStreamPlayer = $AudioPlayer
 @onready var cam: Camera2D = $Camera2D
 
 ## If the controls are inverted, up is down, right is left, etc.
@@ -123,10 +123,8 @@ func flip_sprite(flipped: bool) -> void:
 		$Sprite.scale.x = 1
 
 func toggle_base_arrow(on: bool) -> void:
-	if on:
-		$ArrowToBase.show()
-	else:
-		$ArrowToBase.hide()
+	if on: $ArrowToBase.show()
+	else: $ArrowToBase.hide()
 
 func take_damage(damage_taken: float) -> void:
 	if Global.player_immune: return
@@ -137,7 +135,7 @@ func take_damage(damage_taken: float) -> void:
 	tween.tween_property(self, "modulate", Color.WHITE, 0.1)
 	tween.tween_property(self, "modulate", Color(1.0, 0.534, 0.469, 1.0), 0.1)
 	tween.tween_property(self, "modulate", Color.WHITE, 0.1)
-	hit.play()
+	Global.play_sound("res://assets/music-sfx/sfx/hit.wav")
 	
 	$Camera2D.add_trauma(10)
 	

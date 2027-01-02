@@ -8,6 +8,7 @@ var source: Vector2
 var target: Vector2
 var tracer: Line2D
 var lifetime: float = 0.0
+var charged: bool = false
 
 func _ready() -> void:
 	look_at(target)
@@ -30,6 +31,7 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 	if body.is_in_group("enemies"):
 		body._knockback = self.global_position.direction_to(body.global_position) * knockback_modifier
+		Global.play_sound("res://assets/music-sfx/sfx/punch.mp3" if charged else "res://assets/music-sfx/sfx/squeak.mp3")
 	_start_break()
 		
 func _start_break()->void:

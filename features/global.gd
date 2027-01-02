@@ -21,9 +21,13 @@ var pending_spawn: Variant = null
 
 # Handles smooth audio switching
 var volume: float = 100.0
+var audio_player: AudioStreamPlayer = AudioStreamPlayer.new()
 var audio_player_1: AudioStreamPlayer = AudioStreamPlayer.new()
 var audio_player_2: AudioStreamPlayer = AudioStreamPlayer.new()
 var current_audio_player: int = 1
+var playback: AudioStreamPlaybackPolyphonic
+
+var cached_sounds: Dictionary[String, Resource] = {}
 
 func next_stage() -> int:
 	return (current_stage + 1) % len(levels)
@@ -95,8 +99,9 @@ var seeds_this_stage: int = 0
 func _ready() -> void:
 	# Set the background to green (so that green doesn't flash on startup)
 	RenderingServer.set_default_clear_color(Color.from_rgba8(0x4c, 0x82, 0x33))
-	
+	setup_audio()
 	return
+
 	# Load previous session
 	var config: ConfigFile = ConfigFile.new()
 	if config.load("user://game_save.cfg") == OK:
@@ -247,14 +252,14 @@ func exit_subarea(from: Node) -> void:
 	push_warning("No return :<")
 
 # These 2 functions change songs between 2 scenes
-func fade_in_or_out(audio_player: AudioStreamPlayer, is_in: bool, duration: float = 1.5) -> void:
-	var tween := audio_player.create_tween()
-	var start_linear := 0.0001 if is_in else clampf(db_to_linear(audio_player.volume_db), 0.0001, 1.0)
+func fade_in_or_out(fading_audio_player: AudioStreamPlayer, is_in: bool, duration: float = 1.5) -> void:
+	var tween := fading_audio_player.create_tween()
+	var start_linear := 0.0001 if is_in else clampf(db_to_linear(fading_audio_player.volume_db), 0.0001, 1.0)
 	var end_linear := db_to_linear(remap(volume, 0.0, 100.0, -80.0, -15.0)) if is_in else 0.0001
 
-	audio_player.volume_db = linear_to_db(start_linear)
-	tween.tween_method(func(val: float) -> void: audio_player.volume_db = linear_to_db(val), start_linear, end_linear, duration)
-	if not is_in: tween.tween_callback(audio_player.stop)
+	fading_audio_player.volume_db = linear_to_db(start_linear)
+	tween.tween_method(func(val: float) -> void: fading_audio_player.volume_db = linear_to_db(val), start_linear, end_linear, duration)
+	if not is_in: tween.tween_callback(fading_audio_player.stop)
 
 func update_audio_players(new_song: Resource):
 	if Global.current_audio_player == 1:
@@ -278,4 +283,27 @@ func change_song(root_node: Node):
 		Global.audio_player_1.reparent(get_tree().root)
 		Global.audio_player_2.reparent(get_tree().root)
 
-	Global.update_audio_players(root_node.get_meta("song") if root_node.get_meta("song") != null else load("res://assets/custom/silence.ogg"))
+	Global.update_audio_players(root_node.get_meta("song") if root_node.get_meta("song") != null else load("res://assets/music-sfx/sfx/silence.ogg"))
+
+# New audio system that can support multiple sfx at once (2 functions)
+func setup_audio() -> void:
+	if audio_player == null: return
+	if audio_player.get_parent() == null: add_child(audio_player)
+	if not (audio_player.stream is AudioStreamPolyphonic):
+		var poly = AudioStreamPolyphonic.new()
+		poly.polyphony = 16
+		audio_player.stream = poly
+	if not audio_player.playing: audio_player.play()
+	playback = audio_player.get_stream_playback() as AudioStreamPlaybackPolyphonic
+
+func play_sound(sound_path: String) -> void:
+	var stream
+	if playback == null or sound_path.is_empty(): return
+
+	if cached_sounds.has(sound_path):
+		stream = cached_sounds[sound_path]
+	else:
+		var loaded_sound = load(sound_path) as AudioStream
+		stream = loaded_sound
+		cached_sounds[sound_path] = loaded_sound
+	if stream != null: playback.play_stream(stream, 0.0, 0.0, 1.0)
