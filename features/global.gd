@@ -20,7 +20,7 @@ var current_stage_node: Node
 var pending_spawn: Variant = null
 
 # Handles smooth audio switching
-var volume: int = 100.0
+var volume: float = 100.0
 var audio_player_1: AudioStreamPlayer = AudioStreamPlayer.new()
 var audio_player_2: AudioStreamPlayer = AudioStreamPlayer.new()
 var current_audio_player: int = 1
@@ -248,7 +248,7 @@ func exit_subarea(from: Node) -> void:
 func fade_in_or_out(audio_player: AudioStreamPlayer, is_in: bool, duration: float = 3.0) -> void:
 	var tween := audio_player.create_tween()
 	var start_linear := 0.0001 if is_in else clampf(db_to_linear(audio_player.volume_db), 0.0001, 1.0)
-	var end_linear := db_to_linear(-15.0) if is_in else 0.0001
+	var end_linear := db_to_linear(remap(volume, 0.0, 100.0, -80.0, -15.0)) if is_in else 0.0001
 
 	audio_player.volume_db = linear_to_db(start_linear)
 	tween.tween_method(func(val: float) -> void: audio_player.volume_db = linear_to_db(val), start_linear, end_linear, duration)
