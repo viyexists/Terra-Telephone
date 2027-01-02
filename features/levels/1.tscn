@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://baliwsi8vvqi5" path="res://features/levels/_level.gd" id="1_qyk5v"]
 [ext_resource type="PackedScene" uid="uid://8o0mlwhnv3y4" path="res://features/entities/entity_spawner.tscn" id="2_8kuq6"]
+[ext_resource type="AudioStream" uid="uid://dwjp4yucybcy5" path="res://assets/custom/test.ogg" id="2_awbf3"]
 [ext_resource type="PackedScene" uid="uid://42v5pri44n8m" path="res://features/interactables/base.tscn" id="2_gcp4q"]
 [ext_resource type="PackedScene" uid="uid://dwp3sqcej53so" path="res://features/entities/blargh.tscn" id="3_qk0jo"]
 [ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="3_qyk5v"]
@@ -29,6 +30,7 @@ y_sort_enabled = true
 script = ExtResource("1_qyk5v")
 player = NodePath("Player")
 base = NodePath("Base")
+metadata/song = ExtResource("2_awbf3")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1321423134]
 y_sort_enabled = true
@@ -579,6 +581,7 @@ position = Vector2(-4513, -678)
 
 [node name="Player" parent="." unique_id=1646932784 instance=ExtResource("3_qyk5v")]
 position = Vector2(-48, 323)
+camera_x_offset = null
 
 [node name="Trees" type="Line2D" parent="." unique_id=1731811310]
 y_sort_enabled = true

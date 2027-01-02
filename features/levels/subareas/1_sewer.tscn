@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://cpwret3om3y5c" path="res://features/levels/subareas/1_sewer.gd" id="1_m4y08"]
 [ext_resource type="Texture2D" uid="uid://cuk4a6i1ce5dg" path="res://assets/custom/World1-2.png" id="1_ohhc4"]
 [ext_resource type="PackedScene" uid="uid://chxngu7rkfdyv" path="res://features/player/player.tscn" id="1_pkxxy"]
+[ext_resource type="AudioStream" uid="uid://dfnlhr0vte00d" path="res://assets/custom/test2.mp3" id="2_hwqvy"]
 [ext_resource type="Texture2D" uid="uid://bjta1yxkkb3ir" path="res://assets/custom/MarioPipe.png" id="3_cx8e8"]
 [ext_resource type="Script" uid="uid://2yhbs3qwprq8" path="res://features/levels/entryArea.gd" id="4_1lkdr"]
 [ext_resource type="PackedScene" uid="uid://chfgf0hbq3770" path="res://features/interactables/coin.tscn" id="5_hsfqg"]
@@ -88,6 +89,7 @@ size = Vector2(490.00003, 722)
 script = ExtResource("1_m4y08")
 player = NodePath("Player")
 stage_index = 1
+metadata/song = ExtResource("2_hwqvy")
 
 [node name="Background" type="ColorRect" parent="." unique_id=1191386743]
 offset_left = -7128.0

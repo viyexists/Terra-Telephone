@@ -25,6 +25,7 @@ var levelBalloon: Base
 @export var walk_speed: float = 800.0
 @export var sprint_speed: float = 1020.0
 @export var health: float
+@export var camera_x_offset: float = 0.0
 @export var camera_y_offset: float = 0.0
 
 # The player body and clothes are separate sprites.
@@ -42,6 +43,7 @@ var is_controls_inverted: bool = false
 var is_dead: bool = false
 
 func _ready() -> void:
+	$Camera2D.offset.x = camera_x_offset
 	$Camera2D.offset.y = camera_y_offset
 	if Engine.is_editor_hint(): return
 	play_animation(AnimationType.IDLE)

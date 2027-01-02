@@ -1,8 +1,8 @@
 extends Node2D
 class_name Level
 
-@export var player : Player
-@export var base : Base
+@export var player: Player
+@export var base: Base
 
 ## ALl enemies in the level, sorted by type
 var current_enemies: Dictionary[String, Enemy] = {}

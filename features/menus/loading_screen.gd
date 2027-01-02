@@ -28,10 +28,19 @@ func _process(_delta: float) -> void:
 		set_process(false)
 		await get_tree().create_timer(1.0).timeout
 		var scene: Node = (ResourceLoader.load_threaded_get(scene_to_change_to) as PackedScene).instantiate()
-		if scene is Node2D:
-			(scene as Node2D).z_index = 0
+		if scene is Node2D: (scene as Node2D).z_index = 0
 		get_tree().root.add_child(scene)
+		if Global.audio_player_1.get_parent() == null:
+			get_tree().root.add_child(Global.audio_player_1)
+			get_tree().root.add_child(Global.audio_player_2)
+		else:
+			Global.audio_player_1.reparent(get_tree().root)
+			Global.audio_player_2.reparent(get_tree().root)
 		get_tree().current_scene = scene
+		if scene.get_meta("song") != null: 
+			Global.change_song(scene.get_meta("song")) 
+		else:
+			Global.change_song(load("res://assets/custom/silence.ogg"))
 		var tween: Tween = get_tree().create_tween().set_parallel(true)
 		tween.tween_property($BlackBackground, "modulate:a", 0, 1.5)
 		tween.tween_property(progress_bar, "modulate:a", 0, 1.5)

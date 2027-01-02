@@ -1,13 +1,11 @@
 extends Subarea
 
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	pass
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	var player = Global.player
 	if player != null and not player.is_on_floor() and player.velocity.y >= 0:
+		# Mimic mario movement
 		player.global_position.y += 20
