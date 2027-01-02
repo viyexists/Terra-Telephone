@@ -227,6 +227,7 @@ func enter_subarea(path: String, from: Node) -> void:
 		var parked: Node = entry.subarea[key]
 		entry.subarea.erase(key)
 		_show_scene.call_deferred(parked)
+		change_song(parked)
 		return
 	var loading_screen: CanvasLayer = menus["loading_screen"].instantiate()
 	loading_screen.scene_to_change_to = path
@@ -241,11 +242,12 @@ func exit_subarea(from: Node) -> void:
 		entry.subarea[from.scene_file_path] = from
 		get_tree().root.remove_child(from)
 		_show_scene.call_deferred(entry.node)
+		change_song(entry.node)
 		return
 	push_warning("No return :<")
 
 # These 2 functions change songs between 2 scenes
-func fade_in_or_out(audio_player: AudioStreamPlayer, is_in: bool, duration: float = 3.0) -> void:
+func fade_in_or_out(audio_player: AudioStreamPlayer, is_in: bool, duration: float = 1.5) -> void:
 	var tween := audio_player.create_tween()
 	var start_linear := 0.0001 if is_in else clampf(db_to_linear(audio_player.volume_db), 0.0001, 1.0)
 	var end_linear := db_to_linear(remap(volume, 0.0, 100.0, -80.0, -15.0)) if is_in else 0.0001
@@ -254,7 +256,7 @@ func fade_in_or_out(audio_player: AudioStreamPlayer, is_in: bool, duration: floa
 	tween.tween_method(func(val: float) -> void: audio_player.volume_db = linear_to_db(val), start_linear, end_linear, duration)
 	if not is_in: tween.tween_callback(audio_player.stop)
 
-func change_song(new_song: Resource):
+func update_audio_players(new_song: Resource):
 	if Global.current_audio_player == 1:
 		Global.current_audio_player = 2;
 		Global.audio_player_2.stream = new_song
@@ -267,3 +269,13 @@ func change_song(new_song: Resource):
 		fade_in_or_out(Global.audio_player_1, true)
 		fade_in_or_out(Global.audio_player_2, false)
 		Global.audio_player_1.play()
+
+func change_song(root_node: Node):
+	if Global.audio_player_1.get_parent() == null:
+		get_tree().root.add_child(Global.audio_player_1)
+		get_tree().root.add_child(Global.audio_player_2)
+	else:
+		Global.audio_player_1.reparent(get_tree().root)
+		Global.audio_player_2.reparent(get_tree().root)
+
+	Global.update_audio_players(root_node.get_meta("song") if root_node.get_meta("song") != null else load("res://assets/custom/silence.ogg"))
